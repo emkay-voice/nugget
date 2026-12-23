@@ -16,7 +16,7 @@ def root(tmp_path):
 
 def material(n=6):
     commits = [{"id": f"c{i}", "repo": f"o/r{i}", "sha": f"000000{i}", "date": "2027-01-02", "message": f"feat: thing {i}\n\nport 80{i}", "about": "", "alpha": True} for i in range(1, n + 1)]
-    return {"since": "2026-12-23", "until": "2027-01-08", "printed": "2026-12-23", "commits": commits, "read": n, "ours_new": 2, "claims": [], "camp": {"newbie": [{"repo": "newbie/x"}]},
+    return {"since": "2026-12-23", "begins": "2026-12-23", "until": "2027-01-08", "printed": "2026-12-23", "commits": commits, "read": n, "ours_new": 2, "claims": [], "camp": {"newbie": [{"repo": "newbie/x"}]},
             "tips": [], "told": "Old news", "stakes": [{"repo": "o/r1", "about": "x"}], "owners": ["o"]}
 
 def fake(text="It uses port 80{n}.", lead_big=False, notice=4):
@@ -43,7 +43,10 @@ def test_a_new_issue(root):
     (root / "_drafts/issue-2.md").write_text(draft)
     post = load(root / "_drafts/issue-2.md")
     assert post["number"] == "Issue 2" and post["pan"]["bright"] == 1 and "## New in camp" in draft and "2 repositories started" in draft
-    assert writer.issue(material(), ALPHA, root, fake(), look)[0] is None        # one draft at a time
+    again, more, _ = writer.issue(material(3), ALPHA, root, fake(), look)          # the latest is added to a draft that waits
+    assert again == "issue-2" and more.count("### ") == draft.count("### ") + 2 and more.count("## Pay dirt") == 1
+    assert more.split("### ")[1] == draft.split("### ")[1] and more.index("0000001") < more.index("## The assay office")
+    assert writer.issue(material(3), ALPHA, root, fake(notice=2), look)[0] is None
     for d in ("static",): shutil.copytree(ROOT / d, root / d)
     for f in ("site.yaml", "icon.png"): shutil.copy(ROOT / f, root)
     build(root, {**ALPHA, "channels": {**ALPHA["channels"]}})

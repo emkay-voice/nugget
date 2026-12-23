@@ -31,6 +31,8 @@ And us? 36 of the unrecognized ones were ours. In 34 of them, the licence file h
 
 ## The law of the camp: no licence is not a free licence
 
+![An assayer's scales](art/scales.svg)
+
 It is easy to think that code lying open on GitHub is free to use. It is not. When nothing is said, [the ordinary rules of copyright apply](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository): the one who made it keeps all the rights. Others on GitHub may look at it and fork it there, and not much more.
 
 So the kind person who shares a skill, and forgets the licence, has in fact said *look, but don't touch*. Nobody can safely build on it, translate it or carry it on when its maker moves to other hills.
@@ -53,6 +55,8 @@ Pictures, sounds and data need a licence as well. There, one of the [Creative Co
 Emkay has a [Cooking Teacher](https://github.com/emkay-voice/ovos-skill-cooking-teacher). Ask it what has the most protein, and it should answer with the numbers from your own country. Many countries have such a table, made with public money and open for all to look at. But may you put it in a package and pass it on?
 
 For Sweden, France and the United Kingdom the answer was easy to find. For Denmark it was not. The table is called Frida, and its website said that the numbers could be used if you named the source. That is friendly, but it is not a licence.
+
+![A gold pan with nuggets](art/pan.svg)
 
 A single number is a fact, and nobody owns how much protein there is in a carrot. A whole collection is another matter. In the EU, the one who put great work into [making a database](https://europa.eu/youreurope/business/running-business/intellectual-property/database-protection) can have a right to it for 15 years, even when each number in it is free.
 

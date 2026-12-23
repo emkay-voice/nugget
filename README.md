@@ -40,7 +40,8 @@ Every Friday morning `scripts/collect.py` gathers what is new, without any AI. I
 changes a user would notice, one big story, or four weeks since the last issue), `scripts/writer.py` lets Claude
 write a draft, and a second time lets it check each text against the code. A text with a number or a name that its source
 does not have is dropped. Claude has no tools and no access to anything here, and no key is stored: GitHub signs in for this repo alone.
-Nothing is printed before the editor says yes.
+Nothing is printed before the editor says yes. While a draft waits, the Friday run adds the latest news to it and leaves
+the rest alone, so corrections are safe.
 
 ## For the editor
 
@@ -52,6 +53,8 @@ Nothing is printed before the editor says yes.
   `publish now` on that issue prints it, dated today.
 - Pictures: `python scripts/art.py owner/repo` copies a repo's icon, `owner/repo:docs/screen.png` a picture
   from it, with the credit. Only from repos with an open license. The site prints them in one ink.
+- Clip art: [the type case](https://emkay.ai/nugget/art.html) shows the paper's own drawings with the line that puts each in an
+  article. They are drawn by `scripts/clipart.py`, so a new one is a few lines there.
 - Pointing at a link to a commit, a repo or a person on GitHub shows a slip about it. `python scripts/slips.py`
   looks them up into `data/slips.json`; the site does it by itself when it is built.
 - A change of stable or testing comes as an issue with a drafted *Stop press*. `publish now` prints it, closing the issue drops it.

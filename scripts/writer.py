@@ -7,8 +7,8 @@ new conversation checks each text against the same source. The script then drops
 name in code style that its source does not have. Links are put in by the script, never by Claude, and Claude
 has no tools: commits and READMEs are written by strangers. out/ gets the draft, data/owners.json and report.md.
 
-A draft that has no Pay dirt yet is filled in; otherwise a new one is made. Nothing is written while an earlier
-draft waits to be printed, or when there is too little to tell (see enough()).
+A draft that has no Pay dirt yet is filled in; otherwise a new one is made, when there is enough to tell (see enough()).
+While a draft waits to be printed, the latest news is added to it and nothing else in it is touched.
 """
 import argparse
 import json
@@ -19,12 +19,12 @@ import urllib.request
 from datetime import date
 from pathlib import Path
 
-from collect import API, ROOT, front, readme
+from collect import API, ROOT, front, readme, waiting
 from slips import get
 
 MODEL = "claude-sonnet-5-6"
 PRICE = (2.0, 10.0)        # dollars for a million tokens in and out: Sonnet 5.5's list price, used as an estimate
-MOST_ITEMS, ENOUGH, LONGEST = 8, 5, 28
+MOST_ITEMS, MOST_ADDED, ENOUGH, LONGEST = 8, 4, 5, 28
 spent = [0, 0]
 
 STYLE = """You write for OVOS Klondike Nugget, a small newspaper about OpenVoiceOS (OVOS), the open source voice assistant.
@@ -207,14 +207,12 @@ def plural(n, word):
 def issue(material, channels, root, ask, look=get, anyway=False):
     """(name, the draft, report) or (None, "", report)."""
     drafts = sorted((root / "_drafts").glob("issue-*.md"), key=lambda p: int(re.sub(r"\D", "", p.stem) or 0))
-    waiting = [p.stem for p in drafts if "\n## Pay dirt" in p.read_text()]
-    if waiting and not anyway:
-        return None, "", [f"{waiting[0]} waits to be printed, so nothing new was written."]
+    if waiting(root):
+        return add(waiting(root), material, ask, look)
     old = next((p for p in drafts if "\n## Pay dirt" not in p.read_text()), None)
     report, found = [], pick(material, ask, full=old is None)
     if not anyway and not enough(found, material):
         return None, "", [f"Only {plural(len(found['items']), 'change')} worth telling since {material['since']}. The paper waits."]
-    known = {c["id"]: c for c in material["commits"]}
     pieces = [{"key": f"n{i}", "job": "news", "ids": item["ids"], "source": whole(item["ids"], material, look)} for i, item in enumerate(found["items"], 1)]
     if old is None and found["lead_ids"]:
         pieces.append({"key": "lead", "job": "lead", "ids": found["lead_ids"], "source": whole(found["lead_ids"], material, look)})
@@ -227,7 +225,7 @@ def issue(material, channels, root, ask, look=get, anyway=False):
         others.append({"key": "stake", "job": "stake", "repo": stake["repo"], "source": json.dumps(stake, ensure_ascii=False) + "\n\n" + readme(stake["repo"], look)[:7000]})
     good |= make(others, ask, report) if others else {}
 
-    see = lambda ids: " ".join(f"[{'See the change' if n == 0 else 'and here'}](https://github.com/{known[i]['repo']}/commit/{known[i]['sha']})" for n, i in enumerate(ids))
+    see = lambda ids: links(ids, material)
     article = lambda key, link: f"### {good[key]['headline']}\n\n{good[key]['text']} {link}"
     news = [article(p["key"], see(p["ids"])) for p in pieces if p["key"] != "lead" and p["key"] in good]
     if not news:
@@ -236,15 +234,12 @@ def issue(material, channels, root, ask, look=get, anyway=False):
              + "\n\n## The assay office\n\nWhat the three OpenVoiceOS channels weigh right now.\n\n{{channels}}")
     claims = [article(p["key"], f"[See it](https://github.com/{p['repo']})") for p in others if p["job"] == "claim" and p["key"] in good]
     camp = [article(p["key"], f"[{p['owner']} on GitHub](https://github.com/{p['owner']})") for p in others if p["job"] == "camp" and p["key"] in good]
-    ours, theirs = material["ours_new"], len(material["claims"])
-    count = (f"Klondike lists {plural(ours + theirs, 'repository').replace('repositorys', 'repositories')} started since {day(material['since'])}. "
-             + (f"{'All of them' if not theirs else ours} come from Emkay and andlo, the people behind this paper, so weigh our enthusiasm accordingly. " if ours else "")
-             + "Started something yourself? [Here is how to get it on the shelf.](https://emkay.ai/klondike/for-maintainers.html)") if ours + theirs else ""
+    count = counted(material)
     later = (["## New claims\n\n" + "\n\n".join([count, *claims])] if count else []) + (["## New in camp\n\n" + "\n\n".join(camp)] if camp else [])
     span = f"News from {day(material['since'])} to {day(material['until'])}"
     if old:
         _, head, body = old.read_text().split("---\n", 2)
-        head = re.sub(r"^(week|news_until):.*\n", "", head, flags=re.M) + f"week: {span}\nnews_until: {material['until']}\n"
+        head = re.sub(r"^(week|news_from|news_until):.*\n", "", head, flags=re.M) + f"week: {span}\nnews_from: {material['begins']}\nnews_until: {material['until']}\n"
         lead, _, rest = body.strip().partition("\n## ")
         parts = [lead.strip(), first] + (["## " + p.strip() for p in re.split(r"^## ", rest, flags=re.M)] if rest else [])
         spot = next((i for i, p in enumerate(parts) if p.startswith("## Old diggers")), len(parts))
@@ -257,11 +252,52 @@ def issue(material, channels, root, ask, look=get, anyway=False):
     taken = {n for p in (root / "_posts").glob("*.md") for n in front(p).get("with") or []}
     queued = [f["issue"] for f in map(front, (root / "queue").glob("*.md")) if f.get("issue") not in taken]
     head = {"title": top["headline"], "excerpt": " ".join(top["text"].split("\n\n")[0].split()), "date": material["until"], "kind": "issue",
-            "number": f"Issue {number}", "week": span, "news_until": material["until"], "with": queued}
+            "number": f"Issue {number}", "week": span, "news_from": material["begins"], "news_until": material["until"], "with": queued}
     if alpha["moved"]:
         head["pan"] = {"total": alpha["packages"], "moved": len(alpha["moved"]), "bright": sum(m["big"] for m in alpha["moved"]), "label": "bigger steps"}
     parts = [top["text"] + link, first] + ([f"## Stake of the week: {good['stake']['headline']}\n\n{good['stake']['text']} [See it](https://github.com/{stake['repo']})"] if "stake" in good else []) + later
     return f"issue-{number}", "---\n" + "".join(f"{k}: {json.dumps(v, ensure_ascii=False)}\n" for k, v in head.items()) + "---\n\n" + "\n\n".join(parts) + "\n", report
+
+
+def links(ids, material):
+    known = {c["id"]: c for c in material["commits"]}
+    return " ".join(f"[{'See the change' if n == 0 else 'and here'}](https://github.com/{known[i]['repo']}/commit/{known[i]['sha']})" for n, i in enumerate(ids))
+
+
+def counted(material):
+    ours, theirs = material["ours_new"], len(material["claims"])
+    if not ours + theirs:
+        return ""
+    return (f"Klondike lists {ours + theirs} {'repository' if ours + theirs == 1 else 'repositories'} started since {day(material['begins'])}. "
+            + (f"{ours if theirs else 'All of them'} come from Emkay and andlo, the people behind this paper, so weigh our enthusiasm accordingly. " if ours else "")
+            + "Started something yourself? [Here is how to get it on the shelf.](https://emkay.ai/klondike/for-maintainers.html)")
+
+
+def add(path, material, ask, look=get):
+    """The waiting draft with the news since it was written; what is in it already, corrections too, stays as it is."""
+    report, text_, news = [], path.read_text(), []
+    found = pick(material, ask, full=False)["items"] if material["commits"] else []
+    pieces = [{"key": f"n{i}", "job": "news", "ids": f["ids"], "source": whole(f["ids"], material, look)}
+              for i, f in enumerate([f for f in found if f["notice"] >= 3][:MOST_ADDED], 1)]
+    fresh = [c for c in material["claims"] if f"github.com/{c['repo']})" not in text_][:4]
+    pieces += [{"key": f"k{i}", "job": "claim", "repo": c["repo"], "source": json.dumps(c, ensure_ascii=False)} for i, c in enumerate(fresh, 1)]
+    good = make(pieces, ask, report)
+    part = lambda p, link: f"### {good[p['key']]['headline']}\n\n{good[p['key']]['text']} {link}"
+    news = [part(p, links(p["ids"], material)) for p in pieces if p["job"] == "news" and p["key"] in good]
+    claims = [part(p, f"[See it](https://github.com/{p['repo']})") for p in pieces if p["job"] == "claim" and p["key"] in good]
+    if not news and not claims:
+        return None, "", [f"{path.stem} waits to be printed, and there is nothing to add to it.", *report]
+    _, head, body = text_.split("---\n", 2)
+    span = f"News from {day(material['begins'])} to {day(material['until'])}"
+    head = re.sub(r"^(week|news_until):.*\n", "", head, flags=re.M) + f"week: {span}\nnews_until: {material['until']}\n"
+    parts = re.split(r"(?m)^(?=## )", body)
+    for i, p in enumerate(parts):
+        if p.startswith("## Pay dirt") and news:
+            parts[i] = p.rstrip() + "\n\n" + "\n\n".join(news) + "\n\n"
+        elif p.startswith("## New claims"):
+            p = re.sub(r"(?m)^Klondike lists .*$", lambda _: counted(material), p)
+            parts[i] = p.rstrip() + "\n\n" + "".join(c + "\n\n" for c in claims)
+    return path.stem, f"---\n{head}---\n" + "".join(parts).rstrip() + "\n", [f"Added {plural(len(news) + len(claims), 'piece')} to the draft; the rest is as it was.", *report]
 
 
 def day(iso):

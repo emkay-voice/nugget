@@ -3,7 +3,7 @@
     python scripts/collect.py channels.json [--since 2026-12-01] > material.json
 
 From Klondike: repositories started since then, and owners not seen before (data/owners.json). From GitHub:
-the commits of every repository that is not ours, without the ones nobody would notice.
+the commits of every repository that is not ours, without the ones nobody would notice. While a draft waits, only what came after it was written, to be added to it.
 """
 import argparse
 import base64
@@ -51,6 +51,11 @@ def last(root=ROOT):
             max((str(f["date"]) for f in found), default="2026-12-01"))
 
 
+def waiting(root=ROOT):
+    """The draft that has its news and waits to be printed, or None."""
+    return next((p for p in sorted((root / "_drafts").glob("issue-*.md")) if "\n## Pay dirt" in p.read_text()), None)
+
+
 def readme(repo, ask=get):
     try:
         return base64.b64decode(ask(f"{API}{repo}/readme")["content"]).decode("utf-8", "replace")
@@ -82,7 +87,10 @@ def tips(ask=get):
 def collect(channels, since=None, root=ROOT, ask=get, today=None):
     today = today or datetime.now(timezone.utc).date().isoformat()
     until, printed = last(root)
-    since, told = since or until, text(root)
+    draft = waiting(root)      # that one only needs what came after it was written
+    stops = str(front(draft).get("news_until") or until) if draft else until
+    begins = str(front(draft).get("news_from") or until) if draft else since or until
+    since, told = since or stops, text(root)
     shelf = ask(KLONDIKE)
     name = lambda e: "/".join(e["source"].split("/")[3:5])
     others = [e for e in shelf if e["author"] not in OURS and not e.get("archived")]
@@ -90,7 +98,7 @@ def collect(channels, since=None, root=ROOT, ask=get, today=None):
     active = [e for e in others if (e.get("pushed_at") or "")[:10] >= since]
     with ThreadPoolExecutor(8) as pool:
         found = [c for some in pool.map(lambda e: commits(e, since, told, alpha, ask), active) for c in some]
-    fresh = [e for e in shelf if (e.get("repo_created_at") or "")[:10] >= since]
+    fresh = [e for e in shelf if (e.get("repo_created_at") or "")[:10] >= begins]
     seen = set(json.loads((root / "data/owners.json").read_text()))
     small = lambda e: {"repo": name(e), "owner": e["author"], "name": e["name"], "type": e.get("component_type") or "", "about": e.get("description") or "",
                        "examples": (e.get("examples") or [])[:4], "languages": len(e.get("languages") or []), "license": e.get("license") or "none"}
@@ -102,7 +110,7 @@ def collect(channels, since=None, root=ROOT, ask=get, today=None):
     # the text of the last two issues, and of what waits, so that nothing is told twice
     before = [p.read_text() for p in [*sorted((root / "_posts").glob("*-issue-*.md"))[-2:], *sorted((root / "_drafts").glob("*.md"))]]
     before = re.sub(r"\[[^\]]*\]\([^)]*\)", "", "\n".join(before))
-    return {"since": since, "until": today, "printed": printed, "told": before, "commits": [{"id": f"c{i}", **c} for i, c in enumerate(found, 1)],
+    return {"since": since, "begins": begins, "until": today, "printed": printed, "told": before, "commits": [{"id": f"c{i}", **c} for i, c in enumerate(found, 1)],
             "read": len(active), "ours_new": sum(e["author"] in OURS for e in fresh), "claims": new, "camp": camp, "tips": tips(ask),
             "stakes": [small(e) for e in active if e.get("description") and f"github.com/{name(e)}" not in told],
             "owners": sorted(seen | {e["author"] for e in shelf})}

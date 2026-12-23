@@ -256,6 +256,16 @@ def channel_page(data):
             + (f'<section class="w">{"".join(parts)}</section>' if parts else ""))
 
 
+def type_case(root):
+    """Every picture in static/art with the line that puts it in an article."""
+    shown = []
+    for path in sorted((root / "static/art").glob("*.svg")):
+        about = re.search(r"<title>(.*?)</title>", path.read_text())[1]
+        shown.append(f'<li><img src="art/{path.name}" alt="{about}"><p>{about}</p><code>![{about}](art/{path.name})</code></li>')
+    return (f'<section class="w"><h2>The type case</h2><p>The pictures this paper prints with. They are our own drawings, under the same licence as the rest of the paper. '
+            f'Put the line under a picture in an article, and it stands beside the text.</p><ul class="cards case">{"".join(shown)}</ul></section>')
+
+
 def build(root=ROOT, channels=None, out=None):
     site, every = yaml.safe_load((root / "site.yaml").read_text()), posts(root)
     known = root / "data/slips.json"
@@ -287,6 +297,7 @@ def build(root=ROOT, channels=None, out=None):
     write("channels.html", page(site, "The assay office", channel_page(channels) if channels else
                                 '<section class="w"><h2>The assay office</h2><p>Closed right now.</p></section>', path="channels.html"))
     write("feed.xml", feed(site, every))
+    write("art.html", page(site, "The type case", type_case(root), "The clip art of the paper, free to use.", "art.html"))
     return every
 
 

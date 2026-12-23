@@ -18,6 +18,7 @@ bars:
     - [2026, 82, 245]
   note: Counted in Klondike on 23 December 2026, by the year each repository was started.
 week: News from 1 December 2026 to 23 December 2026
+news_from: 2026-12-01
 news_until: 2026-12-23
 ---
 
@@ -93,6 +94,8 @@ That is how it begins. In September 2019, [Åke Forslund](https://github.com/for
 
 It turned out to be a very good fit. A voice assistant cannot show you much, but it can tell you that the corridor is dark and wait for you to say what you do.
 
+![A river steamboat](art/steamboat.svg)
+
 Seven years later the ship sails again. [The sunken ship](https://github.com/emkay-voice/ovos-adventure-plugin-sunken-ship) comes from Emkay, the people behind this paper. It is the same wreck with the same puzzles, now with a picture of every room and in 14 languages. The engine built to play it, [ovos-skill-adventure](https://github.com/emkay-voice/ovos-skill-adventure), has since carried a whole shelf of other adventures. It could be done because Åke gave his game a free licence, so others could build on it.
 
 Thank you, Åke. It is still a fine ship.
@@ -102,6 +105,8 @@ Thank you, Åke. It is still a fine ship.
 Klondike lists 120 repositories started since 1 December 2026. All of them come from Emkay and andlo, the people behind this paper, so weigh our enthusiasm accordingly. Started something yourself? [Here is how to get it on the shelf.](https://emkay.ai/klondike/for-maintainers.html)
 
 ## Old diggers, write home
+
+![A coffee pot over the camp fire](art/coffee.svg)
 
 Were you here in the Mycroft days, or in the first years of OpenVoiceOS? Did you make a skill, fix a bug at two in the morning, or answer questions for people who were stuck?
 

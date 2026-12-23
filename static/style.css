@@ -59,3 +59,8 @@ section.old-diggers-write-home{max-width:760px;margin:44px auto 0;padding:26px 3
 .bars .a{background:#2b271d}.bars .b{background:#fff6d6;box-shadow:inset 0 0 0 1.5px #2b271d}
 .bars table{font-size:17px}.bars th,.bars td{border:0;padding:4px 0;vertical-align:middle}.bars th{width:1%;white-space:nowrap;padding-right:12px;font-weight:600}.bars td:last-child{width:46px;text-align:right;font-weight:600}
 .bars td>span:not(.sr){display:flex;height:26px}.bars td i{display:block}.bars small{display:block;margin-top:10px;color:#4a3a08}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* clip art: small, beside the text */
+img[src^="art/"]{float:right;width:132px;height:auto;margin:2px 0 10px 22px}img[src="art/rule.svg"]{float:none;display:block;width:min(100%,400px);margin:26px auto}
+.lead img[src^="art/"]{color-scheme:light}.old-diggers-write-home img[src^="art/"]{float:none;display:block;margin:2px auto 14px}
+.case li{text-align:center;padding-block:22px}.case li img[src^="art/"]{float:none;display:block;width:auto;height:170px;max-width:100%;margin:0 auto 10px}.case code{font-size:13px}
+@media(max-width:480px){img[src^="art/"]{width:96px;margin-left:14px}}
