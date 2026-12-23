@@ -1,4 +1,4 @@
-# <img src='https://raw.githubusercontent.com/emkay-voice/nugget/main/icon.png' card_color='#1E2735' width='50' height='50' style='vertical-align:bottom'/> The Klondike Nugget
+# <img src='https://raw.githubusercontent.com/emkay-voice/nugget/main/icon.png' card_color='#1E2735' width='50' height='50' style='vertical-align:bottom'/> OVOS Klondike Nugget
 
 **A paper about OpenVoiceOS** – at **[emkay.ai/nugget](https://emkay.ai/nugget/)**, with
 [RSS](https://emkay.ai/nugget/feed.xml). New skills and plugins, changes you may notice, and what moved on

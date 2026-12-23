@@ -1,4 +1,4 @@
-name: Write for The Klondike Nugget
+name: Write for OVOS Klondike Nugget
 description: An editorial, a guest post or a letter to the editor, in your own words.
 title: "For the paper: "
 labels: [submission]
@@ -51,7 +51,7 @@ body:
       options:
         - label: I wrote this, and I may share the pictures in it.
           required: true
-        - label: The Klondike Nugget may print it and keep it online.
+        - label: OVOS Klondike Nugget may print it and keep it online.
           required: true
   - type: textarea
     id: text

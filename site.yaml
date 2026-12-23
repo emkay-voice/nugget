@@ -1,6 +1,7 @@
 # What makes this paper this paper. scripts/build.py knows nothing else about it,
 # so another paper is another site.yaml and static/style.css.
-title: The Klondike Nugget
+title: OVOS Klondike Nugget
+over: OVOS  # the part of the title that stands small above the rest in the masthead
 motto: News from the OpenVoiceOS gold fields, weighed before it is printed
 url: https://emkay.ai/nugget/
 repo: https://github.com/emkay-voice/nugget

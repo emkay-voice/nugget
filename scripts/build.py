@@ -206,6 +206,14 @@ def with_slips(body, slips):
     return body, "".join(slip(u, slips[u], n) for u, n in made.items()) + ('<script src="slips.js" defer></script>' if made else "")
 
 
+def masthead(site):
+    """The title, with its first part small above the rest when site.yaml asks for it."""
+    over = site.get("over", "")
+    if not over or not site["title"].startswith(over + " "):
+        return escape(site["title"])
+    return f'<small>{escape(over)}</small> {escape(site["title"][len(over) + 1:])}'
+
+
 def page(site, title, body, about="", path="", proof=""):
     body, slips = with_slips(body, site.get("slips", {}))
     full = site["title"] if not title else f"{title} – {site['title']}"
@@ -217,7 +225,7 @@ def page(site, title, body, about="", path="", proof=""):
 <link rel="canonical" href="{site['url']}{path}"><link rel="icon" href="icon.png">
 <meta property="og:title" content="{escape(full)}"><meta property="og:description" content="{about}"><meta property="og:image" content="{site['url']}preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta property="og:url" content="{site['url']}{path}">
 <link rel="alternate" type="application/rss+xml" title="{escape(site['title'])}" href="feed.xml"><link rel="stylesheet" href="style.css"></head><body>{proof}
-<header class="w"><div class="mast"><a class="name" href="./">{escape(site['title'])}</a><p>{escape(site['motto'])}</p></div>
+<header class="w"><div class="mast"><a class="name" href="./">{masthead(site)}</a><p>{escape(site['motto'])}</p></div>
 <nav><a href="./">Latest issue</a><a href="channels.html">The assay office</a><a href="archive.html">Old papers</a><a href="{escape(site['write'])}">Write for the paper</a><a href="{escape(site['tip'])}">Suggest a story</a><a href="feed.xml">RSS</a></nav></header>
 <main>{body}</main>
 <footer><div class="w"><h3>How this paper is made</h3><p>OVOS Klondike Mercantile finds what is new, OVOS Atlas reads the code, and an AI writes it up. Links in the text go to the change itself. Signed pieces are written by the people who sign them.</p>
