@@ -1,0 +1,98 @@
+{
+ "washing-gold": {
+  "about": "Washing for gold with a pan",
+  "year": "1899",
+  "credit": "La Roche, Seattle; from Léon Boillot, Aux mines d'or du Klondike, 1899",
+  "source": "https://commons.wikimedia.org/wiki/File:BOILLOT(1899)_p185_LAVAGE_DE_L%27OR_AU_PAN.-DESSIN_DE_GOTORBE,_PHOTOGRAPHIE_DE_LA_ROCHE,_%C3%80_SEATTLE.jpg",
+  "width": 1000,
+  "height": 639
+ },
+ "ox-train": {
+  "about": "Miners and their pack oxen",
+  "year": "1899",
+  "credit": "La Roche, Seattle; from Léon Boillot, Aux mines d'or du Klondike, 1899",
+  "source": "https://commons.wikimedia.org/wiki/File:BOILLOT(1899)_p209_CONVOI_DE_MINEURS.-PHOTOGRAPHIE_DE_LA_ROCHE,_%C3%80_SEATTLE.jpg",
+  "width": 892,
+  "height": 900
+ },
+ "claim": {
+  "about": "A claim at work, with a log cabin",
+  "year": "1899",
+  "credit": "drawn by Taylor from a photo by La Roche; from Léon Boillot, Aux mines d'or du Klondike, 1899",
+  "source": "https://commons.wikimedia.org/wiki/File:BOILLOT(1899)_p157_UN_CLAIM_EN_EXPLOITATION._DESSIN_DE_TAYLOR,_PHOTOGRAPHIE_DE_LA_ROCHE,_%C3%80_SEATTLE.jpg",
+  "width": 850,
+  "height": 900
+ },
+ "hydraulic": {
+  "about": "Washing the gravel down with a jet of water",
+  "year": "1899",
+  "credit": "La Roche, Seattle; from Léon Boillot, Aux mines d'or du Klondike, 1899",
+  "source": "https://commons.wikimedia.org/wiki/File:BOILLOT(1899)_p217_EXPLOITATION_D%27UN_PLACER_PAR_LA_M%C3%89THODE_HYDRAULIQUE.-PHOTOGRAPHIE_DE_LA_ROCHE_%C3%80_SEATTLE.jpg",
+  "width": 1000,
+  "height": 665
+ },
+ "sail-sleds": {
+  "about": "Sledges with sails on frozen Lake Laberge",
+  "year": "1899",
+  "credit": "La Roche, Seattle; from Léon Boillot, Aux mines d'or du Klondike, 1899",
+  "source": "https://commons.wikimedia.org/wiki/File:BOILLOT(1899)_p103_TRA%C3%8ENEAUX_%C3%80_VOILES_SUR_LE_LAC_LABERGE._D%27APR%C3%88S_UNE_PHOTOGRAPHIE_DE_LA_ROCHE,_%C3%80_SEATTLE.jpg",
+  "width": 1000,
+  "height": 855
+ },
+ "ship-in-ice": {
+  "about": "A ship caught in the ice where the Yukon meets the sea",
+  "year": "1899",
+  "credit": "La Roche, Seattle; from Léon Boillot, Aux mines d'or du Klondike, 1899",
+  "source": "https://commons.wikimedia.org/wiki/File:BOILLOT(1899)_p211_NAVIRE_PRIS_DANS_LA_GLACE_%C3%80_L%27EMBOUCHURE_DU_YUKON._PHOTOGRAPHIE_DE_LA_ROCHE_%C3%80_SEATTLE.jpg",
+  "width": 866,
+  "height": 900
+ },
+ "steamers": {
+  "about": "Unloading the Yukon steamers",
+  "year": "1899",
+  "credit": "drawn by Jouas from the author's sketch; from Léon Boillot, Aux mines d'or du Klondike, 1899",
+  "source": "https://commons.wikimedia.org/wiki/File:BOILLOT(1899)_p213_STEAMERS_DU_YUKON._DESSIN_DE_JOUAS,_D%27APR%C3%88S_LE_CROQUIS_DE_L%27AUTEUR.jpg",
+  "width": 641,
+  "height": 900
+ },
+ "prospectors": {
+  "about": "A group of prospectors",
+  "year": "1899",
+  "credit": "from Mary E. Hitchcock, Two Women in the Klondike, 1899",
+  "source": "https://commons.wikimedia.org/wiki/File:HITCHCOCK(1899)_p293_A_GROUP_OF_PROSPECTORS.jpg",
+  "width": 872,
+  "height": 900
+ },
+ "tramway": {
+  "about": "A man riding the tramway over the Chilkoot Pass",
+  "year": "about 1899",
+  "credit": "Arthur Clarence Pillsbury",
+  "source": "https://commons.wikimedia.org/wiki/File:Man_riding_on_Chilkoot_Pass_tramway,_ca._1899_-_DPLA_-_245d74309c9cd36286f6e6e3c32fe846.jpg",
+  "width": 1000,
+  "height": 777
+ },
+ "sternwheeler": {
+  "about": "The sternwheeler Joseph Closset at Five Finger Rapids",
+  "year": "about 1899",
+  "credit": "Arthur Clarence Pillsbury",
+  "source": "https://commons.wikimedia.org/wiki/File:%22Joseph_Closset%22_stern_wheeler_at_Five_Finger_Rapids_on_Yukon_River,_ca._1899_-_DPLA_-_0bd553b319d603189583a6341b9fd7fe.jpg",
+  "width": 1000,
+  "height": 806
+ },
+ "dyea-trail": {
+  "about": "Miners and packers on the Dyea trail",
+  "year": "1898",
+  "credit": "Keystone View Company",
+  "source": "https://commons.wikimedia.org/wiki/File:Gold_miners_and_packers_on_Dyea_Trial_(Trail),_Alaska_(NYPL_b11707249-G89F307_011F).tif",
+  "width": 448,
+  "height": 484
+ },
+ "stage-sleigh": {
+  "about": "The sleigh of the Eagle and Dawson stage line",
+  "year": "1904",
+  "credit": "photographer not known",
+  "source": "https://commons.wikimedia.org/wiki/File:%22B.S._Downing_Eagle_%26_Dawson_Stage_Line%22_between_Eagle_and_Forty_Mile,_ca._February_1904_-_DPLA_-_f381e751c952e0412acd2bee730e1818.jpg",
+  "width": 1000,
+  "height": 704
+ }
+}

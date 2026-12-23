@@ -55,6 +55,8 @@ the rest alone, so corrections are safe.
   from it, with the credit. Only from repos with an open license. The site prints them in one ink.
 - Clip art: [the type case](https://emkay.ai/nugget/art.html) shows the paper's own drawings with the line that puts each in an
   article. They are drawn by `scripts/clipart.py`, so a new one is a few lines there.
+- Old photos: `images/photos/`, public domain, shown in the type case too. `data/photos.json` holds what each shows, who made it and
+  where it is from, and the paper prints that under it. The writer gives each issue one that has rested, and at most two drawings.
 - Pointing at a link to a commit, a repo or a person on GitHub shows a slip about it. `python scripts/slips.py`
   looks them up into `data/slips.json`; the site does it by itself when it is built.
 - A change of stable or testing comes as an issue with a drafted *Stop press*. `publish now` prints it, closing the issue drops it.

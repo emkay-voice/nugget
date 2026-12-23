@@ -90,6 +90,10 @@ What the three OpenVoiceOS channels weigh right now.
 
 {{channels}}
 
+## From the old album
+
+![A group of prospectors](images/photos/prospectors.jpg)
+
 ## Stake of the week: the program that makes your sound card just work
 
 Put a sound HAT on a Raspberry Pi, start OpenVoiceOS, and it talks. Behind that is a small script that most people never hear about: **[ovos-i2csound](https://github.com/OpenVoiceOS/ovos-i2csound)**.

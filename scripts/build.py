@@ -63,7 +63,17 @@ def html(text):
     """Markdown to clean HTML. Guests' texts go through here too, so no script or style gets by."""
     raw = markdown.markdown(text, extensions=["tables", "fenced_code", "sane_lists", "smarty"])
     raw = nh3.clean(raw, tags=TAGS, url_schemes={"http", "https", "mailto"}, link_rel="noopener")
+    raw = re.sub(r'<p><img[^>]*src="images/photos/([a-z0-9-]+)\.jpg"[^>]*></p>', photo, raw)
     return raw.replace("<table>", '<div class="scroll"><table>').replace("</table>", "</table></div>")
+
+
+def photo(m):
+    """An old photo that stands alone in its paragraph: what data/photos.json says about it goes under it."""
+    p = json.loads((ROOT / "data/photos.json").read_text()).get(m[1])
+    if not p:
+        return m[0]
+    return (f'<figure class="photo"><img src="images/photos/{m[1]}.jpg" alt="{escape(p["about"])}" width="{p["width"]}" height="{p["height"]}" loading="lazy">'
+            f'<figcaption>{escape(p["about"])}, {escape(p["year"])}. <small><a href="{escape(p["source"])}">{escape(p["credit"][:1].upper() + p["credit"][1:])}</a></small></figcaption></figure>')
 
 
 def sections(text, fill=lambda t: t):
@@ -263,7 +273,11 @@ def type_case(root):
         about = re.search(r"<title>(.*?)</title>", path.read_text())[1]
         shown.append(f'<li><img src="art/{path.name}" alt="{about}"><p>{about}</p><code>![{about}](art/{path.name})</code></li>')
     return (f'<section class="w"><h2>The type case</h2><p>The pictures this paper prints with. They are our own drawings, under the same licence as the rest of the paper. '
-            f'Put the line under a picture in an article, and it stands beside the text.</p><ul class="cards case">{"".join(shown)}</ul></section>')
+            f'Put the line under a picture in an article, and it stands beside the text.</p><ul class="cards case">{"".join(shown)}</ul></section>'
+            + '<section class="w"><h2>The old album</h2><p>Photos and prints from the years of the gold rush, from Wikimedia Commons, where they are marked as public domain. '
+            'Put the line in a paragraph of its own, and the caption and the credit come by themselves.</p><div class="album">'
+            + "".join("<div>" + html(f"![{p['about']}](images/photos/{name}.jpg)") + f"<code>![{escape(p['about'])}](images/photos/{name}.jpg)</code></div>"
+                      for name, p in json.loads((ROOT / "data/photos.json").read_text()).items()) + "</div></section>")
 
 
 def build(root=ROOT, channels=None, out=None):

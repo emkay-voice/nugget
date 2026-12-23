@@ -28,7 +28,7 @@ def fake(text="It uses port 80{n}.", lead_big=False, notice=4):
             return {"items": [{"ids": [i], "why": "", "notice": notice} for i in ids[1:]] + [{"ids": ["c99"], "why": "", "notice": 5}], "lead_ids": ids[:1], "lead_big": lead_big, "stake": "o/r1"}
         keys = [k for k in ("lead", "stake", "w1", *(f"n{i}" for i in range(1, 9))) if f'<source id="{k}">' in task]
         body = lambda k: text.format(n=int(k[1:]) + 1) if k[0] == "n" else "Good news."
-        return {"pieces": [{"key": k, "headline": f"Head {'w' if k == 'w1' else ''}", "text": body(k), "keep": True, "problems": ""} for k in keys]}
+        return {"pieces": [{"key": k, "headline": f"Head {'w' if k == 'w1' else ''}", "text": body(k), "drawing": "lamp" if k in ("n1", "n2") else "no-such", "keep": True, "problems": ""} for k in keys]}
     return ask
 
 look = lambda url: {"files": []} if "/commits/" in url else {}
@@ -40,7 +40,9 @@ def test_news():
 def test_a_new_issue(root):
     name, draft, _ = writer.issue(material(), ALPHA, root, fake(), look)
     assert name == "issue-2" and draft.count("### ") == 6 and "https://github.com/o/r2/commit/0000002" in draft and "c99" not in draft
+    assert draft.count("(art/lamp.svg)") == 1 and draft.count("](art/") == 1 and draft.count("images/photos/") == 1
     (root / "_drafts/issue-2.md").write_text(draft)
+    assert "washing-gold" in draft and "washing-gold" not in writer.album(root)      # the next one gets another photo
     post = load(root / "_drafts/issue-2.md")
     assert post["number"] == "Issue 2" and post["pan"]["bright"] == 1 and "## New in camp" in draft and "2 repositories started" in draft
     again, more, _ = writer.issue(material(3), ALPHA, root, fake(), look)          # the latest is added to a draft that waits
@@ -50,13 +52,13 @@ def test_a_new_issue(root):
     for d in ("static",): shutil.copytree(ROOT / d, root / d)
     for f in ("site.yaml", "icon.png"): shutil.copy(ROOT / f, root)
     build(root, {**ALPHA, "channels": {**ALPHA["channels"]}})
-    assert "Pay dirt" in (root / "_site/proof-issue-2.html").read_text()
+    assert "Pay dirt" in (page := (root / "_site/proof-issue-2.html").read_text()) and '<figure class="photo">' in page and "La Roche, Seattle" in page
 
 def test_fills_a_draft_without_touching_the_rest(root):
     (root / "_drafts/issue-2.md").write_text("---\ntitle: T\ndate: 2026-12-23\nkind: issue\nweek: In the making\n---\n\nMy lead.\n\n## Stake of the week: s\n\nMine.\n\n## Old diggers, write home\n\nYours.\n")
     name, draft, _ = writer.issue(material(), ALPHA, root, fake(), look)
     heads = [l for l in draft.splitlines() if l.startswith("## ")]
-    assert name == "issue-2" and heads == ["## Pay dirt", "## The assay office", "## Stake of the week: s", "## New claims", "## New in camp", "## Old diggers, write home"]
+    assert name == "issue-2" and heads == ["## Pay dirt", "## The assay office", "## From the old album", "## Stake of the week: s", "## New claims", "## New in camp", "## Old diggers, write home"]
     assert "My lead." in draft and "Mine." in draft and "Yours." in draft and "In the making" not in draft
 
 def test_too_little_waits(root):
