@@ -69,6 +69,24 @@ def test_slips():
     assert 'data-slip="slip-1"' in body and "&lt;b&gt;mic" in after and "<b>mic" not in after
     assert slips.look_up("https://github.com/orgs", {}) is None and slips.look_up("https://github.com/nobody", {}) is None
 
+def test_a_draft_is_a_proof_until_printed(tmp_path):
+    import shutil
+    from print_draft import print_draft
+    for d in ("static", "_posts", "data"): shutil.copytree(ROOT / d, tmp_path / d)
+    for f in ("site.yaml", "icon.png"): shutil.copy(ROOT / f, tmp_path)
+    for d in ("queue", "_drafts"): (tmp_path / d).mkdir()
+    (tmp_path / "queue/2099-01-01-7-hi.md").write_text('---\ntitle: "Hi"\ndate: 2099-01-01\nkind: guest\nissue: 7\n---\n\nhello')
+    (tmp_path / "_drafts/issue-2.md").write_text('---\ntitle: "Two"\ndate: 2000-01-01\nkind: issue\nwith: [7]\n---\n\nlead\n\n## Pay dirt\n\n### a\n\nb')
+    build(tmp_path)
+    site = tmp_path / "_site"
+    proof = (site / "proof-issue-2.html").read_text()
+    assert "noindex" in proof and "_drafts/issue-2.md" in proof and (site / "proof-2099-01-01-7-hi.html").exists()
+    assert not any("proof-" in (site / f).read_text() for f in ("index.html", "archive.html", "feed.xml"))
+    assert print_draft("issue-2", root=tmp_path, today="2099-01-08").name == "2099-01-08-issue-2.md"
+    build(tmp_path)
+    assert "Two" in (site / "index.html").read_text() and not (site / "proof-issue-2.html").exists() and (site / "2099-01-01-7-hi.html").exists()
+    with pytest.raises(SystemExit): print_draft("../x", root=tmp_path)
+
 def test_every_issue_builds_whole():
     for p in build():
         assert "{{" not in (ROOT / "_site" / f"{p['slug']}.html").read_text()

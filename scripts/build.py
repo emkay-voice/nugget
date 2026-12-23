@@ -6,6 +6,8 @@ A post is Markdown with front matter, like OpenVoiceOS' blog: title, excerpt, da
 (a person's name, for signed pieces). A weekly issue (kind: issue) also has:
   week: the dates it covers          with: [7, 12]  the approved submissions it prints, by issue number
   pan: {total, moved, bright, label}  the picture beside the lead story
+A file in _drafts/ (issue-2.md) is a proof: built as proof-issue-2.html, which nothing links to and search
+engines are asked to leave out, until scripts/print_draft.py makes it a post.
 In a weekly issue the text before the first ## is the lead story, and {{channels}} is the assay office.
 """
 import json
@@ -44,6 +46,16 @@ def posts(root):
             post["day"] = taken[post["issue"]]["day"]
             out.append(post)
     return sorted(out, key=lambda p: (p["day"], p["kind"] == "issue", p["slug"]), reverse=True)
+
+
+def proofs(root, every):
+    """The drafts, each with the approved texts it will print."""
+    waiting = [load(p) for p in (root / "queue").glob("*.md")]
+    for path in sorted((root / "_drafts").glob("*.md")):
+        post = {**load(path), "file": path.name}
+        post["slug"] = f"proof-{path.stem}"
+        guests = [{**g, "slug": f"proof-{g['slug']}"} for g in waiting if g.get("issue") in (post.get("with") or [])]
+        yield post, guests, [*guests, *every]
 
 
 def html(text):
@@ -119,7 +131,7 @@ def assay(data):
             f'{day(date.fromisoformat(data["from"]))} to {day(date.fromisoformat(data["to"]))}.</p>')
 
 
-def content(post, site, every, root):
+def content(post, site, every, root, channels=None):
     kind = site["kinds"].get(post["kind"], "")
     if post["kind"] != "issue":
         who = post.get("author") or {}
@@ -132,7 +144,7 @@ def content(post, site, every, root):
                 f'<p><strong>{escape(post.get("excerpt", ""))}</strong></p>{html(post["body"])}{ai}{made}</article>')
     lead, _, rest = post["body"].partition("\n## ")
     kept = root / "data" / f"{post['slug']}.json"     # an issue keeps the channels as they were
-    office = assay(json.loads(kept.read_text())) if kept.exists() else ""
+    office = assay(json.loads(kept.read_text())) if kept.exists() else assay(channels) if channels else ""
     fill = lambda t: t.replace("<p>{{channels}}</p>", office)
     picture = pan(**post["pan"]) if post.get("pan") else ""
     own = [p for p in every if p.get("issue") in (post.get("with") or [])]
@@ -181,17 +193,17 @@ def with_slips(body, slips):
     return body, "".join(slip(u, slips[u], n) for u, n in made.items()) + ('<script src="slips.js" defer></script>' if made else "")
 
 
-def page(site, title, body, about="", path=""):
+def page(site, title, body, about="", path="", proof=""):
     body, slips = with_slips(body, site.get("slips", {}))
     full = site["title"] if not title else f"{title} – {site['title']}"
     about = escape(about or site["description"])
     links = "".join(f'<a href="{escape(u)}">{escape(n)}</a>' for n, u in site["links"].items())
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{escape(full)}</title><meta name="description" content="{about}">
+<title>{escape(full)}</title>{'<meta name="robots" content="noindex">' if proof else ""}<meta name="description" content="{about}">
 <link rel="canonical" href="{site['url']}{path}"><link rel="icon" href="icon.png">
 <meta property="og:title" content="{escape(full)}"><meta property="og:description" content="{about}"><meta property="og:image" content="{site['url']}icon.png"><meta property="og:url" content="{site['url']}{path}">
-<link rel="alternate" type="application/rss+xml" title="{escape(site['title'])}" href="feed.xml"><link rel="stylesheet" href="style.css"></head><body>
+<link rel="alternate" type="application/rss+xml" title="{escape(site['title'])}" href="feed.xml"><link rel="stylesheet" href="style.css"></head><body>{proof}
 <header class="w"><div class="mast"><a class="name" href="./">{escape(site['title'])}</a><p>{escape(site['motto'])}</p></div>
 <nav><a href="./">Latest issue</a><a href="channels.html">The assay office</a><a href="archive.html">Old papers</a><a href="{escape(site['write'])}">Write for the paper</a><a href="{escape(site['tip'])}">Suggest a story</a><a href="feed.xml">RSS</a></nav></header>
 <main>{body}</main>
@@ -236,6 +248,11 @@ def build(root=ROOT, channels=None, out=None):
     write = lambda name, text: (out / name).write_text(text)
     for p in every:
         write(f"{p['slug']}.html", page(site, p["title"], content(p, site, every, root), p.get("excerpt", ""), f"{p['slug']}.html"))
+    for post, guests, all_of_them in proofs(root, every):
+        edit = f"{site['repo']}/edit/main/_drafts/{post['file']}"
+        note = f'<p class="proof"><b>Proof</b> Not printed yet. <a href="{edit}">Correct it on GitHub</a></p>'
+        for p in (post, *guests):
+            write(f"{p['slug']}.html", page(site, p["title"], content(p, site, all_of_them, root, channels), p.get("excerpt", ""), f"{p['slug']}.html", note))
     now = next((p for p in every if p["kind"] == "issue"), None)
     fresh = [p for p in every if p is not now and now and p["day"] >= now["day"]]
     rest = [p for p in every if p is not now and p not in fresh]

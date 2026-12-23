@@ -29,6 +29,7 @@ section.w{padding-block:40px 6px}section p,section li{max-width:44em}
 summary{cursor:pointer;padding:10px 0}
 footer{background:var(--gold);color:#16130c;margin-top:48px}footer .w{padding-block:26px}footer p{max-width:44em}footer nav{justify-content:flex-start;border:0;padding:0}
 @media(min-width:1260px){body{margin-block:32px}}
+.proof{margin:0;padding:11px 20px;text-align:center;background:#a3301c;color:#fff}.proof b{font:400 20px/1 Abril,Georgia,serif;margin-right:8px}
 /* pictures are printed: one ink on the paper */
 img[src^="images/"]{filter:grayscale(1) sepia(.35) contrast(1.15);mix-blend-mode:multiply}
 img[src^="images/icons/"]{display:block;width:76px;height:76px;object-fit:contain;margin:0 auto 12px;border-radius:14px}

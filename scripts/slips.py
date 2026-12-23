@@ -75,7 +75,7 @@ def look_up(link, shelf, ask=get):
 def main():
     path = ROOT / "data/slips.json"
     known = json.loads(path.read_text()) if path.exists() else {}
-    text = "".join(p.read_text() for d in ("_posts", "queue") for p in sorted((ROOT / d).glob("*.md")))
+    text = "".join(p.read_text() for d in ("_posts", "queue", "_drafts") for p in sorted((ROOT / d).glob("*.md")))
     links = {u for u in re.findall(r"\]\((https://github\.com/[^\s)#?]+)\)", text) if LINK.match(u)}
     new = sorted(links - set(known))
     shelf = {"/".join(e["source"].split("/")[3:5]).lower(): e for e in get(KLONDIKE)} if new else {}

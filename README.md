@@ -43,6 +43,9 @@ The assay office is counted by a script. Signed pieces are written by the people
 - A submission waits until it gets a label: `approved` queues it for the next issue, which prints it by
   naming its number in `with:`. `publish now` prints it at once. A text changed after that needs the label again.
 - A suggested story (`tip`) is written when it gets `approved`.
+- The next issue is a draft in `_drafts/`, such as `issue-2.md`. An issue in this repo then links to its proof on
+  the site and to where it can be corrected; the proof follows within a few minutes of each correction.
+  `publish now` on that issue prints it, dated today.
 - Pictures: `python scripts/art.py owner/repo` copies a repo's icon, `owner/repo:docs/screen.png` a picture
   from it, with the credit. Only from repos with an open license. The site prints them in one ink.
 - Pointing at a link to a commit, a repo or a person on GitHub shows a slip about it. `python scripts/slips.py`

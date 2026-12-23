@@ -1,0 +1,72 @@
+name: Proof
+
+# A draft in _drafts/ gets an issue with links to its proof and to where it can
+# be corrected. The label "publish now" on that issue prints it.
+on:
+  push:
+    branches: [main]
+    paths: ["_drafts/**"]
+  workflow_dispatch: {}
+  issues:
+    types: [labeled]
+
+permissions:
+  contents: write
+  issues: write
+  actions: write
+
+concurrency:
+  group: proof-${{ github.event_name }}
+
+env:
+  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+jobs:
+  tell:
+    if: github.event_name != 'issues'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          for path in _drafts/*.md; do
+            [ -e "$path" ] || continue
+            name=$(basename "$path" .md)
+            open=$(gh issue list --state open --label proof --limit 100 --json title --jq '.[].title')
+            if grep -qxF "Proof: $name" <<< "$open"; then continue; fi
+            {
+              echo "The next issue is ready to be read:"
+              echo
+              echo "- **Read it:** https://emkay.ai/nugget/proof-$name.html (it takes a few minutes to appear)"
+              echo "- **Correct it:** https://github.com/$GITHUB_REPOSITORY/edit/main/_drafts/$name.md – save, and the proof follows"
+              echo "- **Print it:** put the label \`publish now\` on this issue"
+              echo
+              echo "It is not on the front page or in the feed until it is printed."
+            } > say.md
+            gh issue create --title "Proof: $name" --label proof --body-file say.md
+          done
+
+  print:
+    if: >
+      github.event_name == 'issues' && github.event.label.name == 'publish now' &&
+      contains(github.event.issue.labels.*.name, 'proof') &&
+      github.event.issue.user.login == 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    env:
+      TITLE: ${{ github.event.issue.title }}
+      NUMBER: ${{ github.event.issue.number }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: git clone --quiet --filter=blob:none https://github.com/OpenVoiceOS/ovos-releases
+      - run: python3 scripts/channels.py ovos-releases > channels.json
+      - run: |
+          python3 scripts/print_draft.py "${TITLE#Proof: }" channels.json
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A _drafts _posts data
+          git commit -qm "Print ${TITLE#Proof: }"
+          git pull -q --rebase origin main
+          git push -q
+          gh workflow run deploy.yml --ref main
+          gh issue close "$NUMBER" --comment "Printed. It is on the front page in a few minutes."
