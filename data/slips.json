@@ -35,6 +35,16 @@
   "date": "2026-12-22",
   "sha": "982d0ac"
  },
+ "https://github.com/OpenVoiceOS/ovos-buildroot": {
+  "kind": "repo",
+  "title": "ovos-buildroot",
+  "repo": "OpenVoiceOS/ovos-buildroot",
+  "text": "Open Voice Operating System - Buildroot edition is a minimalistic linux OS bringing the OVOS voice assistant to embbeded, low-spec headless and/or small (touch)screen devices.",
+  "type": "Infrastructure",
+  "languages": 0,
+  "license": "Apache-2.0",
+  "since": "2018"
+ },
  "https://github.com/OpenVoiceOS/ovos-dinkum-listener/commit/3246341": {
   "kind": "commit",
   "done": "Repaired",
@@ -43,6 +53,25 @@
   "repo": "OpenVoiceOS/ovos-dinkum-listener",
   "date": "2026-12-22",
   "sha": "3246341"
+ },
+ "https://github.com/OpenVoiceOS/ovos-i2csound": {
+  "kind": "repo",
+  "title": "ovos-i2csound",
+  "repo": "OpenVoiceOS/ovos-i2csound",
+  "text": "Script for i2c HAT detection",
+  "type": "Infrastructure",
+  "languages": 0,
+  "license": "Apache-2.0",
+  "since": "2023"
+ },
+ "https://github.com/OpenVoiceOS/ovos-i2csound/commit/2f1dbe3": {
+  "kind": "commit",
+  "done": "Changed",
+  "title": "Fixed detection and upload of driver for Mark 2 device",
+  "text": "",
+  "repo": "OpenVoiceOS/ovos-i2csound",
+  "date": "2026-12-05",
+  "sha": "2f1dbe3"
  },
  "https://github.com/OpenVoiceOS/ovos-microphone-plugin-sounddevice/commit/1553d8b": {
   "kind": "commit",
@@ -79,6 +108,38 @@
   "repo": "OpenVoiceOS/ovos-skill-weather",
   "date": "2026-12-22",
   "sha": "65a4d96"
+ },
+ "https://github.com/builderjer": {
+  "kind": "person",
+  "title": "builderjer",
+  "login": "builderjer",
+  "group": false,
+  "count": 2,
+  "shelf": [
+   "ovos-diagnostics",
+   "ovos-backend-ui"
+  ],
+  "here": []
+ },
+ "https://github.com/emkay-voice/ovos-adventure-plugin-sunken-ship": {
+  "kind": "repo",
+  "title": "The sunken ship",
+  "repo": "emkay-voice/ovos-adventure-plugin-sunken-ship",
+  "text": "Trapped in a wreck at the bottom of the sea – find a way out. Based on Åke Forslund's Underwater Adventure.",
+  "type": "Adventure Plugin",
+  "languages": 14,
+  "license": "GPL-3.0",
+  "since": "2026"
+ },
+ "https://github.com/emkay-voice/ovos-skill-adventure": {
+  "kind": "repo",
+  "title": "Adventures",
+  "repo": "emkay-voice/ovos-skill-adventure",
+  "text": "Voice adventures: explore, pick things up and solve puzzles by voice, with pictures and music. Say \"let's play an adventure\". Adventures come as plugins, or from skills made in Emkay Blocks.",
+  "type": "Skill",
+  "languages": 14,
+  "license": "Apache-2.0",
+  "since": "2026"
  },
  "https://github.com/emkay-voice/ovos-skill-build-buddy": {
   "kind": "repo",
@@ -120,11 +181,48 @@
   "license": "Apache-2.0",
   "since": "2026"
  },
+ "https://github.com/forslund": {
+  "kind": "person",
+  "title": "Åke",
+  "login": "forslund",
+  "group": false,
+  "count": 0,
+  "shelf": [],
+  "here": [
+   "underwater-adventure",
+   "underwater-adventure-skill"
+  ]
+ },
+ "https://github.com/forslund/underwater-adventure": {
+  "kind": "repo",
+  "title": "underwater-adventure",
+  "repo": "forslund/underwater-adventure",
+  "text": "A simple text adventure game",
+  "type": "",
+  "languages": 0,
+  "license": "GPL-3.0",
+  "since": "2019"
+ },
+ "https://github.com/forslund/underwater-adventure-skill": {
+  "kind": "repo",
+  "title": "underwater-adventure-skill",
+  "repo": "forslund/underwater-adventure-skill",
+  "text": "A small adventure game",
+  "type": "",
+  "languages": 0,
+  "license": "GPL-3.0",
+  "since": "2019"
+ },
  "https://github.com/iBreve": {
   "kind": "person",
   "title": "iBreve",
+  "login": "iBreve",
+  "group": true,
   "count": 1,
   "shelf": [
+   "ovos-skill-workwell-orchestrator"
+  ],
+  "here": [
    "ovos-skill-workwell-orchestrator"
   ]
  },
@@ -137,5 +235,14 @@
   "languages": 1,
   "license": "Apache-2.0",
   "since": "2026"
+ },
+ "https://github.com/j1nx": {
+  "kind": "person",
+  "title": "Peter Steenbergen",
+  "login": "j1nx",
+  "group": false,
+  "count": 0,
+  "shelf": [],
+  "here": []
  }
 }

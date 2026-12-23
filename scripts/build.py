@@ -183,9 +183,11 @@ def slip(link, s, number):
         head, stamp = "Claim deed", s["type"] or "Claim"
         rest = text + f"<dl>{row('Lies at', s['repo'])}{row('Languages', s['languages'])}{row('Licence', s['license'])}{row('Staked in', s['since'])}</dl>"
     else:
-        head, stamp = "Miner’s licence", "Digger"
+        head, stamp = ("Company papers", "Outfit") if s.get("group") else ("Miner’s licence", "Digger")
         more = f" and {s['count'] - len(s['shelf'])} more" if s["count"] > len(s["shelf"]) else ""
-        rest = f"<dl>{row('On Klondike’s shelf', ', '.join(s['shelf']) + more)}</dl>"
+        rest = (f"<dl>{row('Known as', s['login'] if s['login'] != s['title'] else '')}"
+                f"{row('On Klondike’s shelf', ', '.join(s['shelf']) + more)}"
+                f"{row('In this paper', ', '.join(s['here']) if not s['shelf'] else '')}</dl>")
     return (f'<div class="slip {s["kind"]}" id="slip-{number}" role="tooltip" hidden><div><small>{head}</small><strong>{escape(s["title"])}</strong>'
             f'{rest}<b class="stamp">{escape(stamp)}</b><small>Click to open it on GitHub</small></div></div>')
 

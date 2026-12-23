@@ -4,7 +4,8 @@
 
 Looked up when the paper is built, so a reader's browser never asks GitHub about anything. What is
 already in data/slips.json is not asked for again; a link that can't be looked up just has no slip.
-Of a person it holds only the GitHub name and what they have on Klondike's shelf.
+Of a person it holds only the GitHub name, the name they show there, what they have on Klondike's shelf
+and which of their repos the paper links to.
 """
 import json
 import os
@@ -56,16 +57,19 @@ def repo(name, entry, found):
             "since": found["created_at"][:4]}
 
 
-def person(login, shelf):
-    own = [e for e in shelf.values() if e["author"].lower() == login.lower()]
-    return {"kind": "person", "title": login, "count": len(own),
-            "shelf": [e["name"] for e in sorted(own, key=lambda e: e.get("last_updated") or "", reverse=True)[:4]]} if own else None
+def person(login, shelf, found, links=()):
+    own = sorted((e for e in shelf.values() if e["author"].lower() == login.lower()),
+                 key=lambda e: e.get("last_updated") or "", reverse=True)
+    here = {m[2] for m in map(LINK.match, links) if m and m[2] and m[1].lower() == login.lower()}
+    return {"kind": "person", "title": found.get("name") or found["login"], "login": found["login"],
+            "group": found.get("type") == "Organization", "count": len(own), "shelf": [e["name"] for e in own[:4]],
+            "here": sorted(here)}
 
 
-def look_up(link, shelf, ask=get):
+def look_up(link, shelf, ask=get, links=()):
     owner, name, sha = LINK.match(link).groups()
     if not name:
-        return None if owner.lower() in NOT_PEOPLE else person(owner, shelf)
+        return None if owner.lower() in NOT_PEOPLE else person(owner, shelf, ask(f"https://api.github.com/users/{owner}"), links)
     full = f"{owner}/{name}"
     if sha:
         return commit(full, ask(f"https://api.github.com/repos/{full}/commits/{sha}"))
@@ -77,11 +81,11 @@ def main():
     known = json.loads(path.read_text()) if path.exists() else {}
     text = "".join(p.read_text() for d in ("_posts", "queue", "_drafts") for p in sorted((ROOT / d).glob("*.md")))
     links = {u for u in re.findall(r"\]\((https://github\.com/[^\s)#?]+)\)", text) if LINK.match(u)}
-    new = sorted(links - set(known))
+    new = sorted(u for u in links if u not in known or known[u]["kind"] == "person")
     shelf = {"/".join(e["source"].split("/")[3:5]).lower(): e for e in get(KLONDIKE)} if new else {}
     for link in new:
         try:
-            slip = look_up(link, shelf)
+            slip = look_up(link, shelf, links=links)
         except (OSError, KeyError, ValueError) as why:
             print("no slip:", link, why)
             continue

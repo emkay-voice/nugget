@@ -67,7 +67,12 @@ def test_slips():
     from build import with_slips
     body, after = with_slips('<a href="https://github.com/a/b/commit/3246341">x</a>', {"https://github.com/a/b/commit/3246341": one})
     assert 'data-slip="slip-1"' in body and "&lt;b&gt;mic" in after and "<b>mic" not in after
-    assert slips.look_up("https://github.com/orgs", {}) is None and slips.look_up("https://github.com/nobody", {}) is None
+    assert slips.look_up("https://github.com/orgs", {}) is None 
+    ake = slips.look_up("https://github.com/forslund", {}, lambda _: {"login": "forslund", "name": "Åke Forslund", "type": "User"},
+                        ["https://github.com/forslund/underwater-adventure", "https://github.com/a/b"])
+    assert ake["title"] == "Åke Forslund" and ake["here"] == ["underwater-adventure"]
+    _, after = with_slips('<a href="https://github.com/forslund">x</a>', {"https://github.com/forslund": ake})
+    assert "In this paper" in after and "forslund" in after and "Klondike" not in after
 
 def test_a_draft_is_a_proof_until_printed(tmp_path):
     import shutil
