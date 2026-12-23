@@ -17,7 +17,7 @@ def root(tmp_path):
 def material(n=6):
     commits = [{"id": f"c{i}", "repo": f"o/r{i}", "sha": f"000000{i}", "date": "2027-01-02", "message": f"feat: thing {i}\n\nport 80{i}", "about": "", "alpha": True} for i in range(1, n + 1)]
     return {"since": "2026-12-23", "until": "2027-01-08", "printed": "2026-12-23", "commits": commits, "read": n, "ours_new": 2, "claims": [], "camp": {"newbie": [{"repo": "newbie/x"}]},
-            "tips": [], "told": ["Old news"], "stakes": [{"repo": "o/r1", "about": "x"}], "owners": ["o"]}
+            "tips": [], "told": "Old news", "stakes": [{"repo": "o/r1", "about": "x"}], "owners": ["o"]}
 
 def fake(text="It uses port 80{n}.", lead_big=False, notice=4):
     """Claude, played by a script: answers each of the three questions."""

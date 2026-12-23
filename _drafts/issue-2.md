@@ -1,6 +1,6 @@
 ---
 title: "A new gold rush"
-excerpt: "324 of the OVOS repositories Klondike knows were started this year, more than in the three years before put together. Most of the digging is done by one gang. Also: the program that makes your sound card just work, and a sunken ship that sails again."
+excerpt: "327 of the OVOS repositories Klondike knows were started this year, more than in the three years before put together. Most of the digging is done by one gang. Also: the program that makes your sound card just work, and a sunken ship that sails again."
 date: 2026-12-23
 kind: issue
 number: Issue 2
@@ -14,18 +14,18 @@ bars:
     - [2022, 55, 0]
     - [2023, 70, 0]
     - [2024, 105, 1]
-    - [2025, 58, 0]
-    - [2026, 81, 243]
+    - [2025, 57, 0]
+    - [2026, 82, 245]
   note: Counted in Klondike on 23 December 2026, by the year each repository was started.
 week: News from 1 December 2026 to 23 December 2026
 news_until: 2026-12-23
 ---
 
-OVOS Klondike Mercantile has 718 repositories on its shelves. **324 of them were started this year.** That is more than in 2023, 2024 and 2025 put together.
+OVOS Klondike Mercantile has 720 repositories on its shelves. **327 of them were started this year.** That is more than in 2023, 2024 and 2025 put together.
 
-Before anyone buys a shovel: 243 of the 324 come from Emkay and andlo, the people behind this paper. It is mostly one gang, digging very fast. December alone has 118 new holes in the ground, and every one of them is ours.
+Before anyone buys a shovel: 245 of the 327 come from Emkay and andlo, the people behind this paper. It is mostly one gang, digging very fast. December alone has 120 new holes in the ground, and every one of them is ours.
 
-Take us out, and there is still good news. The others started 81 repositories this year, up from 58 last year, though not as many as the 105 in 2024. And of their 471 repositories, 189 have been worked on this month. The old mines are far from empty.
+Take us out, and there is still good news. The others started 82 repositories this year, up from 57 last year, though not as many as the 105 in 2024. And of their 471 repositories, 200 have been worked on this month. The old mines are far from empty.
 
 There are new faces too. Of the 50 other owners in Klondike, 12 put up their first OVOS repository this year. There is room for more: [here is how to get yours on the shelf.](https://emkay.ai/klondike/for-maintainers.html)
 
@@ -57,15 +57,15 @@ Revoke a client, and HiveMind also closes its open connection, at its next messa
 
 ### New Mark II driver and boot logo
 
-The installer now uses `mycroft-sj201-dkms` for sound, buttons and lights on the Mark II and DevKit, and the DevKit fan. With the GUI on, a Mark II shows the OVOS logo while starting. Reboot after installing. The logo screen notes say it was not tried on a Mark II. [See the change](https://github.com/OpenVoiceOS/ovos-installer/commit/b65fb91) [and here](https://github.com/OpenVoiceOS/ovos-installer/commit/ebdb0b3) [and here](https://github.com/OpenVoiceOS/ovos-installer/commit/a2db51d)
+The installer now uses `mycroft-sj201-dkms` for sound, buttons and lights on the Mark II and DevKit, and the DevKit fan. With the GUI on, a Mark II shows the OVOS logo while starting. Reboot after installing. The logo has not been tried on a real Mark II yet. [See the change](https://github.com/OpenVoiceOS/ovos-installer/commit/b65fb91) [and here](https://github.com/OpenVoiceOS/ovos-installer/commit/ebdb0b3) [and here](https://github.com/OpenVoiceOS/ovos-installer/commit/a2db51d)
 
 ### Load several skills at once
 
 OVOS can now load several skills at the same time, which can shorten startup. To try it, set `skills.parallel_load_workers` in `mycroft.conf` to a number such as `4`. The default is `1`. Measure with your own skills, because not all gain time. [See the change](https://github.com/OpenVoiceOS/ovos-core/commit/5ea542f)
 
-### Four skills learn Norwegian Bokmål
+### Six more skills learn Norwegian Bokmål
 
-The alerts, date and time, weather and volume skills now have Norwegian Bokmål, `nb-NO`. The texts were translated by machine. [See the change](https://github.com/OpenVoiceOS/ovos-skill-alerts/commit/df514bc) [and here](https://github.com/OpenVoiceOS/ovos-skill-date-time/commit/aefcccf) [and here](https://github.com/OpenVoiceOS/ovos-skill-weather/commit/c0ea9e3)
+The skills for alerts, date and time, volume, Wikipedia and naptime now have Norwegian Bokmål, `nb-NO`. So does the one that answers when OVOS does not understand you. The texts were translated by machine. [See the change](https://github.com/OpenVoiceOS/ovos-skill-alerts/commit/df514bc) [and here](https://github.com/OpenVoiceOS/ovos-skill-date-time/commit/aefcccf) [and here](https://github.com/OpenVoiceOS/ovos-skill-volume/commit/73880f6) [and here](https://github.com/OpenVoiceOS/ovos-skill-wikipedia/commit/5124b83) [and here](https://github.com/OpenVoiceOS/ovos-skill-naptime/commit/245fc5b) [and here](https://github.com/OpenVoiceOS/ovos-skill-fallback-unknown/commit/f22ee92)
 
 ## The assay office
 

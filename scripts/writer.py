@@ -107,13 +107,13 @@ def pick(material, ask, full):
                 "makes skills for it, would notice: something new they can say or do, something that was broken and now works, something they must act on. "
                 "Leave out work inside the code, tests, websites, documents, and anything that a later commit in the list took back. Put commits with the "
                 "same reason together, with the clearest first. Different repositories make a better page than eight from one. Rate notice from 1 (few will "
-                f"notice) to 5 (most will). Fewer good ones are better than many weak ones. Leave out what the paper has told already:\n"
-                + "\n".join(f"- {t}" for t in material["told"]) + f"{more}\n\n{lines}", shape(**shape_))
+                f"notice) to 5 (most will). Fewer good ones are better than many weak ones. Leave out what the paper has told already, also when it is only a part of a new item:\n"
+                + material["told"] + f"{more}\n\n{lines}", shape(**shape_))
     known, used, items = {c["id"]: c for c in material["commits"]}, set(), []
     found["lead_ids"] = [i for i in found.get("lead_ids", []) if i in known][:6]
     used |= set(found["lead_ids"])
     for item in sorted(found["items"], key=lambda i: -i["notice"]):
-        ids = [i for i in item["ids"] if i in known and i not in used][:4]
+        ids = [i for i in item["ids"] if i in known and i not in used][:8]
         used |= set(ids)
         if ids and item["notice"] >= 2:
             items.append({"ids": ids, "notice": item["notice"]})
@@ -136,7 +136,7 @@ def whole(ids, material, look=get):
         except (OSError, ValueError):
             files = []
         files.sort(key=lambda f: bool(re.search(r"test|\.lock$|CHANGELOG|version\.py|locale/(?!en)", f["filename"])))
-        diff = "\n".join(f"--- {f['filename']}\n{(f.get('patch') or '')[:1500]}" for f in files[:12])[:6000]
+        diff = "\n".join(f"--- {f['filename']}\n{(f.get('patch') or '')[:1500]}" for f in files[:12])[:6000 if len(ids) < 4 else 1500]
         out.append(f"Repository: {c['repo']} – {c['about']}\nOn the alpha channel's list: {'yes' if c['alpha'] else 'no'}\nDate: {c['date']}\n\n{c['message']}\n\n{diff}")
     return "\n\n==========\n\n".join(out)
 
@@ -227,7 +227,7 @@ def issue(material, channels, root, ask, look=get, anyway=False):
         others.append({"key": "stake", "job": "stake", "repo": stake["repo"], "source": json.dumps(stake, ensure_ascii=False) + "\n\n" + readme(stake["repo"], look)[:7000]})
     good |= make(others, ask, report) if others else {}
 
-    see = lambda ids: " ".join(f"[{'See the change' if n == 0 else 'and here'}](https://github.com/{known[i]['repo']}/commit/{known[i]['sha']})" for n, i in enumerate(ids[:3]))
+    see = lambda ids: " ".join(f"[{'See the change' if n == 0 else 'and here'}](https://github.com/{known[i]['repo']}/commit/{known[i]['sha']})" for n, i in enumerate(ids))
     article = lambda key, link: f"### {good[key]['headline']}\n\n{good[key]['text']} {link}"
     news = [article(p["key"], see(p["ids"])) for p in pieces if p["key"] != "lead" and p["key"] in good]
     if not news:

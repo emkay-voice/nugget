@@ -99,8 +99,10 @@ def collect(channels, since=None, root=ROOT, ask=get, today=None):
     for e in others:
         if e["author"] not in seen:
             camp.setdefault(e["author"], []).append(small(e))
-    headlines = re.findall(r"^(?:###? |title: )(.+)$", told, re.M)
-    return {"since": since, "until": today, "printed": printed, "told": headlines[-60:], "commits": [{"id": f"c{i}", **c} for i, c in enumerate(found, 1)],
+    # the text of the last two issues, and of what waits, so that nothing is told twice
+    before = [p.read_text() for p in [*sorted((root / "_posts").glob("*-issue-*.md"))[-2:], *sorted((root / "_drafts").glob("*.md"))]]
+    before = re.sub(r"\[[^\]]*\]\([^)]*\)", "", "\n".join(before))
+    return {"since": since, "until": today, "printed": printed, "told": before, "commits": [{"id": f"c{i}", **c} for i, c in enumerate(found, 1)],
             "read": len(active), "ours_new": sum(e["author"] in OURS for e in fresh), "claims": new, "camp": camp, "tips": tips(ask),
             "stakes": [small(e) for e in active if e.get("description") and f"github.com/{name(e)}" not in told],
             "owners": sorted(seen | {e["author"] for e in shelf})}
