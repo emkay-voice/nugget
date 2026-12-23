@@ -65,7 +65,7 @@ img[src^="art/"]{float:right;width:132px;height:auto;margin:2px 0 10px 22px}img[
 .case li{text-align:center;padding-block:22px}.case li img[src^="art/"]{float:none;display:block;width:auto;height:170px;max-width:100%;margin:0 auto 10px}.case code{font-size:13px}
 @media(max-width:480px){img[src^="art/"]{width:96px;margin-left:14px}}
 /* the old album: prints with a white edge, yellowed */
-.photo{margin:18px auto;max-width:560px;break-inside:avoid}.photo img{display:block;width:100%;max-height:560px;object-fit:contain;border:9px solid #fffaea;outline:1px solid var(--line);box-shadow:0 3px 10px #2a1f0833}
+.photo{margin:18px auto;max-width:560px;break-inside:avoid}.photo img{display:block;width:auto;max-width:100%;max-height:560px;margin:0 auto;border:9px solid #fffaea;outline:1px solid var(--line);box-shadow:0 3px 10px #2a1f0833}
 img[src^="images/photos/"]{filter:sepia(.62) contrast(.96);mix-blend-mode:normal}
 .photo figcaption{font-style:italic;margin-top:10px;text-align:center}.photo figcaption small{display:block;font-style:normal}
 .from-the-old-album{text-align:center}.album{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px 32px;margin-top:18px}.album>div{text-align:center;padding-bottom:18px}.album code{font-size:13px}
