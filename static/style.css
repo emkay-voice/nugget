@@ -20,7 +20,6 @@ nav{display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:center;border-top:3
 section.w{padding-block:40px 6px}section p,section li{max-width:44em}
 .pay-dirt .items{columns:2;column-gap:40px;column-rule:1px solid var(--line);margin-top:18px}.items article{break-inside:avoid;padding-bottom:18px}.items p{margin:.35em 0}
 @media(max-width:760px){.pay-dirt .items{columns:1}}
-section:not(.pay-dirt) .items{max-width:46em}section:not(.pay-dirt) .items article{padding-top:14px}
 .assay{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:3px double var(--line);margin-top:18px}.assay>div{padding:18px 20px}.assay>div+div{border-left:1px solid var(--line)}.assay b{font:400 34px/1.1 Abril,Georgia,serif;display:block}
 @media(max-width:760px){.assay{grid-template-columns:minmax(0,1fr)}.assay>div{padding-inline:0}.assay>div+div{border-left:0;border-top:1px solid var(--line)}}
 .stop-press{border:4px solid var(--ink)}section.stop-press{max-width:1120px;padding:20px 22px;margin-top:34px}@media(max-width:1160px){section.stop-press{margin-inline:20px}}
@@ -30,5 +29,15 @@ section:not(.pay-dirt) .items{max-width:46em}section:not(.pay-dirt) .items artic
 summary{cursor:pointer;padding:10px 0}
 footer{background:var(--gold);color:#16130c;margin-top:48px}footer .w{padding-block:26px}footer p{max-width:44em}footer nav{justify-content:flex-start;border:0;padding:0}
 @media(min-width:1260px){body{margin-block:32px}}
-img[src^="images/icons/"]{width:60px;height:60px;object-fit:contain;float:left;margin:4px 14px 6px 0;border-radius:10px}.items article{display:flow-root}
-img[src^="images/art/"]{display:block;margin:18px 0 6px;border:1px solid var(--line)}
+/* pictures are printed: one ink on the paper */
+img[src^="images/"]{filter:grayscale(1) sepia(.35) contrast(1.15);mix-blend-mode:multiply}
+img[src^="images/icons/"]{display:block;width:76px;height:76px;object-fit:contain;margin:0 auto 12px;border-radius:14px}
+img[src^="images/art/"]{display:block;margin:18px auto 6px;border:1px solid var(--line)}
+@media(prefers-color-scheme:dark){img[src^="images/"]{mix-blend-mode:normal}}
+/* new claims: small ads in frames */
+.new-claims .items{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:22px;margin-top:22px}
+.new-claims article{display:flex;flex-direction:column;text-align:center;border:1px solid var(--line);outline:1px solid var(--line);outline-offset:4px;margin:5px;padding:22px 20px 18px}
+.new-claims article h3{font-size:27px;margin-bottom:12px}.new-claims article h3 a{text-decoration:none}.new-claims article h3 a:hover{text-decoration:underline}
+/* longer texts run in two columns, like a paper */
+@media(min-width:861px){.from-the-editor,.stake-of-the-week,.new-in-camp{columns:2;column-gap:44px;column-rule:1px solid var(--line)}.from-the-editor h2,.stake-of-the-week h2,.new-in-camp h2{column-span:all;margin-bottom:12px}.from-the-editor li{break-inside:avoid}.new-in-camp .items article{break-inside:auto;display:block}}
+section>h2+p,article>h3+p{margin-top:.3em}
