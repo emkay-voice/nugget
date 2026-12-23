@@ -3,7 +3,8 @@
 @font-face{font-family:"Source Serif";src:url(serif.woff2);font-weight:200 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02DC,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212}
 :root{color-scheme:light dark;--bg:light-dark(#f4ead0,#1b1710);--ink:light-dark(#1d180d,#f4efe2);--soft:light-dark(#5e5439,#b9b09c);--gold:#f3b91c;--line:light-dark(#3a3120,#8d846f)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Serif",Georgia,serif;overflow-x:clip}
+html{background:light-dark(#fff,#0e0c08)}
+body{max-width:1200px;margin:0 auto;background:var(--bg);box-shadow:0 0 0 1px light-dark(#d9ccaa,#352e20),0 6px 34px light-dark(#5a48202e,#0000);color:var(--ink);font:17px/1.55 "Source Serif",Georgia,serif;overflow-x:clip}
 h1,h2,h3,.name{font-family:Abril,Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
 h2{font-size:34px}h3{font-size:22px}p{margin:.6em 0}img{max-width:100%;height:auto}
 a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}a:focus-visible,summary:focus-visible{outline:3px solid currentColor;outline-offset:3px}
@@ -28,3 +29,4 @@ section:not(.pay-dirt) .items{max-width:46em}section:not(.pay-dirt) .items artic
 .more{border-block:3px double var(--line);margin-top:40px;padding-block:24px}
 summary{cursor:pointer;padding:10px 0}
 footer{background:var(--gold);color:#16130c;margin-top:48px}footer .w{padding-block:26px}footer p{max-width:44em}footer nav{justify-content:flex-start;border:0;padding:0}
+@media(min-width:1260px){body{margin-block:32px}}
