@@ -1,14 +1,34 @@
 ---
-title: "Issue 2 is being dug out"
-excerpt: "The program that makes your sound card just work, a sunken ship from 2019 that sails again, and more to come."
+title: "A new gold rush"
+excerpt: "324 of the OVOS repositories Klondike knows were started this year, more than in the three years before put together. Most of the digging is done by one gang. Also: the program that makes your sound card just work, and a sunken ship that sails again."
 date: 2026-12-23
 kind: issue
 number: Issue 2
 week: In the making
 with: []
+bars:
+  title: New OVOS repositories a year
+  names: [everyone else, Emkay and andlo]
+  rows:
+    - [2020, 30, 0]
+    - [2021, 56, 1]
+    - [2022, 55, 0]
+    - [2023, 70, 0]
+    - [2024, 105, 1]
+    - [2025, 58, 0]
+    - [2026, 81, 243]
+  note: Counted in Klondike on 23 December 2026, by the year each repository was started.
 ---
 
-This is a proof. The lead story, the changes you may notice and the new claims come when there is enough to tell.
+OVOS Klondike Mercantile has 718 repositories on its shelves. **324 of them were started this year.** That is more than in 2023, 2024 and 2025 put together.
+
+Before anyone buys a shovel: 243 of the 324 come from Emkay and andlo, the people behind this paper. It is mostly one gang, digging very fast. December alone has 118 new holes in the ground, and every one of them is ours.
+
+Take us out, and there is still good news. The others started 81 repositories this year, up from 58 last year, though not as many as the 105 in 2024. And of their 471 repositories, 189 have been worked on this month. The old mines are far from empty.
+
+There are new faces too. Of the 50 other owners in Klondike, 12 put up their first OVOS repository this year. There is room for more: [here is how to get yours on the shelf.](https://emkay.ai/klondike/for-maintainers.html)
+
+*Klondike only sees what is on GitHub today. Repositories that were deleted are not counted, and a few are older than OpenVoiceOS itself, from the Mycroft days.*
 
 ## Stake of the week: the program that makes your sound card just work
 

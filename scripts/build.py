@@ -5,7 +5,8 @@
 A post is Markdown with front matter, like OpenVoiceOS' blog: title, excerpt, date, kind, author
 (a person's name, for signed pieces). A weekly issue (kind: issue) also has:
   week: the dates it covers          with: [7, 12]  the approved submissions it prints, by issue number
-  pan: {total, moved, bright, label}  the picture beside the lead story
+  pan: {total, moved, bright, label}  the picture beside the lead story, or
+  bars: {title, names: [a, b], rows: [[label, a, b], ...], note}  bars in two parts
 A file in _drafts/ (issue-2.md) is a proof: built as proof-issue-2.html, which nothing links to and search
 engines are asked to leave out, until scripts/print_draft.py makes it a post.
 In a weekly issue the text before the first ## is the lead story, and {{channels}} is the assay office.
@@ -99,6 +100,16 @@ def pan(total, moved, bright, label):
             + text(488, f"Bright: {bright}", f"{label} · Dark gold: {moved - bright} others moved") + "</svg>")
 
 
+def bars(title, names, rows, note=""):
+    """A bar in two parts for each row, with the sum after it."""
+    most = max(a + b for _, a, b in rows)
+    part = lambda n, kind: f'<i class="{kind}" style="width:{n / most * 100:.2f}%"></i>' if n else ""
+    line = lambda label, a, b: (f'<tr><th scope="row">{escape(str(label))}</th><td><span>{part(a, "a")}{part(b, "b")}</span></td>'
+                                f'<td>{a + b}<span class="sr"> ({a} {escape(names[0])}, {b} {escape(names[1])})</span></td></tr>')
+    return (f'<figure class="bars"><figcaption><b>{escape(title)}</b><br><i class="a"></i> {escape(names[0])} <i class="b"></i> {escape(names[1])}</figcaption>'
+            f'<table><tbody>{"".join(line(*row) for row in rows)}</tbody></table>{f"<small>{escape(note)}</small>" if note else ""}</figure>')
+
+
 def day(d):
     return f"{d.day} {d:%B %Y}"
 
@@ -146,7 +157,7 @@ def content(post, site, every, root, channels=None):
     kept = root / "data" / f"{post['slug']}.json"     # an issue keeps the channels as they were
     office = assay(json.loads(kept.read_text())) if kept.exists() else assay(channels) if channels else ""
     fill = lambda t: t.replace("<p>{{channels}}</p>", office)
-    picture = pan(**post["pan"]) if post.get("pan") else ""
+    picture = pan(**post["pan"]) if post.get("pan") else bars(**post["bars"]) if post.get("bars") else ""
     own = [p for p in every if p.get("issue") in (post.get("with") or [])]
     return (f'<div class="w date"><span>{escape(str(post.get("number", kind)))}</span><span>{escape(str(post.get("week", day(post["day"]))))}</span>'
             f'<span>Written by AI from the code</span></div>'
