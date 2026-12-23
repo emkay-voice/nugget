@@ -51,6 +51,12 @@ def test_a_queued_text_waits_for_an_issue(tmp_path):
     assert len(build(tmp_path)) == before + 2
     assert 'href="2027-01-01-7-hi.html"' in (tmp_path / "_site/index.html").read_text()
 
+def test_art_asks_first():
+    import art
+    one = {"source": "https://github.com/a/b", "icon": "https://raw.githubusercontent.com/a/b/main/i.png", "license": None}
+    assert "ask before" in art.take("a/b", {"a/b": one})
+    assert "somewhere else" in art.take("a/b", {"a/b": {**one, "license": "MIT", "icon": "https://cdn.example/i.svg"}})
+
 def test_every_issue_builds_whole():
     for p in build():
         assert "{{" not in (ROOT / "_site" / f"{p['slug']}.html").read_text()

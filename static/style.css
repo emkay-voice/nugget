@@ -30,3 +30,5 @@ section:not(.pay-dirt) .items{max-width:46em}section:not(.pay-dirt) .items artic
 summary{cursor:pointer;padding:10px 0}
 footer{background:var(--gold);color:#16130c;margin-top:48px}footer .w{padding-block:26px}footer p{max-width:44em}footer nav{justify-content:flex-start;border:0;padding:0}
 @media(min-width:1260px){body{margin-block:32px}}
+img[src^="images/icons/"]{width:60px;height:60px;object-fit:contain;float:left;margin:4px 14px 6px 0;border-radius:10px}.items article{display:flow-root}
+img[src^="images/art/"]{display:block;margin:18px 0 6px;border:1px solid var(--line)}
