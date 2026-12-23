@@ -202,7 +202,7 @@ def page(site, title, body, about="", path="", proof=""):
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{escape(full)}</title>{'<meta name="robots" content="noindex">' if proof else ""}<meta name="description" content="{about}">
 <link rel="canonical" href="{site['url']}{path}"><link rel="icon" href="icon.png">
-<meta property="og:title" content="{escape(full)}"><meta property="og:description" content="{about}"><meta property="og:image" content="{site['url']}icon.png"><meta property="og:url" content="{site['url']}{path}">
+<meta property="og:title" content="{escape(full)}"><meta property="og:description" content="{about}"><meta property="og:image" content="{site['url']}preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta property="og:url" content="{site['url']}{path}">
 <link rel="alternate" type="application/rss+xml" title="{escape(site['title'])}" href="feed.xml"><link rel="stylesheet" href="style.css"></head><body>{proof}
 <header class="w"><div class="mast"><a class="name" href="./">{escape(site['title'])}</a><p>{escape(site['motto'])}</p></div>
 <nav><a href="./">Latest issue</a><a href="channels.html">The assay office</a><a href="archive.html">Old papers</a><a href="{escape(site['write'])}">Write for the paper</a><a href="{escape(site['tip'])}">Suggest a story</a><a href="feed.xml">RSS</a></nav></header>
