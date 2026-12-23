@@ -73,7 +73,7 @@ def photo(m):
     if not p:
         return m[0]
     return (f'<figure class="photo"><img src="images/photos/{m[1]}.jpg" alt="{escape(p["about"])}" width="{p["width"]}" height="{p["height"]}" loading="lazy">'
-            f'<figcaption>{escape(p["about"])}, {escape(p["year"])}. <small><a href="{escape(p["source"])}">{escape(p["credit"][:1].upper() + p["credit"][1:])}</a></small></figcaption></figure>')
+            f'<figcaption>{escape(p["about"])}, {escape(p["year"])}. <small>{"Somebody has sneaked in. Can you find them? The real photo: " if p.get("guests") else ""}<a href="{escape(p["source"])}">{escape(p["credit"][:1].upper() + p["credit"][1:])}</a></small></figcaption></figure>')
 
 
 def sections(text, fill=lambda t: t):
@@ -281,6 +281,7 @@ def type_case(root):
     return (f'<section class="w"><h2>The type case</h2><p>The pictures this paper prints with. They are our own drawings, under the same licence as the rest of the paper. '
             f'Put the line under a picture in an article, and it stands beside the text.</p><ul class="cards case">{"".join(shown)}</ul></section>'
             + '<section class="w"><h2>The old album</h2><p>Photos and prints from the years of the gold rush, from Wikimedia Commons and the University of Calgary, where they are marked as public domain. '
+            'Mark 1, Mark II or the OVOS egg has sneaked into each of them. The link under a picture leads to the real one. '
             'Put the line in a paragraph of its own, and the caption and the credit come by themselves.</p>' + album(False) + "</section>"
             + '<section class="w"><h2>The album that never was</h2><p>Jokes of our own, and they say so under the picture.</p>' + album(True) + "</section>")
 

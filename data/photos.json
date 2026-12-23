@@ -5,7 +5,11 @@
   "credit": "La Roche, Seattle; from Léon Boillot, Aux mines d'or du Klondike, 1899",
   "source": "https://commons.wikimedia.org/wiki/File:BOILLOT(1899)_p185_LAVAGE_DE_L%27OR_AU_PAN.-DESSIN_DE_GOTORBE,_PHOTOGRAPHIE_DE_LA_ROCHE,_%C3%80_SEATTLE.jpg",
   "width": 1000,
-  "height": 639
+  "height": 639,
+  "guests": [
+   "Mark 1",
+   "the OVOS egg"
+  ]
  },
  "mark-1": {
   "about": "Mark 1 at the photographer's, with its first gold",
@@ -22,7 +26,10 @@
   "credit": "La Roche, Seattle; from Léon Boillot, Aux mines d'or du Klondike, 1899",
   "source": "https://commons.wikimedia.org/wiki/File:BOILLOT(1899)_p209_CONVOI_DE_MINEURS.-PHOTOGRAPHIE_DE_LA_ROCHE,_%C3%80_SEATTLE.jpg",
   "width": 892,
-  "height": 900
+  "height": 900,
+  "guests": [
+   "Mark 1"
+  ]
  },
  "claim": {
   "about": "A claim at work, with a log cabin",
@@ -30,7 +37,10 @@
   "credit": "drawn by Taylor from a photo by La Roche; from Léon Boillot, Aux mines d'or du Klondike, 1899",
   "source": "https://commons.wikimedia.org/wiki/File:BOILLOT(1899)_p157_UN_CLAIM_EN_EXPLOITATION._DESSIN_DE_TAYLOR,_PHOTOGRAPHIE_DE_LA_ROCHE,_%C3%80_SEATTLE.jpg",
   "width": 850,
-  "height": 900
+  "height": 900,
+  "guests": [
+   "Mark 1"
+  ]
  },
  "mark-2": {
   "about": "Mark II, who grew the moustache for the occasion",
@@ -47,7 +57,11 @@
   "credit": "La Roche, Seattle; from Léon Boillot, Aux mines d'or du Klondike, 1899",
   "source": "https://commons.wikimedia.org/wiki/File:BOILLOT(1899)_p217_EXPLOITATION_D%27UN_PLACER_PAR_LA_M%C3%89THODE_HYDRAULIQUE.-PHOTOGRAPHIE_DE_LA_ROCHE_%C3%80_SEATTLE.jpg",
   "width": 1000,
-  "height": 665
+  "height": 665,
+  "guests": [
+   "Mark 1",
+   "the OVOS egg"
+  ]
  },
  "sail-sleds": {
   "about": "Sledges with sails on frozen Lake Laberge",
@@ -55,7 +69,10 @@
   "credit": "La Roche, Seattle; from Léon Boillot, Aux mines d'or du Klondike, 1899",
   "source": "https://commons.wikimedia.org/wiki/File:BOILLOT(1899)_p103_TRA%C3%8ENEAUX_%C3%80_VOILES_SUR_LE_LAC_LABERGE._D%27APR%C3%88S_UNE_PHOTOGRAPHIE_DE_LA_ROCHE,_%C3%80_SEATTLE.jpg",
   "width": 1000,
-  "height": 855
+  "height": 855,
+  "guests": [
+   "Mark II"
+  ]
  },
  "ship-in-ice": {
   "about": "A ship caught in the ice where the Yukon meets the sea",
@@ -63,7 +80,11 @@
   "credit": "La Roche, Seattle; from Léon Boillot, Aux mines d'or du Klondike, 1899",
   "source": "https://commons.wikimedia.org/wiki/File:BOILLOT(1899)_p211_NAVIRE_PRIS_DANS_LA_GLACE_%C3%80_L%27EMBOUCHURE_DU_YUKON._PHOTOGRAPHIE_DE_LA_ROCHE_%C3%80_SEATTLE.jpg",
   "width": 866,
-  "height": 900
+  "height": 900,
+  "guests": [
+   "Mark 1",
+   "the OVOS egg"
+  ]
  },
  "marks-in-dawson": {
   "about": "Mark 1 and Mark II on 2nd Avenue, Dawson City",
@@ -80,7 +101,11 @@
   "credit": "drawn by Jouas from the author's sketch; from Léon Boillot, Aux mines d'or du Klondike, 1899",
   "source": "https://commons.wikimedia.org/wiki/File:BOILLOT(1899)_p213_STEAMERS_DU_YUKON._DESSIN_DE_JOUAS,_D%27APR%C3%88S_LE_CROQUIS_DE_L%27AUTEUR.jpg",
   "width": 641,
-  "height": 900
+  "height": 900,
+  "guests": [
+   "Mark 1",
+   "the OVOS egg"
+  ]
  },
  "prospectors": {
   "about": "A group of prospectors",
@@ -88,7 +113,11 @@
   "credit": "from Mary E. Hitchcock, Two Women in the Klondike, 1899",
   "source": "https://commons.wikimedia.org/wiki/File:HITCHCOCK(1899)_p293_A_GROUP_OF_PROSPECTORS.jpg",
   "width": 872,
-  "height": 900
+  "height": 900,
+  "guests": [
+   "Mark 1",
+   "the OVOS egg"
+  ]
  },
  "tramway": {
   "about": "A man riding the tramway over the Chilkoot Pass",
@@ -96,7 +125,10 @@
   "credit": "Arthur Clarence Pillsbury",
   "source": "https://commons.wikimedia.org/wiki/File:Man_riding_on_Chilkoot_Pass_tramway,_ca._1899_-_DPLA_-_245d74309c9cd36286f6e6e3c32fe846.jpg",
   "width": 1000,
-  "height": 777
+  "height": 777,
+  "guests": [
+   "Mark II"
+  ]
  },
  "sternwheeler": {
   "about": "The sternwheeler Joseph Closset at Five Finger Rapids",
@@ -104,7 +136,10 @@
   "credit": "Arthur Clarence Pillsbury",
   "source": "https://commons.wikimedia.org/wiki/File:%22Joseph_Closset%22_stern_wheeler_at_Five_Finger_Rapids_on_Yukon_River,_ca._1899_-_DPLA_-_0bd553b319d603189583a6341b9fd7fe.jpg",
   "width": 1000,
-  "height": 806
+  "height": 806,
+  "guests": [
+   "Mark II"
+  ]
  },
  "dyea-trail": {
   "about": "Miners and packers on the Dyea trail",
@@ -112,7 +147,10 @@
   "credit": "Keystone View Company",
   "source": "https://commons.wikimedia.org/wiki/File:Gold_miners_and_packers_on_Dyea_Trial_(Trail),_Alaska_(NYPL_b11707249-G89F307_011F).tif",
   "width": 448,
-  "height": 484
+  "height": 484,
+  "guests": [
+   "Mark 1"
+  ]
  },
  "stage-sleigh": {
   "about": "The sleigh of the Eagle and Dawson stage line",
@@ -120,7 +158,11 @@
   "credit": "photographer not known",
   "source": "https://commons.wikimedia.org/wiki/File:%22B.S._Downing_Eagle_%26_Dawson_Stage_Line%22_between_Eagle_and_Forty_Mile,_ca._February_1904_-_DPLA_-_f381e751c952e0412acd2bee730e1818.jpg",
   "width": 1000,
-  "height": 704
+  "height": 704,
+  "guests": [
+   "Mark II",
+   "the OVOS egg"
+  ]
  },
  "laundry": {
   "about": "Mrs. G. I. Lowe's laundry on the Klondike",
@@ -128,7 +170,11 @@
   "credit": "E. A. Hegg; Glenbow Library and Archives, University of Calgary, CU1299200",
   "source": "https://digitalcollections.ucalgary.ca/asset-management/2R3BF1RPXHA9",
   "width": 1000,
-  "height": 645
+  "height": 645,
+  "guests": [
+   "Mark 1",
+   "the OVOS egg"
+  ]
  },
  "supper": {
   "about": "Miners at supper, cutting the bread with a hand axe",
@@ -136,7 +182,10 @@
   "credit": "E. A. Hegg; Glenbow Library and Archives, University of Calgary, CU1299194",
   "source": "https://digitalcollections.ucalgary.ca/asset-management/2R3BF1RPXZYW",
   "width": 1000,
-  "height": 716
+  "height": 716,
+  "guests": [
+   "Mark 1"
+  ]
  },
  "dog-team": {
   "about": "A dog team with a load of logs on 2nd Avenue, Dawson City",
@@ -144,7 +193,11 @@
   "credit": "photographer not known; Glenbow Library and Archives, University of Calgary, CU1298872",
   "source": "https://digitalcollections.ucalgary.ca/asset-management/2R3BF1RPQ4_D",
   "width": 1000,
-  "height": 728
+  "height": 728,
+  "guests": [
+   "Mark II",
+   "the OVOS egg"
+  ]
  },
  "haircuts": {
   "about": "Men lined up for haircuts at Thirty Mile",
@@ -152,7 +205,11 @@
   "credit": "photographer not known; Glenbow Library and Archives, University of Calgary, NA-25-11 (CU1102970)",
   "source": "https://digitalcollections.ucalgary.ca/asset-management/2R3BF1O24OBP",
   "width": 487,
-  "height": 338
+  "height": 338,
+  "guests": [
+   "Mark II",
+   "the OVOS egg"
+  ]
  },
  "turkeys": {
   "about": "A pack train of turkeys on the way to Dawson City",
@@ -160,6 +217,10 @@
   "credit": "photographer not known; Glenbow Library and Archives, University of Calgary, NA-3602-1 (CU198741)",
   "source": "https://digitalcollections.ucalgary.ca/asset-management/2R3BF1OA82ZS",
   "width": 495,
-  "height": 259
+  "height": 259,
+  "guests": [
+   "Mark 1",
+   "the OVOS egg"
+  ]
  }
 }
