@@ -1,0 +1,62 @@
+name: Write for The Klondike Nugget
+description: An editorial, a guest post or a letter to the editor, in your own words.
+title: "For the paper: "
+labels: [submission]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for writing! Your text is printed as you wrote it, under your name. The editor reads it first and may ask you about something here in the issue. Nothing is printed until the editor has said yes.
+
+        This issue is public from the moment you send it.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is it?
+      description: Editorials are for the paper's own editors.
+      options:
+        - Guest post
+        - Letter to the editor
+        - Editorial
+    validations:
+      required: true
+  - type: input
+    id: headline
+    attributes:
+      label: Headline
+      placeholder: How I taught my grandmother's radio to talk
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: In one or two sentences
+      description: Shown on the front page and in the feed.
+    validations:
+      required: true
+  - type: input
+    id: byline
+    attributes:
+      label: Name to print
+      description: Leave it empty to use your GitHub name.
+  - type: input
+    id: ai
+    attributes:
+      label: Help from AI
+      description: Fine to use, and we say so in print. For example "Claude helped with the English". Leave it empty if there was none.
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Before you send
+      options:
+        - label: I wrote this, and I may share the pictures in it.
+          required: true
+        - label: The Klondike Nugget may print it and keep it online.
+          required: true
+  - type: textarea
+    id: text
+    attributes:
+      label: Your text
+      description: Markdown. Drag pictures in, and give each one a short description. 300 to 1200 words is a good length; a letter can be shorter.
+    validations:
+      required: true

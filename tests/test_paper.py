@@ -1,0 +1,52 @@
+import json, subprocess, sys
+from datetime import date
+from pathlib import Path
+import pytest
+ROOT = Path(__file__).parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+import channels, submission
+from build import build, html
+
+def test_parse_and_step():
+    assert channels.parse("# x\novos-core[mycroft]>=1.3.1,<1.4.0 # why\nOVOS_utils\n") == {"ovos-core": ">=1.3.1,<1.4.0", "ovos-utils": ""}
+    assert channels.step(">=0.1.3a2", ">=0.2.0a1") and not channels.step(">=0.1.3a2", ">=0.1.4a1")
+
+@pytest.fixture
+def repo(tmp_path):
+    r = tmp_path / "rel"; r.mkdir()
+    git = lambda *a: subprocess.run(["git", "-C", r, "-c", "user.name=a", "-c", "user.email=a@b", *a], check=True, capture_output=True)
+    git("init", "-q")
+    for text in ("ovos-core>=1.3.1,<1.4.0\nold>=1\n", "ovos-core>=2.1.0,<3.0.0\nnew>=1\n", "# a note\novos-core>=2.1.0,<3.0.0\nnew>=1\n"):
+        (r / "constraints-stable.txt").write_text(text); git("add", "."); git("commit", "-qm", "x")
+    return r
+
+def test_stop_press_once(repo, tmp_path):
+    posts = tmp_path / "p"; posts.mkdir()
+    wrote = channels.stop_press(repo, posts)
+    assert len(wrote) == 1 and "from `>=1.3.1,<1.4.0` to `>=2.1.0,<3.0.0`" in wrote[0].read_text()
+    assert "Added: new." in wrote[0].read_text() and channels.stop_press(repo, posts) == []
+
+def test_nothing_harmful_gets_by():
+    out = html('<script>x</script><img src=x onerror=y> [a](javascript:z)\n\n<style>b</style>')
+    assert "script" not in out and "onerror" not in out and "style" not in out
+
+def test_pictures(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    u = "https://github.com/user-attachments/assets/ab-1"
+    assert submission.pictures(f"![a]({u}) {u}2", 7, lambda _: b"\x89PNG..") == "![a](images/7/1.png) images/7/2.png"
+    with pytest.raises(submission.Refused): submission.pictures(u, 7, lambda _: b"<svg")
+
+def test_a_queued_text_waits_for_an_issue(tmp_path):
+    import shutil
+    for d in ("static", "_posts", "data"): shutil.copytree(ROOT / d, tmp_path / d)
+    for f in ("site.yaml", "icon.png"): shutil.copy(ROOT / f, tmp_path)
+    (tmp_path / "queue").mkdir()
+    (tmp_path / "queue/2027-01-01-7-hi.md").write_text('---\ntitle: "Hi"\ndate: 2027-01-01\nkind: guest\nissue: 7\n---\n\nhello')
+    before = len(build(tmp_path))
+    (tmp_path / "_posts/2027-01-08-issue-x.md").write_text('---\ntitle: "X"\ndate: 2027-01-08\nkind: issue\nwith: [7]\n---\n\nlead\n\n## Pay dirt\n\n### a\n\nb')
+    assert len(build(tmp_path)) == before + 2
+    assert 'href="2027-01-01-7-hi.html"' in (tmp_path / "_site/index.html").read_text()
+
+def test_every_issue_builds_whole():
+    for p in build():
+        assert "{{" not in (ROOT / "_site" / f"{p['slug']}.html").read_text()

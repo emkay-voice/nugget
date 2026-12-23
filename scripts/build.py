@@ -1,0 +1,221 @@
+"""Builds the paper: _posts/*.md and the channels -> _site/.
+
+    python scripts/build.py [channels.json]
+
+A post is Markdown with front matter, like OpenVoiceOS' blog: title, excerpt, date, kind, author
+(a person's name, for signed pieces). A weekly issue (kind: issue) also has:
+  week: the dates it covers          with: [7, 12]  the approved submissions it prints, by issue number
+  pan: {total, moved, bright, label}  the picture beside the lead story
+In a weekly issue the text before the first ## is the lead story, and {{channels}} is the assay office.
+"""
+import json
+import math
+import re
+import shutil
+import sys
+from datetime import date, datetime, timezone
+from email.utils import format_datetime
+from html import escape
+from pathlib import Path
+
+import markdown
+import nh3
+import yaml
+
+ROOT = Path(__file__).resolve().parent.parent
+TAGS = nh3.ALLOWED_TAGS - {"map", "area"}
+
+
+def load(path):
+    text = path.read_text()
+    _, front, body = text.split("---\n", 2) if text.startswith("---\n") else (0, "", text)
+    post = yaml.safe_load(front) or {}
+    day = post["date"] if isinstance(post["date"], date) else date.fromisoformat(str(post["date"])[:10])
+    return {**post, "day": day, "slug": path.stem, "body": body.strip(), "kind": post.get("kind", "issue")}
+
+
+def posts(root):
+    """The printed posts, newest first: _posts, and the queued ones a weekly issue has taken in."""
+    out = [load(p) for p in (root / "_posts").glob("*.md")]
+    taken = {n: p for p in out for n in p.get("with") or []}
+    for path in (root / "queue").glob("*.md"):
+        post = load(path)
+        if post.get("issue") in taken:
+            post["day"] = taken[post["issue"]]["day"]
+            out.append(post)
+    return sorted(out, key=lambda p: (p["day"], p["kind"] == "issue", p["slug"]), reverse=True)
+
+
+def html(text):
+    """Markdown to clean HTML. Guests' texts go through here too, so no script or style gets by."""
+    raw = markdown.markdown(text, extensions=["tables", "fenced_code", "sane_lists", "smarty"])
+    raw = nh3.clean(raw, tags=TAGS, url_schemes={"http", "https", "mailto"}, link_rel="noopener")
+    return raw.replace("<table>", '<div class="scroll"><table>').replace("</table>", "</table></div>")
+
+
+def sections(text, fill=lambda t: t):
+    """## parts as sections named after their heading, with each ### in it as an article."""
+    out = []
+    for part in re.split(r"^## ", text, flags=re.M)[1:]:
+        head, _, body = part.partition("\n")
+        intro, *items = re.split(r"^### ", body, flags=re.M)
+        name = re.sub(r"[^a-z]+", "-", head.split(":")[0].lower()).strip("-")
+        out.append(f'<section class="w {name}"><h2>{html(head)[3:-4]}</h2>{fill(html(intro))}'
+                   + (('<div class="items">' + "".join(f"<article>{fill(html('### ' + i))}</article>" for i in items) + "</div>")
+                      if items else "") + "</section>")
+    return "".join(out)
+
+
+def pan(total, moved, bright, label):
+    """A gold pan with a grain for each package: bright, other moved, and the rest."""
+    grains = []
+    for i in range(total):
+        r, t = math.sqrt((i + .5) / total), i * 2.39996
+        x, y = 260 + r * 204 * math.cos(t), 252 + r * 160 * math.sin(t)
+        size, color = (10.5, "#ffd84a") if i < bright else (8.5, "#c48f12") if i < moved else (5, "#7a735f")
+        dots = []
+        for a in range(7):
+            q, m = a / 7 * math.tau + i, size * (.82 + .3 * abs(math.sin(i * 3.1 + a * 2.3)))
+            dots.append(f"{x + m * math.cos(q):.1f},{y + m * math.sin(q):.1f}")
+        grains.append(f'<polygon points="{" ".join(dots)}" fill="{color}"/>')
+    text = lambda y, b, rest: (f'<text x="260" y="{y}" text-anchor="middle" fill="#16130c" font-size="19">'
+                               f'<tspan font-weight="700">{escape(b)}</tspan> {escape(rest)}</text>')
+    return (f'<svg viewBox="0 0 520 500" role="img" aria-label="{escape(f"A gold pan with {total} grains, one per package. {moved} moved, {bright} of them: {label}.")}">'
+            '<ellipse cx="260" cy="262" rx="250" ry="206" fill="#16130c"/><ellipse cx="260" cy="250" rx="250" ry="204" fill="#4b4637"/>'
+            '<ellipse cx="260" cy="252" rx="222" ry="178" fill="#2b271d"/>' + "".join(grains)
+            + text(30, f"{total} grains,", "one per package on alpha")
+            + text(488, f"Bright: {bright}", f"{label} · Dark gold: {moved - bright} others moved") + "</svg>")
+
+
+def day(d):
+    return f"{d.day} {d:%B %Y}"
+
+
+def core(spec):
+    m = re.match(r">=(\d+\.\d+)[\w.]*,<(\d+)\.(\d+)", spec)
+    if not m:
+        return ""
+    low, high = m[1], f"{m[2]}.{m[3]}"
+    return f"ovos-core {low}.x" if int(high.split(".")[1]) == int(low.split(".")[1]) + 1 else f"ovos-core {low} and up, below {high}"
+
+
+def assay(data):
+    """The three channels side by side."""
+    cells = []
+    for name, c in data["channels"].items():
+        big = [m["package"] for m in c["moved"] if m["big"]]
+        n = len(c["moved"]) + len(c["added"]) + len(c["removed"])
+        says = [f"{len(c[k])} {k}: {', '.join(c[k])}." for k in ("added", "removed") if c[k]]
+        if big:
+            says.append(f"Bigger steps: {', '.join(big)}.")
+        if core(c["core"]):
+            says.append(core(c["core"]) + ".")
+        if not n and c["last"]:
+            says.append(f"Last changed {day(date.fromisoformat(c['last']))}.")
+        cells.append(f"<div><h3>{name.capitalize()}</h3><b>{f'{n} moved' if n else 'No change'}</b>"
+                     f"<p>{escape(' '.join(says))}</p></div>")
+    return (f'<div class="assay">{"".join(cells)}</div><p class="s">Counted from the channel lists in '
+            f'<a href="https://github.com/OpenVoiceOS/ovos-releases">OpenVoiceOS/ovos-releases</a>, '
+            f'{day(date.fromisoformat(data["from"]))} to {day(date.fromisoformat(data["to"]))}.</p>')
+
+
+def content(post, site, every, root):
+    kind = site["kinds"].get(post["kind"], "")
+    if post["kind"] != "issue":
+        who = post.get("author") or {}
+        name = escape(who.get("name", ""))
+        by = (f'By <a href="{escape(who["url"])}">{name}</a> · ' if str(who.get("url", "")).startswith("https://github.com/")
+              else f"By {name} · " if name else "")
+        ai = f'<p class="s">Help from AI: {escape(post["ai"])}</p>' if post.get("ai") else ""
+        made = '<p class="s">Written by a template from the channel lists.</p>' if post["kind"] == "stop-press" else ""
+        return (f'<article class="w plain"><p class="s">{by}{kind} · {day(post["day"])}</p><h1>{escape(post["title"])}</h1>'
+                f'<p><strong>{escape(post.get("excerpt", ""))}</strong></p>{html(post["body"])}{ai}{made}</article>')
+    lead, _, rest = post["body"].partition("\n## ")
+    kept = root / "data" / f"{post['slug']}.json"     # an issue keeps the channels as they were
+    office = assay(json.loads(kept.read_text())) if kept.exists() else ""
+    fill = lambda t: t.replace("<p>{{channels}}</p>", office)
+    picture = pan(**post["pan"]) if post.get("pan") else ""
+    own = [p for p in every if p.get("issue") in (post.get("with") or [])]
+    return (f'<div class="w date"><span>{escape(str(post.get("number", kind)))}</span><span>{escape(str(post.get("week", day(post["day"]))))}</span>'
+            f'<span>Written by AI from the code</span></div>'
+            f'<div class="lead"><div class="w{" has-pan" if picture else ""}"><div><h1>{escape(post["title"])}</h1>{html(lead)}</div>'
+            f'{f"<div>{picture}</div>" if picture else ""}</div></div>{sections("## " + rest, fill) if rest else ""}'
+            + (f'<section class="w"><h2>In your own words</h2>{cards(own, site)}</section>' if own else ""))
+
+
+def cards(some, site):
+    return '<ul class="cards">' + "".join(
+        f'<li><span class="s">{site["kinds"].get(p["kind"], "")} · {day(p["day"])}</span><h3><a href="{p["slug"]}.html">{escape(p["title"])}</a></h3>'
+        f'<p>{escape(p.get("excerpt", ""))}</p></li>' for p in some) + "</ul>"
+
+
+def page(site, title, body, about="", path=""):
+    full = site["title"] if not title else f"{title} – {site['title']}"
+    about = escape(about or site["description"])
+    links = "".join(f'<a href="{escape(u)}">{escape(n)}</a>' for n, u in site["links"].items())
+    return f"""<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{escape(full)}</title><meta name="description" content="{about}">
+<link rel="canonical" href="{site['url']}{path}"><link rel="icon" href="icon.png">
+<meta property="og:title" content="{escape(full)}"><meta property="og:description" content="{about}"><meta property="og:image" content="{site['url']}icon.png"><meta property="og:url" content="{site['url']}{path}">
+<link rel="alternate" type="application/rss+xml" title="{escape(site['title'])}" href="feed.xml"><link rel="stylesheet" href="style.css"></head><body>
+<header class="w"><div class="mast"><a class="name" href="./">{escape(site['title'])}</a><p>{escape(site['motto'])}</p></div>
+<nav><a href="./">This week</a><a href="channels.html">The assay office</a><a href="archive.html">Old papers</a><a href="{escape(site['write'])}">Write for the paper</a><a href="feed.xml">RSS</a></nav></header>
+<main>{body}</main>
+<footer><div class="w"><h3>How this paper is made</h3><p>OVOS Klondike Mercantile finds what is new, OVOS Atlas reads the code, and an AI writes it up. Links in the text go to the change itself. Signed pieces are written by the people who sign them.</p>
+<p>Something wrong about your work, or would you rather not be mentioned? <a href="{escape(site['wrong'])}">Tell us</a> and we will put it right in print.</p><nav>{links}<a href="{site['repo']}">Source</a></nav></div></footer></body></html>
+"""
+
+
+def feed(site, every):
+    full = lambda h: re.sub(r'(src|href)="(?!https?:|mailto:|#)', rf'\1="{site["url"]}', h)
+    when = lambda d: format_datetime(datetime(d.year, d.month, d.day, 6, tzinfo=timezone.utc))
+    items = "".join(f"<item><title>{escape(p['title'])}</title><link>{site['url']}{p['slug']}.html</link>"
+                    f"<guid>{site['url']}{p['slug']}.html</guid><pubDate>{when(p['day'])}</pubDate>"
+                    f"<category>{escape(site['kinds'].get(p['kind'], ''))}</category><description>{escape(full(html(p['body'].replace('{{channels}}', ''))))}</description></item>"
+                    for p in every[:30])
+    return (f'<?xml version="1.0" encoding="utf-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>{escape(site["title"])}</title>'
+            f'<link>{site["url"]}</link><description>{escape(site["description"])}</description><language>en</language>'
+            f'<atom:link href="{site["url"]}feed.xml" rel="self" type="application/rss+xml"/>{items}</channel></rss>\n')
+
+
+def channel_page(data):
+    parts = []
+    for name, c in data["channels"].items():
+        rows = "".join(f"<tr><td>{escape(m['package'])}</td><td><code>{escape(m['from'] or 'any')}</code></td><td><code>{escape(m['to'] or 'any')}</code></td></tr>"
+                       for m in sorted(c["moved"], key=lambda m: (not m["big"], m["package"])))
+        if rows:
+            parts.append(f'<h2>Moved on {name}</h2><p>The bigger steps come first.</p><div class="scroll"><table><thead><tr><th>Package</th><th>Before</th><th>Now</th></tr></thead><tbody>{rows}</tbody></table></div>')
+    return (f'<section class="w"><h2>The assay office</h2><p>What OpenVoiceOS\' three channels weigh right now. This page is made every day from the channel lists, without any AI.</p>{assay(data)}</section>'
+            + (f'<section class="w">{"".join(parts)}</section>' if parts else ""))
+
+
+def build(root=ROOT, channels=None, out=None):
+    site, every = yaml.safe_load((root / "site.yaml").read_text()), posts(root)
+    out = out or root / "_site"
+    shutil.rmtree(out, ignore_errors=True)
+    shutil.copytree(root / "static", out)
+    shutil.copy(root / "icon.png", out)
+    if (root / "images").exists():
+        shutil.copytree(root / "images", out / "images")
+    write = lambda name, text: (out / name).write_text(text)
+    for p in every:
+        write(f"{p['slug']}.html", page(site, p["title"], content(p, site, every, root), p.get("excerpt", ""), f"{p['slug']}.html"))
+    now = next((p for p in every if p["kind"] == "issue"), None)
+    fresh = [p for p in every if p is not now and now and p["day"] >= now["day"]]
+    rest = [p for p in every if p is not now and p not in fresh]
+    front = content(now, site, every, root) if now else ""
+    if fresh:
+        front = f'<section class="w"><h2>Just in</h2>{cards(fresh, site)}</section>' + front
+    if rest:
+        front += f'<section class="w"><h2>Earlier</h2>{cards(rest[:6], site)}</section>'
+    write("index.html", page(site, "", front))
+    write("archive.html", page(site, "Old papers", f'<section class="w"><h2>Old papers</h2>{cards(every, site)}</section>', path="archive.html"))
+    write("channels.html", page(site, "The assay office", channel_page(channels) if channels else
+                                '<section class="w"><h2>The assay office</h2><p>Closed right now.</p></section>', path="channels.html"))
+    write("feed.xml", feed(site, every))
+    return every
+
+
+if __name__ == "__main__":
+    print(len(build(channels=json.loads(Path(sys.argv[1]).read_text()) if len(sys.argv) > 1 else None)), "posts")

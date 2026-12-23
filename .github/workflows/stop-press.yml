@@ -1,0 +1,39 @@
+name: Stop press
+
+# When stable or testing changes, a short piece is drafted from a template and
+# waits in a pull request. Merging it prints it.
+on:
+  schedule:
+    - cron: "41 */6 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: stop-press
+
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: git clone --quiet --filter=blob:none https://github.com/OpenVoiceOS/ovos-releases
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          python3 scripts/channels.py ovos-releases --stop-press _posts | while read -r path; do
+            key=$(basename "$path" .md | cut -d- -f4-)
+            branch="stop-press-$key"
+            # one draft per change: a closed one is a no, and is not made again
+            if [ "$(gh pr list --state all --head "$branch" --json number --jq length)" != 0 ]; then continue; fi
+            git checkout -q -B "$branch" origin/main
+            git add "$path"
+            git commit -qm "Stop press: $key"
+            git push -qf origin "$branch"
+            gh pr create --head "$branch" --title "Stop press: $key" \
+              --body "The channel list changed. Read the draft; merging prints it, closing drops it."
+          done

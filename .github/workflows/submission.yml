@@ -1,0 +1,49 @@
+name: Take in an approved submission
+
+# Only people with triage rights can set a label, so the label is the editor's
+# yes: "approved" puts the text in the next issue, "publish now" prints it.
+on:
+  issues:
+    types: [labeled]
+
+permissions:
+  contents: write
+  issues: write
+  actions: write
+
+concurrency:
+  group: submissions
+  cancel-in-progress: false
+
+jobs:
+  take-in:
+    if: >
+      contains(github.event.issue.labels.*.name, 'submission') &&
+      (github.event.label.name == 'approved' || github.event.label.name == 'publish now')
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      NUMBER: ${{ github.event.issue.number }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - id: post
+        run: python3 scripts/submission.py
+      - if: steps.post.outputs.ok == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          mkdir -p queue _posts images
+          git add -A queue _posts images
+          git diff --cached --quiet && exit 0
+          git commit -m "Take in submission #$NUMBER"
+          for attempt in 1 2 3; do
+            git push && exit 0
+            git pull --rebase origin main
+          done
+          exit 1
+      - run: gh issue comment "$NUMBER" --body-file say.txt
+      # a push made with GITHUB_TOKEN starts no other workflow, so ask for the print
+      - if: steps.post.outputs.ok == 'true'
+        run: gh workflow run deploy.yml --ref main

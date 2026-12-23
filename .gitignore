@@ -1,0 +1,5 @@
+_site/
+__pycache__/
+/channels.json
+/ovos-releases/
+/say.txt

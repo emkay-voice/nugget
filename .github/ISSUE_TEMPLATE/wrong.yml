@@ -1,0 +1,19 @@
+name: Something is wrong
+description: A mistake in the paper, or a wish not to be mentioned.
+title: "Wrong: "
+labels: [correction]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Which piece?
+      placeholder: https://emkay.ai/nugget/...
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What should be changed?
+      description: If you made what we wrote about, your word counts most. You can also ask to be left out.
+    validations:
+      required: true

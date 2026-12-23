@@ -1,0 +1,70 @@
+# <img src='https://raw.githubusercontent.com/emkay-voice/nugget/main/icon.png' card_color='#1E2735' width='50' height='50' style='vertical-align:bottom'/> The Klondike Nugget
+
+**A weekly paper about OpenVoiceOS** – at **[emkay.ai/nugget](https://emkay.ai/nugget/)**, with
+[RSS](https://emkay.ai/nugget/feed.xml). New skills and plugins, changes you may notice, and what moved on
+the stable, testing and alpha channels.
+
+It belongs with [OVOS Klondike Mercantile](https://emkay.ai/klondike/), which finds everything made for
+OpenVoiceOS, and [OVOS Atlas](https://emkay.ai/atlas/), which reads the code. The name is from the
+newspaper of the gold rush: The Klondike Nugget was printed in Dawson City from 1898 to 1903.
+
+## What is in it
+
+| | |
+|---|---|
+| **The lead story** | the week's most important news |
+| **Pay dirt** | changes you may notice |
+| **The assay office** | what moved on OpenVoiceOS' channels – [also every day](https://emkay.ai/nugget/channels.html) |
+| **Stop press** | a new stable or testing, or something that breaks, as soon as it is known |
+| **Stake of the week** | one skill or plugin, looked at properly |
+| **New claims** and **New in camp** | new repos, and a welcome to people who are new here |
+| **In your own words** | editorials, guest posts and letters |
+
+## Write for the paper
+
+Fill in [the form](https://github.com/emkay-voice/nugget/issues/new?template=write-for-the-nugget.yml). Your
+text is printed as you wrote it, under your name, once the editor has said yes.
+
+Something wrong, or would you rather not be mentioned?
+[Tell us](https://github.com/emkay-voice/nugget/issues/new?template=wrong.yml).
+
+## Who writes it
+
+The news is written by an AI from the code and the commits, and every item links to the change itself.
+The assay office is counted by a script. Signed pieces are written by the people who sign them.
+
+> The weekly issue is still put together by hand. Making its draft by itself, as a pull request the editor
+> reads, is the next step.
+
+## For the editor
+
+- A submission waits until it gets a label: `approved` queues it for the next issue, which prints it by
+  naming its number in `with:`. `publish now` prints it at once. A text changed after that needs the label again.
+- A change of stable or testing comes as a pull request with a drafted *Stop press*. Merge to print it, close to drop it.
+- A weekly issue is a file in `_posts/`. `scripts/build.py` tells what its front matter can hold.
+
+## How it is built
+
+`_posts/*.md` is Markdown with front matter, much like [OpenVoiceOS' blog](https://github.com/OpenVoiceOS/ovos-blogs).
+
+```bash
+pip install -r requirements.txt pytest
+git clone --filter=blob:none https://github.com/OpenVoiceOS/ovos-releases
+python scripts/channels.py ovos-releases > channels.json
+python scripts/build.py channels.json      # the site is in _site/
+python -m pytest tests
+```
+
+Everything that makes it this paper is in `site.yaml` and `static/style.css`.
+
+## Questions and ideas
+
+Ask, share an idea or show what you made in [Store & Skills](https://github.com/orgs/emkay-voice/discussions/categories/store-skills) in Emkay's discussions – reading needs no account. Something that doesn't work goes in this repo's [issues](https://github.com/emkay-voice/nugget/issues).
+
+## License
+
+Apache-2.0. Made by [emkay-voice](https://github.com/emkay-voice), maintained by Andreas Lorensen.
+Signed pieces belong to the people who wrote them.
+
+The typefaces are Abril Fatface by TypeTogether and Source Serif 4 by Adobe, both under the
+[SIL Open Font License](https://openfontlicense.org/).

@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: A repo that is missing or wrong in Klondike
+    url: https://emkay.ai/klondike/for-maintainers.html
+    about: The paper finds new work through OVOS Klondike Mercantile.
