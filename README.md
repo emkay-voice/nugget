@@ -45,6 +45,8 @@ The assay office is counted by a script. Signed pieces are written by the people
 - A suggested story (`tip`) is written when it gets `approved`.
 - Pictures: `python scripts/art.py owner/repo` copies a repo's icon, `owner/repo:docs/screen.png` a picture
   from it, with the credit. Only from repos with an open license. The site prints them in one ink.
+- Pointing at a link to a commit, a repo or a person on GitHub shows a slip about it. `python scripts/slips.py`
+  looks them up into `data/slips.json`; the site does it by itself when it is built.
 - A change of stable or testing comes as an issue with a drafted *Stop press*. `publish now` prints it, closing the issue drops it.
 - An issue is a file in `_posts/`. `scripts/build.py` tells what its front matter can hold.
 

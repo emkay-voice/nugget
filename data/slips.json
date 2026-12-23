@@ -1,0 +1,141 @@
+{
+ "https://github.com/JarbasHiveMind/HiveMind-core/commit/20cd401": {
+  "kind": "commit",
+  "done": "New find",
+  "title": "max_flood_hops bounds PROPAGATE and CASCADE forwarding",
+  "text": "",
+  "repo": "JarbasHiveMind/HiveMind-core",
+  "date": "2026-12-22",
+  "sha": "20cd401"
+ },
+ "https://github.com/OpenVoiceOS/ovos-PHAL-plugin-gpsd/commit/170f0cf": {
+  "kind": "commit",
+  "done": "Repaired",
+  "title": "Make the plugin load with the current ovos-utils and ovos-config",
+  "text": "",
+  "repo": "OpenVoiceOS/ovos-PHAL-plugin-gpsd",
+  "date": "2026-12-22",
+  "sha": "170f0cf"
+ },
+ "https://github.com/OpenVoiceOS/ovos-PHAL-plugin-hotkeys/commit/24e153d": {
+  "kind": "commit",
+  "done": "New find",
+  "title": "Switch events, board presets and canonical listen topic",
+  "text": "",
+  "repo": "OpenVoiceOS/ovos-PHAL-plugin-hotkeys",
+  "date": "2026-12-15",
+  "sha": "24e153d"
+ },
+ "https://github.com/OpenVoiceOS/ovos-audio/commit/982d0ac": {
+  "kind": "commit",
+  "done": "Repaired",
+  "title": "Require Python 3.11 and stop installing on Python 3.10",
+  "text": "",
+  "repo": "OpenVoiceOS/ovos-audio",
+  "date": "2026-12-22",
+  "sha": "982d0ac"
+ },
+ "https://github.com/OpenVoiceOS/ovos-dinkum-listener/commit/3246341": {
+  "kind": "commit",
+  "done": "Repaired",
+  "title": "Audio transformers could not modify the audio sent to STT",
+  "text": "",
+  "repo": "OpenVoiceOS/ovos-dinkum-listener",
+  "date": "2026-12-22",
+  "sha": "3246341"
+ },
+ "https://github.com/OpenVoiceOS/ovos-microphone-plugin-sounddevice/commit/1553d8b": {
+  "kind": "commit",
+  "done": "Repaired",
+  "title": "Name the PortAudio cause when the microphone cannot start",
+  "text": "",
+  "repo": "OpenVoiceOS/ovos-microphone-plugin-sounddevice",
+  "date": "2026-12-22",
+  "sha": "1553d8b"
+ },
+ "https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/commit/8492106": {
+  "kind": "commit",
+  "done": "Repaired",
+  "title": "Take \"put\" requests as play requests on media evidence",
+  "text": "",
+  "repo": "OpenVoiceOS/ovos-ocp-pipeline-plugin",
+  "date": "2026-12-22",
+  "sha": "8492106"
+ },
+ "https://github.com/OpenVoiceOS/ovos-padatious-pipeline-plugin/commit/c6e0d0a": {
+  "kind": "commit",
+  "done": "Repaired",
+  "title": "The trained-model cache is atomic and bounded, and an upgrade retrains nothing",
+  "text": "",
+  "repo": "OpenVoiceOS/ovos-padatious-pipeline-plugin",
+  "date": "2026-12-22",
+  "sha": "c6e0d0a"
+ },
+ "https://github.com/OpenVoiceOS/ovos-skill-weather/commit/65a4d96": {
+  "kind": "commit",
+  "done": "Repaired",
+  "title": "Answer yes or no about the sky from the forecast in every locale",
+  "text": "_build_condition_dialog matched the English forecast category against the vocabulary of the user's language, so only en-US could answer yes. It compares the category with the resolved condition instead. This also fixes \"is it stormy\" in en-US, whose …",
+  "repo": "OpenVoiceOS/ovos-skill-weather",
+  "date": "2026-12-22",
+  "sha": "65a4d96"
+ },
+ "https://github.com/emkay-voice/ovos-skill-build-buddy": {
+  "kind": "repo",
+  "title": "Build Buddy",
+  "repo": "emkay-voice/ovos-skill-build-buddy",
+  "text": "Turns the pages of picture instructions – a LEGO set, an IKEA bookcase – while your hands are busy, says the safety warnings, and remembers where you got to.",
+  "type": "Skill",
+  "languages": 14,
+  "license": "Apache-2.0",
+  "since": "2026"
+ },
+ "https://github.com/emkay-voice/ovos-skill-inside-voice": {
+  "kind": "repo",
+  "title": "Inside Voice",
+  "repo": "emkay-voice/ovos-skill-inside-voice",
+  "text": "How loud are we? Ask how many decibels it is, or let it keep an eye on the noise – in a class, or at home in the evening – and say kindly when we should keep it down a little. Only how loud it is gets measured; nothing is recorded.",
+  "type": "Skill",
+  "languages": 14,
+  "license": "Apache-2.0",
+  "since": "2026"
+ },
+ "https://github.com/emkay-voice/ovos-stt-plugin-wyoming": {
+  "kind": "repo",
+  "title": "ovos-stt-plugin-wyoming",
+  "repo": "emkay-voice/ovos-stt-plugin-wyoming",
+  "text": "Speech recognition from any Wyoming server, such as Home Assistant's Whisper. Made for Emkay, works on any OpenVoiceOS",
+  "type": "STT Plugin",
+  "languages": 0,
+  "license": "Apache-2.0",
+  "since": "2026"
+ },
+ "https://github.com/emkay-voice/ovos-tts-plugin-wyoming": {
+  "kind": "repo",
+  "title": "ovos-tts-plugin-wyoming",
+  "repo": "emkay-voice/ovos-tts-plugin-wyoming",
+  "text": "A voice from any Wyoming server, such as Home Assistant's Piper. Made for Emkay, works on any OpenVoiceOS",
+  "type": "TTS Plugin",
+  "languages": 0,
+  "license": "Apache-2.0",
+  "since": "2026"
+ },
+ "https://github.com/iBreve": {
+  "kind": "person",
+  "title": "iBreve",
+  "count": 1,
+  "shelf": [
+   "ovos-skill-workwell-orchestrator"
+  ]
+ },
+ "https://github.com/iBreve/ovos-skill-workwell-orchestrator": {
+  "kind": "repo",
+  "title": "ovos-skill-workwell-orchestrator",
+  "repo": "iBreve/ovos-skill-workwell-orchestrator",
+  "text": "OVOS Skill",
+  "type": "Skill",
+  "languages": 1,
+  "license": "Apache-2.0",
+  "since": "2026"
+ }
+}

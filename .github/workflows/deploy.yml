@@ -28,6 +28,10 @@ jobs:
       - run: python -m pytest -q tests
       - run: git clone --quiet --filter=blob:none https://github.com/OpenVoiceOS/ovos-releases
       - run: python scripts/channels.py ovos-releases > channels.json
+      # what the slips over the GitHub links say; a link not looked up yet is asked for here
+      - run: python scripts/slips.py
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - run: python scripts/build.py channels.json
       - uses: actions/upload-pages-artifact@v3
         with:

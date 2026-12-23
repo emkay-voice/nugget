@@ -149,7 +149,40 @@ def cards(some, site):
         f'<p>{escape(p.get("excerpt", ""))}</p></li>' for p in some) + "</ul>"
 
 
+def slip(link, s, number):
+    """What a reader sees when pointing at a link to GitHub: scripts/slips.py looked it up."""
+    row = lambda name, value: f"<dt>{name}</dt><dd>{escape(str(value))}</dd>" if value else ""
+    text = f"<p>{escape(s['text'])}</p>" if s.get("text") else ""
+    if s["kind"] == "commit":
+        head, stamp = "Assay slip", s["done"]
+        rest = text + f"<dl>{row('Dug from', s['repo'])}{row('Weighed', day(date.fromisoformat(s['date'])))}{row('Mark', s['sha'])}</dl>"
+    elif s["kind"] == "repo":
+        head, stamp = "Claim deed", s["type"] or "Claim"
+        rest = text + f"<dl>{row('Lies at', s['repo'])}{row('Languages', s['languages'])}{row('Licence', s['license'])}{row('Staked in', s['since'])}</dl>"
+    else:
+        head, stamp = "Miner’s licence", "Digger"
+        more = f" and {s['count'] - len(s['shelf'])} more" if s["count"] > len(s["shelf"]) else ""
+        rest = f"<dl>{row('On Klondike’s shelf', ', '.join(s['shelf']) + more)}</dl>"
+    return (f'<div class="slip {s["kind"]}" id="slip-{number}" role="tooltip" hidden><div><small>{head}</small><strong>{escape(s["title"])}</strong>'
+            f'{rest}<b class="stamp">{escape(stamp)}</b><small>Click to open it on GitHub</small></div></div>')
+
+
+def with_slips(body, slips):
+    """The body with its GitHub links tied to their slips, and the slips after it."""
+    made = {}
+
+    def tie(m):
+        if m[1] not in slips:
+            return m[0]
+        made.setdefault(m[1], len(made) + 1)
+        return f'<a href="{m[1]}" data-slip="slip-{made[m[1]]}" aria-describedby="slip-{made[m[1]]}"'
+
+    body = re.sub(r'<a href="(https://github\.com/[^"]+)"', tie, body)
+    return body, "".join(slip(u, slips[u], n) for u, n in made.items()) + ('<script src="slips.js" defer></script>' if made else "")
+
+
 def page(site, title, body, about="", path=""):
+    body, slips = with_slips(body, site.get("slips", {}))
     full = site["title"] if not title else f"{title} – {site['title']}"
     about = escape(about or site["description"])
     links = "".join(f'<a href="{escape(u)}">{escape(n)}</a>' for n, u in site["links"].items())
@@ -163,7 +196,7 @@ def page(site, title, body, about="", path=""):
 <nav><a href="./">Latest issue</a><a href="channels.html">The assay office</a><a href="archive.html">Old papers</a><a href="{escape(site['write'])}">Write for the paper</a><a href="{escape(site['tip'])}">Suggest a story</a><a href="feed.xml">RSS</a></nav></header>
 <main>{body}</main>
 <footer><div class="w"><h3>How this paper is made</h3><p>OVOS Klondike Mercantile finds what is new, OVOS Atlas reads the code, and an AI writes it up. Links in the text go to the change itself. Signed pieces are written by the people who sign them.</p>
-<p>Something wrong about your work, or would you rather not be mentioned? <a href="{escape(site['wrong'])}">Tell us</a> and we will put it right in print.</p><nav>{links}<a href="{site['repo']}">Source</a></nav></div></footer></body></html>
+<p>Something wrong about your work, or would you rather not be mentioned? <a href="{escape(site['wrong'])}">Tell us</a> and we will put it right in print.</p><nav>{links}<a href="{site['repo']}">Source</a></nav></div></footer>{slips}</body></html>
 """
 
 
@@ -192,6 +225,8 @@ def channel_page(data):
 
 def build(root=ROOT, channels=None, out=None):
     site, every = yaml.safe_load((root / "site.yaml").read_text()), posts(root)
+    known = root / "data/slips.json"
+    site["slips"] = json.loads(known.read_text()) if known.exists() else {}
     out = out or root / "_site"
     shutil.rmtree(out, ignore_errors=True)
     shutil.copytree(root / "static", out)

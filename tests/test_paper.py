@@ -57,6 +57,18 @@ def test_art_asks_first():
     assert "ask before" in art.take("a/b", {"a/b": one})
     assert "somewhere else" in art.take("a/b", {"a/b": {**one, "license": "MIT", "icon": "https://cdn.example/i.svg"}})
 
+def test_slips():
+    import slips
+    c = lambda message: slips.commit("a/b", {"sha": "3246341aa", "commit": {"message": message, "committer": {"date": "2026-12-22T10:00:00Z"}}})
+    one = c("fix(x)!: the <b>mic</b> starts (#27)\n\nIt said\nnothing before.\n\nCo-Authored-By: x")
+    assert (one["done"], one["title"], one["text"], one["sha"]) == ("Repaired", "The <b>mic</b> starts", "It said nothing before.", "3246341")
+    many = c("feat: max_hops bounds it (#3)\n\n* feat: one\n\nold story\n\n* fix: two")
+    assert many["text"] == "" and c("feat: max_hops bounds it")["title"] == "max_hops bounds it"
+    from build import with_slips
+    body, after = with_slips('<a href="https://github.com/a/b/commit/3246341">x</a>', {"https://github.com/a/b/commit/3246341": one})
+    assert 'data-slip="slip-1"' in body and "&lt;b&gt;mic" in after and "<b>mic" not in after
+    assert slips.look_up("https://github.com/orgs", {}) is None and slips.look_up("https://github.com/nobody", {}) is None
+
 def test_every_issue_builds_whole():
     for p in build():
         assert "{{" not in (ROOT / "_site" / f"{p['slug']}.html").read_text()

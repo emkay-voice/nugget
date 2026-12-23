@@ -41,3 +41,13 @@ img[src^="images/art/"]{display:block;margin:18px auto 6px;border:1px solid var(
 /* longer texts run in two columns, like a paper */
 @media(min-width:861px){.from-the-editor,.stake-of-the-week,.new-in-camp{columns:2;column-gap:44px;column-rule:1px solid var(--line)}.from-the-editor h2,.stake-of-the-week h2,.new-in-camp h2{column-span:all;margin-bottom:12px}.from-the-editor li{break-inside:avoid}.new-in-camp .items article{break-inside:auto;display:block}}
 section>h2+p,article>h3+p{margin-top:.3em}
+/* slips: a ticket with torn ends, shown over a link to GitHub */
+.slip{position:fixed;z-index:9;width:min(350px,calc(100vw - 16px));filter:drop-shadow(0 5px 12px #2a1f0866);color:#1d180d;font-size:15px;line-height:1.42}
+.slip>div{position:relative;background:#fffaea;padding:20px 22px 18px;--hole:radial-gradient(circle at 50% 0,#0000 5px,#000 5.5px) 0 0/16px 51% repeat-x;-webkit-mask:var(--hole),radial-gradient(circle at 50% 100%,#0000 5px,#000 5.5px) 0 100%/16px 51% repeat-x;mask:var(--hole),radial-gradient(circle at 50% 100%,#0000 5px,#000 5.5px) 0 100%/16px 51% repeat-x}
+.slip.repo>div{background:#f6e3ae}.slip.person>div{background:#e9dcc0}
+.slip small{display:block;color:#6a5c38;font-size:13px}.slip small:first-child{border-bottom:3px double #3a3120;padding-bottom:5px;margin-bottom:9px;padding-right:96px;font-size:14px}
+.slip strong{display:block;font:400 20px/1.15 Abril,Georgia,serif;overflow-wrap:anywhere}.slip p{margin:8px 0;max-width:none;overflow-wrap:anywhere}
+.slip dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1px 12px;margin:10px 0}.slip dt{color:#6a5c38}.slip dd{margin:0;overflow-wrap:anywhere}
+.stamp{position:absolute;top:11px;right:14px;font:400 15px/1 Abril,Georgia,serif;color:#a3301c;border:2px solid;border-radius:4px;padding:4px 7px;transform:rotate(5deg);background:#fffaea;opacity:.88}
+.repo .stamp{background:#f6e3ae;color:#2c5a3c}.person .stamp{background:#e9dcc0;color:#274b74}
+.slip[hidden]{display:none}@media(prefers-reduced-motion:no-preference){.slip{animation:lay .14s ease-out}@keyframes lay{from{opacity:0;transform:translateY(5px) rotate(-1.5deg)}}}
