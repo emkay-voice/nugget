@@ -40,7 +40,7 @@ The assay office is counted by a script. Signed pieces are written by the people
 
 - A submission waits until it gets a label: `approved` queues it for the next issue, which prints it by
   naming its number in `with:`. `publish now` prints it at once. A text changed after that needs the label again.
-- A change of stable or testing comes as a pull request with a drafted *Stop press*. Merge to print it, close to drop it.
+- A change of stable or testing comes as an issue with a drafted *Stop press*. `publish now` prints it, closing the issue drops it.
 - A weekly issue is a file in `_posts/`. `scripts/build.py` tells what its front matter can hold.
 
 ## How it is built

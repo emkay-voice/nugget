@@ -25,6 +25,10 @@ def test_stop_press_once(repo, tmp_path):
     wrote = channels.stop_press(repo, posts)
     assert len(wrote) == 1 and "from `>=1.3.1,<1.4.0` to `>=2.1.0,<3.0.0`" in wrote[0].read_text()
     assert "Added: new." in wrote[0].read_text() and channels.stop_press(repo, posts) == []
+    again = tmp_path / "q"; again.mkdir()
+    late = date(2099, 1, 1)
+    assert channels.stop_press(repo, again, today=late) == [] and channels.stop_press(repo, again, "stable-0000000") == []
+    assert len(channels.stop_press(repo, again, "-".join(wrote[0].stem.split("-")[3:]), today=late)) == 1
 
 def test_nothing_harmful_gets_by():
     out = html('<script>x</script><img src=x onerror=y> [a](javascript:z)\n\n<style>b</style>')

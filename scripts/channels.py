@@ -4,7 +4,8 @@ Read from the history of the constraints files in OpenVoiceOS/ovos-releases, so 
 remembered between runs and no AI is involved.
 
     python scripts/channels.py <clone of ovos-releases>              the channels as JSON
-    python scripts/channels.py <clone> --stop-press _posts           a post when stable or testing changed
+    python scripts/channels.py <clone> --stop-press <folder>         a draft when stable or testing changed
+    python scripts/channels.py <clone> --stop-press <folder> <key>   that draft again, however old
 """
 import json
 import re
@@ -83,15 +84,15 @@ def plural(n, word):
     return f"{n} {word}{'' if n == 1 else 's'}"
 
 
-def stop_press(repo, posts, today=None, days=14):
+def stop_press(repo, posts, key=None, today=None, days=14):
     """A draft for each change of stable or testing that has none yet. Gives the files it wrote."""
     today, wrote = today or datetime.now(timezone.utc).date(), []
     for channel in ("stable", "testing"):
         last = last_change(repo, channel)
-        if not last or (today - datetime.fromisoformat(last["date"]).date()).days > days:
+        this = f"{channel}-{last['commit'][:7]}" if last else ""
+        if not last or (key and this != key) or (not key and (today - datetime.fromisoformat(last["date"]).date()).days > days):
             continue
-        key = f"{channel}-{last['commit'][:7]}"
-        if list(Path(posts).glob(f"*-{key}.md")):
+        if list(Path(posts).glob(f"*-{this}.md")):
             continue
         parts = [plural(len(last["moved"]), "package") + " moved"] if last["moved"] else []
         parts += [f"{len(last[k])} {k}" for k in ("added", "removed") if last[k]]
@@ -109,7 +110,7 @@ def stop_press(repo, posts, today=None, days=14):
         text.append(f"[See the change]({URL}/commit/{last['commit']})")
         head = {"title": title, "excerpt": f"{', '.join(parts).capitalize()} on {channel}.",
                 "date": today.isoformat(), "kind": "stop-press"}
-        path = Path(posts) / f"{today}-{key}.md"
+        path = Path(posts) / f"{today}-{this}.md"
         path.write_text("---\n" + "\n".join(f"{k}: {json.dumps(v)}" for k, v in head.items())
                         + "\n---\n\n" + "\n\n".join(text) + "\n")
         wrote.append(path)
@@ -118,7 +119,7 @@ def stop_press(repo, posts, today=None, days=14):
 
 if __name__ == "__main__":
     if "--stop-press" in sys.argv:
-        for path in stop_press(sys.argv[1], sys.argv[sys.argv.index("--stop-press") + 1]):
+        for path in stop_press(sys.argv[1], *sys.argv[sys.argv.index("--stop-press") + 1:]):
             print(path)
     else:
         print(json.dumps(read(sys.argv[1]), indent=1))

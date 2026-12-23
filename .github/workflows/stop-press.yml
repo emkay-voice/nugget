@@ -1,39 +1,69 @@
 name: Stop press
 
 # When stable or testing changes, a short piece is drafted from a template and
-# waits in a pull request. Merging it prints it.
+# waits as an issue. The label "publish now" prints it; closing the issue drops it.
 on:
   schedule:
     - cron: "41 */6 * * *"
   workflow_dispatch: {}
+  issues:
+    types: [labeled]
 
 permissions:
   contents: write
-  pull-requests: write
+  issues: write
+  actions: write
 
 concurrency:
-  group: stop-press
+  group: stop-press-${{ github.event_name }}
+
+env:
+  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
 jobs:
   look:
+    if: github.event_name != 'issues'
     runs-on: ubuntu-latest
-    env:
-      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - uses: actions/checkout@v4
       - run: git clone --quiet --filter=blob:none https://github.com/OpenVoiceOS/ovos-releases
       - run: |
+          python3 scripts/channels.py ovos-releases --stop-press _posts | while read -r path; do
+            title="Stop press: $(basename "$path" .md | cut -d- -f4-)"
+            # one draft per change: a closed one is a no, and is not made again
+            seen=$(gh issue list --state all --label stop-press --limit 200 --json title --jq '.[].title')
+            if grep -qxF "$title" <<< "$seen"; then continue; fi
+            { echo "The channel list changed. This is the draft: **publish now** prints it, closing drops it."
+              echo; echo "---"; echo; sed -n 's/^title: "\(.*\)"$/## \1/p' "$path"
+              awk 'n > 1; /^---$/ { n++ }' "$path"; } > draft.md
+            gh issue create --title "$title" --label stop-press --body-file draft.md
+          done
+
+  print:
+    if: >
+      github.event_name == 'issues' && github.event.label.name == 'publish now' &&
+      contains(github.event.issue.labels.*.name, 'stop-press') &&
+      github.event.issue.user.login == 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    env:
+      TITLE: ${{ github.event.issue.title }}
+      NUMBER: ${{ github.event.issue.number }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: git clone --quiet --filter=blob:none https://github.com/OpenVoiceOS/ovos-releases
+      - run: |
+          python3 scripts/channels.py ovos-releases --stop-press _posts "${TITLE#Stop press: }"
+          git add _posts
+          if git diff --cached --quiet; then
+            gh issue comment "$NUMBER" --body "Not printed: the channel has changed again since, or it is in the paper already."
+            exit 0
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          python3 scripts/channels.py ovos-releases --stop-press _posts | while read -r path; do
-            key=$(basename "$path" .md | cut -d- -f4-)
-            branch="stop-press-$key"
-            # one draft per change: a closed one is a no, and is not made again
-            if [ "$(gh pr list --state all --head "$branch" --json number --jq length)" != 0 ]; then continue; fi
-            git checkout -q -B "$branch" origin/main
-            git add "$path"
-            git commit -qm "Stop press: $key"
-            git push -qf origin "$branch"
-            gh pr create --head "$branch" --title "Stop press: $key" \
-              --body "The channel list changed. Read the draft; merging prints it, closing drops it."
-          done
+          git commit -qm "$TITLE"
+          git pull -q --rebase origin main
+          git push -q
+          gh workflow run deploy.yml --ref main
+          gh issue close "$NUMBER" --comment "Printed. It is on the site in a few minutes."
