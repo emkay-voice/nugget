@@ -160,7 +160,7 @@ def page(site, title, body, about="", path=""):
 <meta property="og:title" content="{escape(full)}"><meta property="og:description" content="{about}"><meta property="og:image" content="{site['url']}icon.png"><meta property="og:url" content="{site['url']}{path}">
 <link rel="alternate" type="application/rss+xml" title="{escape(site['title'])}" href="feed.xml"><link rel="stylesheet" href="style.css"></head><body>
 <header class="w"><div class="mast"><a class="name" href="./">{escape(site['title'])}</a><p>{escape(site['motto'])}</p></div>
-<nav><a href="./">Latest issue</a><a href="channels.html">The assay office</a><a href="archive.html">Old papers</a><a href="{escape(site['write'])}">Write for the paper</a><a href="feed.xml">RSS</a></nav></header>
+<nav><a href="./">Latest issue</a><a href="channels.html">The assay office</a><a href="archive.html">Old papers</a><a href="{escape(site['write'])}">Write for the paper</a><a href="{escape(site['tip'])}">Suggest a story</a><a href="feed.xml">RSS</a></nav></header>
 <main>{body}</main>
 <footer><div class="w"><h3>How this paper is made</h3><p>OVOS Klondike Mercantile finds what is new, OVOS Atlas reads the code, and an AI writes it up. Links in the text go to the change itself. Signed pieces are written by the people who sign them.</p>
 <p>Something wrong about your work, or would you rather not be mentioned? <a href="{escape(site['wrong'])}">Tell us</a> and we will put it right in print.</p><nav>{links}<a href="{site['repo']}">Source</a></nav></div></footer></body></html>

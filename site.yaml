@@ -6,6 +6,7 @@ url: https://emkay.ai/nugget/
 repo: https://github.com/emkay-voice/nugget
 description: A paper about OpenVoiceOS - new skills and plugins, changes you may notice, and what moved on the stable, testing and alpha channels.
 write: https://github.com/emkay-voice/nugget/issues/new?template=write-for-the-nugget.yml
+tip: https://github.com/emkay-voice/nugget/issues/new?template=tip.yml
 wrong: https://github.com/emkay-voice/nugget/issues/new?template=wrong.yml
 kinds:
   issue: Issue

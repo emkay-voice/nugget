@@ -25,6 +25,9 @@ newspaper of the gold rush: The Klondike Nugget was printed in Dawson City from 
 Fill in [the form](https://github.com/emkay-voice/nugget/issues/new?template=write-for-the-nugget.yml). Your
 text is printed as you wrote it, under your name, once the editor has said yes.
 
+Is there a skill, a plugin, a repo or a person you would like to read about?
+[Suggest a story](https://github.com/emkay-voice/nugget/issues/new?template=tip.yml). We only write about a person who has said yes.
+
 Something wrong, or would you rather not be mentioned?
 [Tell us](https://github.com/emkay-voice/nugget/issues/new?template=wrong.yml).
 
@@ -39,6 +42,7 @@ The assay office is counted by a script. Signed pieces are written by the people
 
 - A submission waits until it gets a label: `approved` queues it for the next issue, which prints it by
   naming its number in `with:`. `publish now` prints it at once. A text changed after that needs the label again.
+- A suggested story (`tip`) is written when it gets `approved`.
 - A change of stable or testing comes as an issue with a drafted *Stop press*. `publish now` prints it, closing the issue drops it.
 - An issue is a file in `_posts/`. `scripts/build.py` tells what its front matter can hold.
 

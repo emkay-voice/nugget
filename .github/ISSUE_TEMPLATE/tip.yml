@@ -1,0 +1,40 @@
+name: Suggest a story
+description: A skill, a plugin, a repo or a person you would like to read about.
+title: "Story: "
+labels: [tip]
+body:
+  - type: dropdown
+    id: about
+    attributes:
+      label: What is it about?
+      options:
+        - A skill or a plugin
+        - Another repo or project
+        - A person
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where do we find it?
+      placeholder: https://github.com/OpenVoiceOS/ovos-skill-alerts
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What would you like to know?
+      description: What makes it interesting, or what you never understood about it.
+    validations:
+      required: true
+  - type: dropdown
+    id: yours
+    attributes:
+      label: Is it yours, or is it you?
+      description: We only write about a person who has said yes, and we ask them ourselves. This issue is public, so tell only what they show in public.
+      options:
+        - "No"
+        - "Yes"
+    validations:
+      required: true
