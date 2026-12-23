@@ -39,7 +39,7 @@ def test_news():
 
 def test_a_new_issue(root):
     name, draft, _ = writer.issue(material(), ALPHA, root, fake(), look)
-    assert name == "issue-2" and draft.count("### ") == 6 and "https://github.com/o/r2/commit/0000002" in draft and "c99" not in draft
+    assert name == "issue-2" and draft.count("### ") == 7 and "https://github.com/o/r2/commit/0000002" in draft and "c99" not in draft
     assert draft.count("(art/lamp.svg)") == 1 and draft.count("](art/") == 1 and draft.count("images/photos/") == 1
     (root / "_drafts/issue-2.md").write_text(draft)
     assert "washing-gold" in draft and "washing-gold" not in writer.album(root)      # the next one gets another photo
@@ -58,7 +58,7 @@ def test_fills_a_draft_without_touching_the_rest(root):
     (root / "_drafts/issue-2.md").write_text("---\ntitle: T\ndate: 2026-12-23\nkind: issue\nweek: In the making\n---\n\nMy lead.\n\n## Stake of the week: s\n\nMine.\n\n## Old diggers, write home\n\nYours.\n")
     name, draft, _ = writer.issue(material(), ALPHA, root, fake(), look)
     heads = [l for l in draft.splitlines() if l.startswith("## ")]
-    assert name == "issue-2" and heads == ["## Pay dirt", "## The assay office", "## From the old album", "## Stake of the week: s", "## New claims", "## New in camp", "## Old diggers, write home"]
+    assert name == "issue-2" and heads == ["## Pay dirt", "## The assay office", "## Stake of the week: s", "## New claims", "## New in camp", "## Old diggers, write home"]
     assert "My lead." in draft and "Mine." in draft and "Yours." in draft and "In the making" not in draft
 
 def test_too_little_waits(root):

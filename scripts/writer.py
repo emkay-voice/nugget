@@ -165,7 +165,7 @@ def album(root, now=""):
     told = [p.read_text() for d in ("_posts", "_drafts") for p in sorted((root / d).glob("*issue-*.md"), key=lambda p: int(re.search(r"issue-(\d+)", p.stem)[1]))]
     last = lambda name: max((i for i, t in enumerate(told) if f"images/photos/{name}.jpg" in t), default=-1)
     name = min(known, key=last)
-    return f"## From the old album\n\n![{known[name]['about']}](images/photos/{name}.jpg)"
+    return f"### From the old album\n\n![{known[name]['about']}](images/photos/{name}.jpg)"
 
 
 def write(pieces, ask):
@@ -256,13 +256,13 @@ def issue(material, channels, root, ask, look=get, anyway=False):
     news = [article(p["key"], see(p["ids"])) for p in pieces if p["key"] != "lead" and p["key"] in good]
     if not news:
         return None, "", ["Nothing was left after the check.", *report]
+    if picture := album(root, old.read_text() if old else ""):
+        news.insert(len(news) // 2 + 1, picture)    # so that it tops the second column
     first = ("## Pay dirt\n\nChanges you may notice, from the code of the last weeks. Most of them reach OpenVoiceOS' alpha channel first.\n\n" + "\n\n".join(news)
              + "\n\n## The assay office\n\nWhat the three OpenVoiceOS channels weigh right now.\n\n{{channels}}")
     claims = [article(p["key"], f"[See it](https://github.com/{p['repo']})") for p in others if p["job"] == "claim" and p["key"] in good]
     camp = [article(p["key"], f"[{p['owner']} on GitHub](https://github.com/{p['owner']})") for p in others if p["job"] == "camp" and p["key"] in good]
     count = counted(material)
-    picture = album(root, before)
-    first += f"\n\n{picture}" if picture else ""
     later = (["## New claims\n\n" + "\n\n".join([count, *claims])] if count else []) + (["## New in camp\n\n" + "\n\n".join(camp)] if camp else [])
     span = f"News from {day(material['since'])} to {day(material['until'])}"
     if old:

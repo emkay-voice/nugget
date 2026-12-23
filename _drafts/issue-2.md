@@ -64,6 +64,10 @@ The installer now uses `mycroft-sj201-dkms` for sound, buttons and lights on the
 
 OVOS can now load several skills at the same time, which can shorten startup. To try it, set `skills.parallel_load_workers` in `mycroft.conf` to a number such as `4`. The default is `1`. Measure with your own skills, because not all gain time. [See the change](https://github.com/OpenVoiceOS/ovos-core/commit/5ea542f)
 
+### From the old album
+
+![A group of prospectors](images/photos/prospectors.jpg)
+
 ### Six more skills learn Norwegian Bokmål
 
 The skills for alerts, date and time, volume, Wikipedia and naptime now have Norwegian Bokmål, `nb-NO`. So does the one that answers when OVOS does not understand you. The texts were translated by machine. [See the change](https://github.com/OpenVoiceOS/ovos-skill-alerts/commit/df514bc) [and here](https://github.com/OpenVoiceOS/ovos-skill-date-time/commit/aefcccf) [and here](https://github.com/OpenVoiceOS/ovos-skill-volume/commit/73880f6) [and here](https://github.com/OpenVoiceOS/ovos-skill-wikipedia/commit/5124b83) [and here](https://github.com/OpenVoiceOS/ovos-skill-naptime/commit/245fc5b) [and here](https://github.com/OpenVoiceOS/ovos-skill-fallback-unknown/commit/f22ee92)
@@ -89,10 +93,6 @@ With mplayer, radio no longer ends at the first title. With mpv on the older `ov
 What the three OpenVoiceOS channels weigh right now.
 
 {{channels}}
-
-## From the old album
-
-![A group of prospectors](images/photos/prospectors.jpg)
 
 ## Stake of the week: the program that makes your sound card just work
 
