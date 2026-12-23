@@ -1,0 +1,105 @@
+name: Write the next issue
+
+# Every Friday morning, and by hand. The first job reads what is new and lets Claude write; it can
+# change nothing here. The second one puts the draft in _drafts/, where it waits as a proof.
+# What is written, and when there is enough, is decided in scripts/collect.py and scripts/writer.py.
+on:
+  schedule:
+    - cron: "41 6 * * 5"
+  workflow_dispatch:
+    inputs:
+      since:
+        description: "News from this day on, such as 2026-12-01 (empty: since the last issue)"
+        default: ""
+      anyway:
+        description: "Also when there is little to tell"
+        type: boolean
+        default: false
+
+permissions: {}
+
+concurrency:
+  group: write
+
+jobs:
+  write:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      issues: read
+      id-token: write   # signs in to Claude without a stored key: only this repo, only main
+    outputs:
+      name: ${{ steps.write.outputs.name }}
+      start: ${{ steps.write.outputs.start }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: git clone --quiet --filter=blob:none https://github.com/OpenVoiceOS/ovos-releases
+      - run: python scripts/channels.py ovos-releases > channels.json
+      - run: python scripts/collect.py channels.json --since "$SINCE" > material.json
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SINCE: ${{ inputs.since }}
+      - id: write
+        run: |
+          python scripts/writer.py material.json channels.json out ${ANYWAY:+--anyway}
+          cat out/report.md >> "$GITHUB_STEP_SUMMARY"
+          if [ -e out/name ]; then echo "name=$(cat out/name)" >> "$GITHUB_OUTPUT"; fi
+          echo "start=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ANYWAY: ${{ inputs.anyway && 'yes' || '' }}
+          # names, not secrets: the rule only lets this repo's main branch in
+          CLAUDE_RULE: fdrl_01UZajAGsYHRdi7zhNd6RSUG
+          CLAUDE_ORGANIZATION: fb108dfe-b893-4d2f-ad16-ee482e5ea7b9
+          CLAUDE_ACCOUNT: svac_01LJXS72Xaj4EFG9MVqw51gx
+          CLAUDE_WORKSPACE: wrkspc_01KAZQvEA2MzCwzFLA3QnTbF
+      - uses: actions/upload-artifact@v4
+        with:
+          name: out
+          path: out
+
+  place:
+    needs: write
+    if: needs.write.outputs.name != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+      actions: write
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      NAME: ${{ needs.write.outputs.name }}
+      START: ${{ needs.write.outputs.start }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: out
+          path: /tmp/out
+      - run: |
+          [[ "$NAME" =~ ^issue-[0-9]+$ ]]
+          # someone corrected the draft in the meantime: leave theirs alone
+          git diff --quiet "$START" HEAD -- "_drafts/$NAME.md"
+          mkdir -p _drafts
+          cp "/tmp/out/_drafts/$NAME.md" "_drafts/$NAME.md"
+          cp /tmp/out/data/owners.json data/owners.json
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add "_drafts/$NAME.md" data/owners.json
+          git commit -qm "Draft of $NAME"
+          git push -q
+          gh workflow run proof.yml --ref main
+          gh workflow run deploy.yml --ref main
+          number=$(gh issue list --state open --label proof --json number,title --jq ".[] | select(.title == \"Proof: $NAME\") | .number")
+          if [ -n "$number" ]; then gh issue comment "$number" --body-file /tmp/out/report.md; fi
