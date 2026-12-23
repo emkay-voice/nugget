@@ -274,7 +274,7 @@ def type_case(root):
         shown.append(f'<li><img src="art/{path.name}" alt="{about}"><p>{about}</p><code>![{about}](art/{path.name})</code></li>')
     return (f'<section class="w"><h2>The type case</h2><p>The pictures this paper prints with. They are our own drawings, under the same licence as the rest of the paper. '
             f'Put the line under a picture in an article, and it stands beside the text.</p><ul class="cards case">{"".join(shown)}</ul></section>'
-            + '<section class="w"><h2>The old album</h2><p>Photos and prints from the years of the gold rush, from Wikimedia Commons, where they are marked as public domain. '
+            + '<section class="w"><h2>The old album</h2><p>Photos and prints from the years of the gold rush, from Wikimedia Commons and the University of Calgary, where they are marked as public domain. '
             'Put the line in a paragraph of its own, and the caption and the credit come by themselves.</p><div class="album">'
             + "".join("<div>" + html(f"![{p['about']}](images/photos/{name}.jpg)") + f"<code>![{escape(p['about'])}](images/photos/{name}.jpg)</code></div>"
                       for name, p in json.loads((ROOT / "data/photos.json").read_text()).items()) + "</div></section>")
