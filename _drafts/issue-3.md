@@ -48,6 +48,10 @@ Which one? For something that is to live among OpenVoiceOS' parts, Apache-2.0 is
 
 Pictures, sounds and data need a licence as well. There, one of the [Creative Commons licences](https://creativecommons.org/share-your-work/) usually fits better than one made for code.
 
+Take Mark 1 and Mark II. Mycroft shared the designs of both, so we could make our own picture of them. A photo that somebody else took of the very same machines still belongs to the one who took it.
+
+![Mark 1 and Mark II on 2nd Avenue, Dawson City](images/photos/marks-in-dawson.jpg)
+
 *This is a newspaper, not a lawyer, and the rules differ from country to country.*
 
 ## From the mine: the food table we nearly left in the ground
