@@ -1,0 +1,114 @@
+"""Gathers what is new since the last issue, without any AI.
+
+    python scripts/collect.py channels.json [--since 2026-12-01] > material.json
+
+From Klondike: repositories started since then, and owners not seen before (data/owners.json). From GitHub:
+the commits of every repository that is not ours, without the ones nobody would notice.
+"""
+import argparse
+import base64
+import json
+import re
+import sys
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
+from pathlib import Path
+
+import yaml
+
+from slips import KLONDIKE, get
+
+ROOT = Path(__file__).resolve().parent.parent
+OURS = {"emkay-voice", "andlo"}
+API = "https://api.github.com/repos/"
+NOISE = re.compile(r"(ci|chore|docs?|tests?|refactor|style|build|deps|i18n|bump|release|merge|revert|translations?|translate|lint|typo|wip)\b"
+                   r"|(update|increment|automatic|auto|new)[ -]?(changelog|version|readme|translations?|badge|coverage)|update dependency"
+                   r"|gitlocalize|\d+\.\d+|update \S+\.(md|json|ya?ml|txt)$|initial commit", re.I)
+MOST = 25      # commits taken from one repository
+
+
+def news(message):
+    """True when a commit may be something a user notices."""
+    title = message.split("\n")[0].strip()
+    if "[skip ci]" in message or "[upptime]" in message:
+        return False
+    return bool(title) and ("BREAKING CHANGE" in message or bool(re.match(r"\w+(\([^)]*\))?!:", title)) or not NOISE.match(title))
+
+
+def text(root=ROOT):
+    return "".join(p.read_text() for d in ("_posts", "_drafts") for p in sorted((root / d).glob("*.md")))
+
+
+def front(path):
+    return yaml.safe_load(path.read_text().split("---\n", 2)[1]) or {}
+
+
+def last(root=ROOT):
+    """The day the news of the last printed issue stopped, and the day it was printed."""
+    found = [front(p) for p in (root / "_posts").glob("*.md")]
+    found = [f for f in found if f.get("kind") == "issue"]
+    return (max((str(f.get("news_until") or f["date"]) for f in found), default="2026-12-01"),
+            max((str(f["date"]) for f in found), default="2026-12-01"))
+
+
+def readme(repo, ask=get):
+    try:
+        return base64.b64decode(ask(f"{API}{repo}/readme")["content"]).decode("utf-8", "replace")
+    except (OSError, KeyError, ValueError):
+        return ""
+
+
+def commits(entry, since, told, alpha, ask=get):
+    repo = "/".join(entry["source"].split("/")[3:5])
+    try:
+        found = ask(f"{API}{repo}/commits?since={since}T00:00:00Z&per_page=100")
+    except (OSError, ValueError) as why:
+        print("not read:", repo, why, file=sys.stderr)
+        return []
+    return [{"repo": repo, "sha": c["sha"][:7], "date": c["commit"]["committer"]["date"][:10], "message": c["commit"]["message"][:4000],
+             "about": (entry.get("description") or "")[:200], "alpha": (entry.get("package_name") or "").lower() in alpha}
+            for c in found if c["sha"][:7] not in told and news(c["commit"]["message"])][:MOST]
+
+
+def tips(ask=get):
+    """Repositories from suggestions that Andreas has put the label approved on."""
+    try:
+        found = ask(f"{API}emkay-voice/nugget/issues?state=open&labels=tip,approved")
+    except (OSError, ValueError):
+        return []
+    return [m[1] for i in found for m in [re.search(r"https://github\.com/([\w.-]+/[\w.-]+)", i.get("body") or "")] if m]
+
+
+def collect(channels, since=None, root=ROOT, ask=get, today=None):
+    today = today or datetime.now(timezone.utc).date().isoformat()
+    until, printed = last(root)
+    since, told = since or until, text(root)
+    shelf = ask(KLONDIKE)
+    name = lambda e: "/".join(e["source"].split("/")[3:5])
+    others = [e for e in shelf if e["author"] not in OURS and not e.get("archived")]
+    alpha = set(channels["channels"]["alpha"].get("names") or [])
+    active = [e for e in others if (e.get("pushed_at") or "")[:10] >= since]
+    with ThreadPoolExecutor(8) as pool:
+        found = [c for some in pool.map(lambda e: commits(e, since, told, alpha, ask), active) for c in some]
+    fresh = [e for e in shelf if (e.get("repo_created_at") or "")[:10] >= since]
+    seen = set(json.loads((root / "data/owners.json").read_text()))
+    small = lambda e: {"repo": name(e), "owner": e["author"], "name": e["name"], "type": e.get("component_type") or "", "about": e.get("description") or "",
+                       "examples": (e.get("examples") or [])[:4], "languages": len(e.get("languages") or []), "license": e.get("license") or "none"}
+    new = [{**small(e), "readme": readme(name(e), ask)[:4000]} for e in fresh if e["author"] not in OURS]
+    camp = {}
+    for e in others:
+        if e["author"] not in seen:
+            camp.setdefault(e["author"], []).append(small(e))
+    headlines = re.findall(r"^(?:###? |title: )(.+)$", told, re.M)
+    return {"since": since, "until": today, "printed": printed, "told": headlines[-60:], "commits": [{"id": f"c{i}", **c} for i, c in enumerate(found, 1)],
+            "read": len(active), "ours_new": sum(e["author"] in OURS for e in fresh), "claims": new, "camp": camp, "tips": tips(ask),
+            "stakes": [small(e) for e in active if e.get("description") and f"github.com/{name(e)}" not in told],
+            "owners": sorted(seen | {e["author"] for e in shelf})}
+
+
+if __name__ == "__main__":
+    want = argparse.ArgumentParser()
+    want.add_argument("channels")
+    want.add_argument("--since")
+    given = want.parse_args()
+    print(json.dumps(collect(json.loads(Path(given.channels).read_text()), given.since or None), indent=1, ensure_ascii=False))

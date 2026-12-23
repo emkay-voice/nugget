@@ -74,7 +74,7 @@ def read(repo, until=None, days=7):
     out = {"from": (until - timedelta(days=days)).date().isoformat(), "to": until.date().isoformat(), "channels": {}}
     for channel in CHANNELS:
         new, last = at(repo, now, channel), last_change(repo, channel)
-        out["channels"][channel] = {"packages": len(new), "core": new.get("ovos-core", ""),
+        out["channels"][channel] = {"packages": len(new), "names": sorted(new), "core": new.get("ovos-core", ""),
                                     "last": last["date"] if last else "",
                                     **compare(at(repo, then, channel) if then else new, new)}
     return out

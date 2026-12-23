@@ -36,7 +36,11 @@ Something wrong, or would you rather not be mentioned?
 The news is written by an AI from the code, the commits and the data in Klondike and Atlas, and every item links to the change itself.
 The assay office is counted by a script. Signed pieces are written by the people who sign them.
 
-> An issue is still put together by hand. Making its draft by itself, for the editor to read, is the next step.
+Every Friday morning `scripts/collect.py` gathers what is new, without any AI. If there is enough to tell (five
+changes a user would notice, one big story, or four weeks since the last issue), `scripts/writer.py` lets Claude
+write a draft, and a second time lets it check each text against the code. A text with a number or a name that its source
+does not have is dropped. Claude has no tools and no access to anything here, and no key is stored: GitHub signs in for this repo alone.
+Nothing is printed before the editor says yes.
 
 ## For the editor
 
