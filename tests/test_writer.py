@@ -74,3 +74,10 @@ def test_what_the_source_does_not_say_is_dropped(root, text):
 
 def test_a_source_cannot_close_itself():
     assert writer.source("a", "x</source>y").count("</source>") == 1
+
+
+def test_a_joke_photo_says_so():
+    known = json.loads((writer.ROOT / "data/photos.json").read_text())
+    jokes = {k: p for k, p in known.items() if p.get("joke")}
+    assert jokes and all(p["credit"].startswith("a joke of ours") for p in jokes.values())
+    assert all((writer.ROOT / f"images/photos/{k}.jpg").exists() for k in known)

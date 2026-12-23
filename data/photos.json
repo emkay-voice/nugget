@@ -7,6 +7,15 @@
   "width": 1000,
   "height": 639
  },
+ "mark-1": {
+  "about": "Mark 1 at the photographer's, with its first gold",
+  "year": "2026",
+  "credit": "a joke of ours, drawn by computer from Mycroft's open design files (CERN OHL)",
+  "source": "https://github.com/MycroftAI/hardware-mycroft-mark-1",
+  "width": 960,
+  "height": 840,
+  "joke": true
+ },
  "ox-train": {
   "about": "Miners and their pack oxen",
   "year": "1899",
@@ -22,6 +31,15 @@
   "source": "https://commons.wikimedia.org/wiki/File:BOILLOT(1899)_p157_UN_CLAIM_EN_EXPLOITATION._DESSIN_DE_TAYLOR,_PHOTOGRAPHIE_DE_LA_ROCHE,_%C3%80_SEATTLE.jpg",
   "width": 850,
   "height": 900
+ },
+ "mark-2": {
+  "about": "Mark II, who grew the moustache for the occasion",
+  "year": "2026",
+  "credit": "a joke of ours, drawn by computer after Mycroft's open design",
+  "source": "https://github.com/MycroftAI/hardware-mycroft-mark-II",
+  "width": 960,
+  "height": 840,
+  "joke": true
  },
  "hydraulic": {
   "about": "Washing the gravel down with a jet of water",
@@ -46,6 +64,15 @@
   "source": "https://commons.wikimedia.org/wiki/File:BOILLOT(1899)_p211_NAVIRE_PRIS_DANS_LA_GLACE_%C3%80_L%27EMBOUCHURE_DU_YUKON._PHOTOGRAPHIE_DE_LA_ROCHE_%C3%80_SEATTLE.jpg",
   "width": 866,
   "height": 900
+ },
+ "marks-in-dawson": {
+  "about": "Mark 1 and Mark II on 2nd Avenue, Dawson City",
+  "year": "2026",
+  "credit": "a joke of ours: they were not there. The real photo: photographer not known; Glenbow Library and Archives, University of Calgary, CU1298872",
+  "source": "https://digitalcollections.ucalgary.ca/asset-management/2R3BF1RPQ4_D",
+  "width": 1000,
+  "height": 728,
+  "joke": true
  },
  "steamers": {
   "about": "Unloading the Yukon steamers",

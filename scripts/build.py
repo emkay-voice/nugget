@@ -266,6 +266,12 @@ def channel_page(data):
             + (f'<section class="w">{"".join(parts)}</section>' if parts else ""))
 
 
+def album(joke):
+    known = json.loads((ROOT / "data/photos.json").read_text())
+    return '<div class="album">' + "".join("<div>" + html(f"![{p['about']}](images/photos/{name}.jpg)") + f"<code>![{escape(p['about'])}](images/photos/{name}.jpg)</code></div>"
+                                           for name, p in known.items() if p.get("joke", False) == joke) + "</div>"
+
+
 def type_case(root):
     """Every picture in static/art with the line that puts it in an article."""
     shown = []
@@ -275,9 +281,8 @@ def type_case(root):
     return (f'<section class="w"><h2>The type case</h2><p>The pictures this paper prints with. They are our own drawings, under the same licence as the rest of the paper. '
             f'Put the line under a picture in an article, and it stands beside the text.</p><ul class="cards case">{"".join(shown)}</ul></section>'
             + '<section class="w"><h2>The old album</h2><p>Photos and prints from the years of the gold rush, from Wikimedia Commons and the University of Calgary, where they are marked as public domain. '
-            'Put the line in a paragraph of its own, and the caption and the credit come by themselves.</p><div class="album">'
-            + "".join("<div>" + html(f"![{p['about']}](images/photos/{name}.jpg)") + f"<code>![{escape(p['about'])}](images/photos/{name}.jpg)</code></div>"
-                      for name, p in json.loads((ROOT / "data/photos.json").read_text()).items()) + "</div></section>")
+            'Put the line in a paragraph of its own, and the caption and the credit come by themselves.</p>' + album(False) + "</section>"
+            + '<section class="w"><h2>The album that never was</h2><p>Jokes of our own, and they say so under the picture.</p>' + album(True) + "</section>")
 
 
 def build(root=ROOT, channels=None, out=None):

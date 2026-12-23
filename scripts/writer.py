@@ -165,7 +165,8 @@ def album(root, now=""):
     told = [p.read_text() for d in ("_posts", "_drafts") for p in sorted((root / d).glob("*issue-*.md"), key=lambda p: int(re.search(r"issue-(\d+)", p.stem)[1]))]
     last = lambda name: max((i for i, t in enumerate(told) if f"images/photos/{name}.jpg" in t), default=-1)
     name = min(known, key=last)
-    return f"### From the old album\n\n![{known[name]['about']}](images/photos/{name}.jpg)"
+    head = "From the album that never was" if known[name].get("joke") else "From the old album"
+    return f"### {head}\n\n![{known[name]['about']}](images/photos/{name}.jpg)"
 
 
 def write(pieces, ask):
