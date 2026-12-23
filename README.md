@@ -33,7 +33,7 @@ Something wrong, or would you rather not be mentioned?
 
 ## Who writes it
 
-The news is written by an AI from the code and the commits, and every item links to the change itself.
+The news is written by an AI from the code, the commits and the data in Klondike and Atlas, and every item links to the change itself.
 The assay office is counted by a script. Signed pieces are written by the people who sign them.
 
 > An issue is still put together by hand. Making its draft by itself, for the editor to read, is the next step.

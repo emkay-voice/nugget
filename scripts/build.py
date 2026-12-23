@@ -160,7 +160,7 @@ def content(post, site, every, root, channels=None):
     picture = pan(**post["pan"]) if post.get("pan") else bars(**post["bars"]) if post.get("bars") else ""
     own = [p for p in every if p.get("issue") in (post.get("with") or [])]
     return (f'<div class="w date"><span>{escape(str(post.get("number", kind)))}</span><span>{escape(str(post.get("week", day(post["day"]))))}</span>'
-            f'<span>Written by AI from the code</span></div>'
+            f'<span>Written by AI from code and data</span></div>'
             f'<div class="lead"><div class="w{" has-pan" if picture else ""}"><div><h1>{escape(post["title"])}</h1>{html(lead)}</div>'
             f'{f"<div>{picture}</div>" if picture else ""}</div></div>{sections("## " + rest, fill) if rest else ""}'
             + (f'<section class="w"><h2>In your own words</h2>{cards(own, site)}</section>' if own else ""))
