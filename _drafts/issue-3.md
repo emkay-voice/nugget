@@ -1,0 +1,63 @@
+---
+title: "Whose gold is it?"
+excerpt: "Most OVOS repositories say clearly what you may do with them. One in five does not, or says it where nobody looks. We counted, and had to start by cleaning our own house. Also: how to add a licence in two minutes, and the food table we nearly left in the ground."
+date: 2026-12-23
+kind: issue
+number: Issue 3
+week: In the making
+with: []
+bars:
+  title: What GitHub says about 718 repositories
+  names: [everyone else, Emkay and andlo]
+  rows:
+    - [Apache-2.0, 329, 179]
+    - [No licence found, 74, 3]
+    - [Not recognized, 26, 36]
+    - [MIT, 30, 0]
+    - [GPL-3.0, 2, 24]
+    - [All others, 10, 5]
+  note: Counted in Klondike on 23 December 2026, before we tidied our own.
+---
+
+When you find gold in OpenVoiceOS' hills, may you take it home? A licence is the answer to that. So we went through the 718 repositories on Klondike's shelves and looked at the signs.
+
+The good news first: **508 of them are Apache-2.0**, the licence OpenVoiceOS itself uses. Use it, change it, build on it, and keep the notices. That is a strong common ground, and it makes most parts easy to put together.
+
+Then there are 139 where GitHub cannot tell. In 62 there is a licence, but not in words GitHub recognizes. In 77 it finds none at all.
+
+We looked closer at those from others than us, 74 in all. **50 of them do name a licence**, tucked away in the package's setup file. Two have it in a file that GitHub overlooked. That leaves 22 that say nothing. So most people did choose. They only put the sign on the inside of the door.
+
+And us? 36 of the unrecognized ones were ours. In 34 of them, the licence file held a short note *about* the Apache licence and not the licence itself. They were mended the same night we counted. We are printing the numbers from before, since that seemed the fair thing to do.
+
+## The law of the camp: no licence is not a free licence
+
+It is easy to think that code lying open on GitHub is free to use. It is not. When nothing is said, [the ordinary rules of copyright apply](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository): the one who made it keeps all the rights. Others on GitHub may look at it and fork it there, and not much more.
+
+So the kind person who shares a skill, and forgets the licence, has in fact said *look, but don't touch*. Nobody can safely build on it, translate it or carry it on when its maker moves to other hills.
+
+**It takes two minutes to put right:**
+
+1. Open your repository on GitHub, choose *Add file* and *Create new file*, and call it `LICENSE`.
+2. A button for licence templates turns up. Pick one, and save.
+3. Write the same name in `pyproject.toml`: `license = "Apache-2.0"`.
+4. Mention it at the end of your README, so people see it too.
+
+Which one? For something that is to live among OpenVoiceOS' parts, Apache-2.0 is the easy choice. [Choose a License](https://choosealicense.com/) explains the others in plain words. If other people have written parts of your code, ask them first, because it is theirs too.
+
+Pictures, sounds and data need a licence as well. There, one of the [Creative Commons licences](https://creativecommons.org/share-your-work/) usually fits better than one made for code.
+
+*This is a newspaper, not a lawyer, and the rules differ from country to country.*
+
+## From the mine: the food table we nearly left in the ground
+
+Emkay has a [Cooking Teacher](https://github.com/emkay-voice/ovos-skill-cooking-teacher). Ask it what has the most protein, and it should answer with the numbers from your own country. Many countries have such a table, made with public money and open for all to look at. But may you put it in a package and pass it on?
+
+For Sweden, France and the United Kingdom the answer was easy to find. For Denmark it was not. The table is called Frida, and its website said that the numbers could be used if you named the source. That is friendly, but it is not a licence.
+
+A single number is a fact, and nobody owns how much protein there is in a carrot. A whole collection is another matter. In the EU, the one who put great work into [making a database](https://europa.eu/youreurope/business/running-business/intellectual-property/database-protection) can have a right to it for 15 years, even when each number in it is free.
+
+So [the Danish package](https://github.com/emkay-voice/ovos-teacher-data-food-dk) was made with everything but the food. The shelves were there, and they were empty.
+
+The day after, the answer turned up. The university behind Frida had put the newest edition in [its data archive](https://doi.org/10.11583/DTU.32312844) half a year before, with **CC BY 4.0** written beside the file: use it, and say where it is from. The gold was free all along. The sign stood one website away.
+
+Several other countries' tables are still waiting for a clear answer. If you make something you want people to use, do them a kindness: put the licence where they find the gold.

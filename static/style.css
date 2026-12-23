@@ -40,7 +40,7 @@ img[src^="images/art/"]{display:block;margin:18px auto 6px;border:1px solid var(
 .new-claims article{display:flex;flex-direction:column;text-align:center;border:1px solid var(--line);outline:1px solid var(--line);outline-offset:4px;margin:5px;padding:22px 20px 18px}
 .new-claims article h3{font-size:27px;margin-bottom:12px}.new-claims article h3 a{text-decoration:none}.new-claims article h3 a:hover{text-decoration:underline}
 /* longer texts run in two columns, like a paper */
-@media(min-width:861px){.from-the-editor,.stake-of-the-week,.gold-that-still-shines,.new-in-camp{columns:2;column-gap:44px;column-rule:1px solid var(--line)}.from-the-editor h2,.stake-of-the-week h2,.gold-that-still-shines h2,.new-in-camp h2{column-span:all;margin-bottom:12px}.from-the-editor li{break-inside:avoid}.new-in-camp .items article{break-inside:auto;display:block}}
+@media(min-width:861px){.from-the-editor,.stake-of-the-week,.gold-that-still-shines,.the-law-of-the-camp,.from-the-mine,.new-in-camp{columns:2;column-gap:44px;column-rule:1px solid var(--line)}.from-the-editor h2,.stake-of-the-week h2,.gold-that-still-shines h2,.the-law-of-the-camp h2,.from-the-mine h2,.new-in-camp h2{column-span:all;margin-bottom:12px}.from-the-editor li{break-inside:avoid}.new-in-camp .items article{break-inside:auto;display:block}}
 section>h2+p,article>h3+p{margin-top:.3em}
 /* slips: a ticket with torn ends, shown over a link to GitHub */
 .slip{position:fixed;z-index:9;width:min(350px,calc(100vw - 16px));filter:drop-shadow(0 5px 12px #2a1f0866);color:#1d180d;font-size:15px;line-height:1.42}
@@ -57,5 +57,5 @@ section.old-diggers-write-home{max-width:760px;margin:44px auto 0;padding:26px 3
 /* bars beside the lead story */
 .bars{margin:0;color:#16130c}.bars figcaption{font-size:16px;margin-bottom:12px}.bars figcaption b{font:400 22px/1.2 Abril,Georgia,serif}.bars figcaption i{display:inline-block;width:14px;height:14px;margin:0 4px -1px 0}.bars figcaption .b{margin-left:14px}
 .bars .a{background:#2b271d}.bars .b{background:#fff6d6;box-shadow:inset 0 0 0 1.5px #2b271d}
-.bars table{font-size:17px}.bars th,.bars td{border:0;padding:4px 0;vertical-align:middle}.bars th{width:52px;font-weight:600}.bars td:last-child{width:46px;text-align:right;font-weight:600}
+.bars table{font-size:17px}.bars th,.bars td{border:0;padding:4px 0;vertical-align:middle}.bars th{width:1%;white-space:nowrap;padding-right:12px;font-weight:600}.bars td:last-child{width:46px;text-align:right;font-weight:600}
 .bars td>span:not(.sr){display:flex;height:26px}.bars td i{display:block}.bars small{display:block;margin-top:10px;color:#4a3a08}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
