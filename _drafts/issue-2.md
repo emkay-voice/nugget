@@ -17,8 +17,8 @@ bars:
     - [2025, 57, 0]
     - [2026, 82, 245]
   note: Counted in Klondike on 23 December 2026, by the year each repository was started.
-week: News from 1 December 2026 to 23 December 2026
 news_from: 2026-12-01
+week: News from 1 December 2026 to 23 December 2026
 news_until: 2026-12-23
 ---
 
@@ -67,6 +67,22 @@ OVOS can now load several skills at the same time, which can shorten startup. To
 ### Six more skills learn Norwegian Bokmål
 
 The skills for alerts, date and time, volume, Wikipedia and naptime now have Norwegian Bokmål, `nb-NO`. So does the one that answers when OVOS does not understand you. The texts were translated by machine. [See the change](https://github.com/OpenVoiceOS/ovos-skill-alerts/commit/df514bc) [and here](https://github.com/OpenVoiceOS/ovos-skill-date-time/commit/aefcccf) [and here](https://github.com/OpenVoiceOS/ovos-skill-volume/commit/73880f6) [and here](https://github.com/OpenVoiceOS/ovos-skill-wikipedia/commit/5124b83) [and here](https://github.com/OpenVoiceOS/ovos-skill-naptime/commit/245fc5b) [and here](https://github.com/OpenVoiceOS/ovos-skill-fallback-unknown/commit/f22ee92)
+
+### HiveMind satellites get easier to set up
+
+HiveMind voice-sat now continues after pairing by sound. Voice-relay installs its wake word plugin, the terminal client connects to scanned servers, and mic-satellite sends the `--siteid` site to the server. Setting identity by hand? Use `hivemind-client --app voice-sat set-identity`, or `--app voice-relay`. [See the change](https://github.com/JarbasHiveMind/HiveMind-voice-sat/commit/00ade2c) [and here](https://github.com/JarbasHiveMind/HiveMind-voice-relay/commit/8fa444d) [and here](https://github.com/JarbasHiveMind/HiveMind-cli/commit/b9494c4) [and here](https://github.com/JarbasHiveMind/HiveMind-voice-sat/commit/2440eb1) [and here](https://github.com/JarbasHiveMind/hivemind-mic-satellite/commit/55725b7)
+
+### Better answers about dates and hours
+
+Ask the date and time skill in the past tense about a holiday or 29 February, and you get the last one. The next leap year is the first after this year. Questions like "in two hours" now count real hours when clocks change. [See the change](https://github.com/OpenVoiceOS/ovos-skill-date-time/commit/b28b356) [and here](https://github.com/OpenVoiceOS/ovos-skill-date-time/commit/a95115c) [and here](https://github.com/OpenVoiceOS/ovos-skill-date-time/commit/2eabe26)
+
+### WikiHow reads you the steps
+
+When the WikiHow skill handles your how-to request directly, it now reads the steps, and you can ask it to stop. A question from another session no longer removes the how-to that is waiting for you. [See the change](https://github.com/OpenVoiceOS/ovos-skill-wikihow/commit/c572d7d) [and here](https://github.com/OpenVoiceOS/ovos-skill-wikihow/commit/e79cf6b)
+
+### Fewer snags on the music trail
+
+With mplayer, radio no longer ends at the first title. With mpv on the older `ovos-audio`, some live streams no longer time out while playing. With the older `ovos-audio`, Chromecast now reports stops from the Cast app, and errors end the track. The `ovos-media-plugin-cli` player no longer stops a newer track by mistake. [See the change](https://github.com/OpenVoiceOS/ovos-media-plugin-mplayer/commit/ed6c31c) [and here](https://github.com/OpenVoiceOS/ovos-media-plugin-mpv/commit/96dde3b) [and here](https://github.com/OpenVoiceOS/ovos-media-plugin-chromecast/commit/dc4b7c3) [and here](https://github.com/OpenVoiceOS/ovos-media-plugin-cli/commit/fdd83db)
 
 ## The assay office
 
