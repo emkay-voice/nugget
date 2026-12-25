@@ -58,9 +58,13 @@ Take Mark 1 and Mark II. Mycroft shared the designs of both, so we could make ou
 
 What does a licence do on an ordinary day? Here is one from our own claim.
 
-This summer andlo, who is also behind this paper, made skills that read old fairy tales aloud. Three of them, with the tales of [Andrew Lang](https://github.com/thalovant/ovos-skill-andrew-lang-tales), [Bechstein](https://github.com/thalovant/ovos-skill-bechstein-tales) and [Cosquin](https://github.com/thalovant/ovos-skill-cosquin-tales), have since turned up in Montréal. Thalovant, a company that hosts voice assistants, keeps copies of them for its Story Time hubs, marked “unchanged”.
+This summer andlo, who is also behind this paper, made skills that read old fairy tales aloud. In September, three of them turned up in Montréal: the tales of [Andrew Lang](https://github.com/thalovant/ovos-skill-andrew-lang-tales), [Bechstein](https://github.com/thalovant/ovos-skill-bechstein-tales) and [Cosquin](https://github.com/thalovant/ovos-skill-cosquin-tales). [goldyfruit](https://github.com/goldyfruit) uses them in the Story Time hubs of [Thalovant](https://thalovant.com/hubs/), the hosted assistant he makes, and he keeps the copies unchanged and in the open.
 
-Nobody wrote to ask, and nobody had to. The skills carry the GPL-3.0 licence, and it had already said yes: use it, copy it and pass it on, as long as it stays under the same licence.
+He didn't ask first, and he didn't have to. The skills came with the GPL-3.0 licence, and it had already said yes: use it, copy it and pass it on, as long as it stays under the same licence. He told andlo about it, though, and that made andlo both proud and glad.
+
+So a licence saves people from asking. A friendly word is still worth sending.
+
+*The skills themselves moved to Apache-2.0 in November, like the rest of Emkay. The copies are from before that, so they are still GPL-3.0.*
 
 ## From the mine: the food table we nearly left in the ground
 
