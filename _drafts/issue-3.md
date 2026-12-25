@@ -54,6 +54,14 @@ Take Mark 1 and Mark II. Mycroft shared the designs of both, so we could make ou
 
 *This is a newspaper, not a lawyer, and the rules differ from country to country.*
 
+## Three books of tales that crossed the sea
+
+What does a licence do on an ordinary day? Here is one from our own claim.
+
+This summer andlo, who is also behind this paper, made skills that read old fairy tales aloud. Three of them, with the tales of [Andrew Lang](https://github.com/thalovant/ovos-skill-andrew-lang-tales), [Bechstein](https://github.com/thalovant/ovos-skill-bechstein-tales) and [Cosquin](https://github.com/thalovant/ovos-skill-cosquin-tales), have since turned up in Montréal. Thalovant, a company that hosts voice assistants, keeps copies of them for its Story Time hubs, marked “unchanged”.
+
+Nobody wrote to ask, and nobody had to. The skills carry the GPL-3.0 licence, and it had already said yes: use it, copy it and pass it on, as long as it stays under the same licence.
+
 ## From the mine: the food table we nearly left in the ground
 
 Emkay has a [Cooking Teacher](https://github.com/emkay-voice/ovos-skill-cooking-teacher). Ask it what has the most protein, and it should answer with the numbers from your own country. Many countries have such a table, made with public money and open for all to look at. But may you put it in a package and pass it on?
