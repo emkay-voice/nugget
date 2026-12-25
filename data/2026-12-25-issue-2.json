@@ -1,0 +1,1051 @@
+{
+ "from": "2026-12-18",
+ "to": "2026-12-25",
+ "channels": {
+  "stable": {
+   "packages": 108,
+   "names": [
+    "ovos-adapt-parser",
+    "ovos-audio",
+    "ovos-audio-plugin-mpv",
+    "ovos-audio-plugin-simple",
+    "ovos-bidirectional-translation-plugin",
+    "ovos-bus-client",
+    "ovos-classifiers",
+    "ovos-color-parser",
+    "ovos-common-query-pipeline-plugin",
+    "ovos-config",
+    "ovos-core",
+    "ovos-date-parser",
+    "ovos-dialog-normalizer-plugin",
+    "ovos-dinkum-listener",
+    "ovos-gui",
+    "ovos-gui-plugin-shell-companion",
+    "ovos-lang-parser",
+    "ovos-mark1-utils",
+    "ovos-media-plugin-chromecast",
+    "ovos-media-plugin-spotify",
+    "ovos-messagebus",
+    "ovos-microphone-plugin-alsa",
+    "ovos-microphone-plugin-sounddevice",
+    "ovos-number-parser",
+    "ovos-ocp-files-plugin",
+    "ovos-ocp-m3u-plugin",
+    "ovos-ocp-news-plugin",
+    "ovos-ocp-pipeline-plugin",
+    "ovos-ocp-rss-plugin",
+    "ovos-ocp-youtube-plugin",
+    "ovos-openai-plugin",
+    "ovos-padatious",
+    "ovos-persona",
+    "ovos-phal",
+    "ovos-phal-plugin-alsa",
+    "ovos-phal-plugin-balena-wifi",
+    "ovos-phal-plugin-connectivity-events",
+    "ovos-phal-plugin-hotkeys",
+    "ovos-phal-plugin-ipgeo",
+    "ovos-phal-plugin-mk1",
+    "ovos-phal-plugin-network-manager",
+    "ovos-phal-plugin-oauth",
+    "ovos-phal-plugin-system",
+    "ovos-phal-plugin-wallpaper-manager",
+    "ovos-phal-plugin-wifi-setup",
+    "ovos-plugin-common-play",
+    "ovos-plugin-manager",
+    "ovos-skill-alerts",
+    "ovos-skill-application-launcher",
+    "ovos-skill-audio-recording",
+    "ovos-skill-boot-finished",
+    "ovos-skill-camera",
+    "ovos-skill-cmd",
+    "ovos-skill-color-picker",
+    "ovos-skill-confucius-quotes",
+    "ovos-skill-date-time",
+    "ovos-skill-days-in-history",
+    "ovos-skill-ddg",
+    "ovos-skill-diagnostics",
+    "ovos-skill-dictation",
+    "ovos-skill-fallback-unknown",
+    "ovos-skill-hello-world",
+    "ovos-skill-homescreen",
+    "ovos-skill-icanhazdadjokes",
+    "ovos-skill-ip",
+    "ovos-skill-iss-location",
+    "ovos-skill-laugh",
+    "ovos-skill-local-media",
+    "ovos-skill-moviemaster",
+    "ovos-skill-naptime",
+    "ovos-skill-news",
+    "ovos-skill-number-facts",
+    "ovos-skill-parrot",
+    "ovos-skill-personal",
+    "ovos-skill-pyradios",
+    "ovos-skill-randomness",
+    "ovos-skill-screenshot",
+    "ovos-skill-somafm",
+    "ovos-skill-speedtest",
+    "ovos-skill-spelling",
+    "ovos-skill-volume",
+    "ovos-skill-wallpapers",
+    "ovos-skill-weather",
+    "ovos-skill-wikihow",
+    "ovos-skill-wikipedia",
+    "ovos-skill-wolfie",
+    "ovos-skill-wordnet",
+    "ovos-skill-youtube-music",
+    "ovos-solver-bm25-plugin",
+    "ovos-solver-failure-plugin",
+    "ovos-solver-yes-no-plugin",
+    "ovos-stt-plugin-chromium",
+    "ovos-stt-plugin-server",
+    "ovos-stt-plugin-vosk",
+    "ovos-translate-server-plugin",
+    "ovos-tts-plugin-server",
+    "ovos-utils",
+    "ovos-utterance-corrections-plugin",
+    "ovos-utterance-normalizer",
+    "ovos-utterance-plugin-cancel",
+    "ovos-vad-plugin-noise",
+    "ovos-vad-plugin-silero",
+    "ovos-wikipedia-solver",
+    "ovos-wolfram-alpha-solver",
+    "ovos-workshop",
+    "ovos-ww-plugin-openwakeword",
+    "ovos-ww-plugin-precise-lite",
+    "ovos-ww-plugin-vosk"
+   ],
+   "core": ">=1.3.1,<1.4.0",
+   "last": "2026-03-04",
+   "moved": [],
+   "added": [],
+   "removed": []
+  },
+  "testing": {
+   "packages": 150,
+   "names": [
+    "hivemind-audio-binary-protocol",
+    "hivemind-bus-client",
+    "hivemind-core",
+    "hivemind-http-protocol",
+    "hivemind-plugin-manager",
+    "hivemind-redis-database",
+    "hivemind-websocket-protocol",
+    "ovos-adapt-parser",
+    "ovos-audio",
+    "ovos-audio-plugin-mpv",
+    "ovos-audio-plugin-simple",
+    "ovos-audio-transformer-plugin-speechbrain-langdetect",
+    "ovos-bidirectional-translation-plugin",
+    "ovos-bus-client",
+    "ovos-chromadb-embeddings-plugin",
+    "ovos-color-parser",
+    "ovos-common-query-pipeline-plugin",
+    "ovos-config",
+    "ovos-core",
+    "ovos-date-parser",
+    "ovos-ddg-solver-plugin",
+    "ovos-dialog-normalizer-plugin",
+    "ovos-dinkum-listener",
+    "ovos-flashrank-reranker-plugin",
+    "ovos-gguf-embeddings-plugin",
+    "ovos-gguf-translate",
+    "ovos-gui",
+    "ovos-gui-plugin-shell-companion",
+    "ovos-i2c-detection",
+    "ovos-lang-detector-fasttext-plugin",
+    "ovos-lang-parser",
+    "ovos-m2v-pipeline",
+    "ovos-mark1-utils",
+    "ovos-media-plugin-chromecast",
+    "ovos-media-plugin-spotify",
+    "ovos-messagebus",
+    "ovos-microphone-plugin-alsa",
+    "ovos-microphone-plugin-files",
+    "ovos-microphone-plugin-sounddevice",
+    "ovos-number-parser",
+    "ovos-ocp-files-plugin",
+    "ovos-ocp-m3u-plugin",
+    "ovos-ocp-news-plugin",
+    "ovos-ocp-pipeline-plugin",
+    "ovos-ocp-rss-plugin",
+    "ovos-ocp-youtube-plugin",
+    "ovos-openai-plugin",
+    "ovos-padatious",
+    "ovos-persona",
+    "ovos-phal",
+    "ovos-phal-plugin-alsa",
+    "ovos-phal-plugin-connectivity-events",
+    "ovos-phal-plugin-hotkeys",
+    "ovos-phal-plugin-ipgeo",
+    "ovos-phal-plugin-mk1",
+    "ovos-phal-plugin-mk2-fan-control",
+    "ovos-phal-plugin-network-manager",
+    "ovos-phal-plugin-oauth",
+    "ovos-phal-plugin-system",
+    "ovos-phal-plugin-wallpaper-manager",
+    "ovos-phal-plugin-wifi-setup",
+    "ovos-plugin-common-play",
+    "ovos-plugin-manager",
+    "ovos-plugin-vlc",
+    "ovos-simple-listener",
+    "ovos-skill-alerts",
+    "ovos-skill-application-launcher",
+    "ovos-skill-audio-recording",
+    "ovos-skill-boot-finished",
+    "ovos-skill-camera",
+    "ovos-skill-cmd",
+    "ovos-skill-color-picker",
+    "ovos-skill-confucius-quotes",
+    "ovos-skill-count",
+    "ovos-skill-date-time",
+    "ovos-skill-days-in-history",
+    "ovos-skill-ddg",
+    "ovos-skill-diagnostics",
+    "ovos-skill-dictation",
+    "ovos-skill-fallback-unknown",
+    "ovos-skill-fuster-quotes",
+    "ovos-skill-hello-world",
+    "ovos-skill-homescreen",
+    "ovos-skill-icanhazdadjokes",
+    "ovos-skill-ip",
+    "ovos-skill-iss-location",
+    "ovos-skill-laugh",
+    "ovos-skill-local-media",
+    "ovos-skill-moviemaster",
+    "ovos-skill-naptime",
+    "ovos-skill-news",
+    "ovos-skill-number-facts",
+    "ovos-skill-parrot",
+    "ovos-skill-personal",
+    "ovos-skill-pyradios",
+    "ovos-skill-randomness",
+    "ovos-skill-screenshot",
+    "ovos-skill-somafm",
+    "ovos-skill-speedtest",
+    "ovos-skill-spelling",
+    "ovos-skill-volume",
+    "ovos-skill-wallpapers",
+    "ovos-skill-weather",
+    "ovos-skill-wikihow",
+    "ovos-skill-wikipedia",
+    "ovos-skill-wolfie",
+    "ovos-skill-word-of-the-day",
+    "ovos-skill-wordnet",
+    "ovos-skill-youtube-music",
+    "ovos-solver-bm25-plugin",
+    "ovos-solver-failure-plugin",
+    "ovos-solver-gguf-plugin",
+    "ovos-solver-yes-no-plugin",
+    "ovos-stt-plugin-chromium",
+    "ovos-stt-plugin-citrinet",
+    "ovos-stt-plugin-fasterwhisper",
+    "ovos-stt-plugin-mms",
+    "ovos-stt-plugin-nos",
+    "ovos-stt-plugin-onnx-asr",
+    "ovos-stt-plugin-server",
+    "ovos-stt-plugin-sherpa-onnx",
+    "ovos-stt-plugin-vosk",
+    "ovos-stt-plugin-wav2vec",
+    "ovos-stt-plugin-whisper",
+    "ovos-stt-plugin-whispercpp",
+    "ovos-translate-plugin-nllb",
+    "ovos-translate-server-plugin",
+    "ovos-tts-plugin-coqui",
+    "ovos-tts-plugin-espeakng",
+    "ovos-tts-plugin-marytts",
+    "ovos-tts-plugin-mimic",
+    "ovos-tts-plugin-nos",
+    "ovos-tts-plugin-pico",
+    "ovos-tts-plugin-piper",
+    "ovos-tts-plugin-polly",
+    "ovos-tts-plugin-server",
+    "ovos-utils",
+    "ovos-utterance-corrections-plugin",
+    "ovos-utterance-normalizer",
+    "ovos-utterance-plugin-cancel",
+    "ovos-vad-plugin-silero",
+    "ovos-vad-plugin-webrtcvad",
+    "ovos-wikipedia-solver",
+    "ovos-wolfram-alpha-solver",
+    "ovos-workshop",
+    "ovos-ww-plugin-openwakeword",
+    "ovos-ww-plugin-precise-onnx",
+    "ovos-ww-plugin-vosk",
+    "ovos-yaml-editor",
+    "ovoscope"
+   ],
+   "core": ">=2.1.1,<3.0.0",
+   "last": "2026-09-02",
+   "moved": [],
+   "added": [],
+   "removed": []
+  },
+  "alpha": {
+   "packages": 174,
+   "names": [
+    "hivemind-audio-binary-protocol",
+    "hivemind-bus-client",
+    "hivemind-core",
+    "hivemind-http-protocol",
+    "hivemind-json-db-plugin",
+    "hivemind-ovos-agent-plugin",
+    "hivemind-plugin-manager",
+    "hivemind-redis-database",
+    "hivemind-sqlite-database",
+    "hivemind-websocket-protocol",
+    "ovos-adapt-parser",
+    "ovos-agentic-loop",
+    "ovos-audio",
+    "ovos-audio-plugin-simple",
+    "ovos-audio-transformer-plugin-speechbrain-langdetect",
+    "ovos-bidirectional-translation-plugin",
+    "ovos-bus-client",
+    "ovos-chromadb-embeddings-plugin",
+    "ovos-color-parser",
+    "ovos-common-query-pipeline-plugin",
+    "ovos-config",
+    "ovos-core",
+    "ovos-date-parser",
+    "ovos-ddg-plugin",
+    "ovos-dialog-normalizer-plugin",
+    "ovos-dinkum-listener",
+    "ovos-flashrank-reranker-plugin",
+    "ovos-gguf-embeddings-plugin",
+    "ovos-gguf-translate",
+    "ovos-google-translate-plugin",
+    "ovos-gui",
+    "ovos-i2c-detection",
+    "ovos-lang-detector-classics-plugin",
+    "ovos-lang-detector-fasttext-plugin",
+    "ovos-lang-parser",
+    "ovos-m2v-pipeline",
+    "ovos-mark1-utils",
+    "ovos-media-classifier",
+    "ovos-media-plugin-chromecast",
+    "ovos-media-plugin-mplayer",
+    "ovos-media-plugin-mpv",
+    "ovos-media-plugin-qt5",
+    "ovos-media-plugin-simple",
+    "ovos-media-plugin-spotify",
+    "ovos-media-plugin-vlc",
+    "ovos-messagebus",
+    "ovos-microphone-plugin-alsa",
+    "ovos-microphone-plugin-files",
+    "ovos-microphone-plugin-sounddevice",
+    "ovos-number-parser",
+    "ovos-ocp-files-plugin",
+    "ovos-ocp-m3u-plugin",
+    "ovos-ocp-news-plugin",
+    "ovos-ocp-pipeline-plugin",
+    "ovos-ocp-rss-plugin",
+    "ovos-ocp-youtube-plugin",
+    "ovos-openai-plugin",
+    "ovos-option-matcher-fuzzy-plugin",
+    "ovos-padatious",
+    "ovos-persona",
+    "ovos-phal",
+    "ovos-phal-plugin-alsa",
+    "ovos-phal-plugin-connectivity-events",
+    "ovos-phal-plugin-hotkeys",
+    "ovos-phal-plugin-ipgeo",
+    "ovos-phal-plugin-mk1",
+    "ovos-phal-plugin-mk2-fan-control",
+    "ovos-phal-plugin-network-manager",
+    "ovos-phal-plugin-oauth",
+    "ovos-phal-plugin-system",
+    "ovos-phal-plugin-wallpaper-manager",
+    "ovos-plugin-common-play",
+    "ovos-plugin-manager",
+    "ovos-plugin-vlc",
+    "ovos-simple-listener",
+    "ovos-skill-alerts",
+    "ovos-skill-application-launcher",
+    "ovos-skill-audio-recording",
+    "ovos-skill-boot-finished",
+    "ovos-skill-camera",
+    "ovos-skill-cmd",
+    "ovos-skill-color-picker",
+    "ovos-skill-confucius-quotes",
+    "ovos-skill-count",
+    "ovos-skill-date-time",
+    "ovos-skill-days-in-history",
+    "ovos-skill-ddg",
+    "ovos-skill-diagnostics",
+    "ovos-skill-dictation",
+    "ovos-skill-fallback-unknown",
+    "ovos-skill-fuster-quotes",
+    "ovos-skill-hello-world",
+    "ovos-skill-homescreen",
+    "ovos-skill-icanhazdadjokes",
+    "ovos-skill-ip",
+    "ovos-skill-iss-location",
+    "ovos-skill-laugh",
+    "ovos-skill-local-media",
+    "ovos-skill-moviemaster",
+    "ovos-skill-naptime",
+    "ovos-skill-news",
+    "ovos-skill-number-facts",
+    "ovos-skill-parrot",
+    "ovos-skill-personal",
+    "ovos-skill-pyradios",
+    "ovos-skill-randomness",
+    "ovos-skill-screenshot",
+    "ovos-skill-somafm",
+    "ovos-skill-speedtest",
+    "ovos-skill-spelling",
+    "ovos-skill-volume",
+    "ovos-skill-wallpapers",
+    "ovos-skill-weather",
+    "ovos-skill-wikihow",
+    "ovos-skill-wikipedia",
+    "ovos-skill-wolfie",
+    "ovos-skill-word-of-the-day",
+    "ovos-skill-wordnet",
+    "ovos-skill-youtube-music",
+    "ovos-solver-aiml-plugin",
+    "ovos-solver-bm25-plugin",
+    "ovos-solver-failure-plugin",
+    "ovos-solver-gguf-plugin",
+    "ovos-solver-rivescript-plugin",
+    "ovos-spec-tools",
+    "ovos-stt-plugin-azure",
+    "ovos-stt-plugin-chromium",
+    "ovos-stt-plugin-citrinet",
+    "ovos-stt-plugin-fasterwhisper",
+    "ovos-stt-plugin-mms",
+    "ovos-stt-plugin-nos",
+    "ovos-stt-plugin-onnx-asr",
+    "ovos-stt-plugin-rover",
+    "ovos-stt-plugin-server",
+    "ovos-stt-plugin-sherpa-onnx",
+    "ovos-stt-plugin-vosk",
+    "ovos-stt-plugin-wav2vec",
+    "ovos-stt-plugin-whisper",
+    "ovos-stt-plugin-whisper-lm",
+    "ovos-stt-plugin-whispercpp",
+    "ovos-transcription-validator-plugin",
+    "ovos-translate-plugin-nllb",
+    "ovos-translate-server-plugin",
+    "ovos-tts-plugin-ahotts",
+    "ovos-tts-plugin-beepspeak",
+    "ovos-tts-plugin-coqui",
+    "ovos-tts-plugin-cotovia",
+    "ovos-tts-plugin-edge-tts",
+    "ovos-tts-plugin-espeakng",
+    "ovos-tts-plugin-google-tx",
+    "ovos-tts-plugin-marytts",
+    "ovos-tts-plugin-matxa-multispeaker-cat",
+    "ovos-tts-plugin-mimic",
+    "ovos-tts-plugin-pico",
+    "ovos-tts-plugin-piper",
+    "ovos-tts-plugin-polly",
+    "ovos-tts-plugin-server",
+    "ovos-utils",
+    "ovos-utterance-corrections-plugin",
+    "ovos-utterance-normalizer",
+    "ovos-utterance-plugin-cancel",
+    "ovos-vad-plugin-noise",
+    "ovos-vad-plugin-silero",
+    "ovos-vad-plugin-webrtcvad",
+    "ovos-wikipedia-plugin",
+    "ovos-wolfram-alpha-plugin",
+    "ovos-wordnet-plugin",
+    "ovos-workshop",
+    "ovos-ww-plugin-openwakeword",
+    "ovos-ww-plugin-precise-onnx",
+    "ovos-ww-plugin-vosk",
+    "ovos-yaml-editor",
+    "ovos-yes-no-plugin",
+    "ovoscope"
+   ],
+   "core": ">=2.2.4a1",
+   "last": "2026-12-25",
+   "moved": [
+    {
+     "package": "hivemind-audio-binary-protocol",
+     "from": ">=2.2.3a2",
+     "to": ">=2.3.3a1",
+     "big": true
+    },
+    {
+     "package": "hivemind-bus-client",
+     "from": ">=1.3.1a1",
+     "to": ">=1.3.26a2",
+     "big": false
+    },
+    {
+     "package": "hivemind-core",
+     "from": ">=5.3.17a1",
+     "to": ">=5.4.22a1",
+     "big": true
+    },
+    {
+     "package": "hivemind-http-protocol",
+     "from": ">=0.0.21a1",
+     "to": ">=0.0.25a1",
+     "big": false
+    },
+    {
+     "package": "hivemind-json-db-plugin",
+     "from": ">=0.0.7a2",
+     "to": ">=0.1.0a1",
+     "big": true
+    },
+    {
+     "package": "hivemind-ovos-agent-plugin",
+     "from": ">=0.5.5a2",
+     "to": ">=0.5.5a3",
+     "big": false
+    },
+    {
+     "package": "hivemind-plugin-manager",
+     "from": ">=0.11.2a1",
+     "to": ">=0.13.1a1",
+     "big": true
+    },
+    {
+     "package": "hivemind-redis-database",
+     "from": ">=0.1.2a1",
+     "to": ">=0.2.0a1",
+     "big": true
+    },
+    {
+     "package": "hivemind-sqlite-database",
+     "from": ">=0.4.3a11",
+     "to": ">=0.5.0a1",
+     "big": true
+    },
+    {
+     "package": "hivemind-websocket-protocol",
+     "from": ">=1.0.8a1",
+     "to": ">=1.0.17a1",
+     "big": false
+    },
+    {
+     "package": "ovos-adapt-parser",
+     "from": ">=1.6.8a2",
+     "to": ">=1.6.11a2",
+     "big": false
+    },
+    {
+     "package": "ovos-audio",
+     "from": ">=2.3.2a2",
+     "to": ">=2.3.6a1",
+     "big": false
+    },
+    {
+     "package": "ovos-audio-transformer-plugin-speechbrain-langdetect",
+     "from": ">=0.0.4a1",
+     "to": ">=0.0.4a2",
+     "big": false
+    },
+    {
+     "package": "ovos-bidirectional-translation-plugin",
+     "from": ">=0.1.6a1",
+     "to": ">=0.1.6a2",
+     "big": false
+    },
+    {
+     "package": "ovos-bus-client",
+     "from": ">=2.12.1a1",
+     "to": ">=2.12.7a3",
+     "big": false
+    },
+    {
+     "package": "ovos-chromadb-embeddings-plugin",
+     "from": ">=0.3.1a1",
+     "to": ">=0.3.1a2",
+     "big": false
+    },
+    {
+     "package": "ovos-common-query-pipeline-plugin",
+     "from": ">=1.1.21a1",
+     "to": ">=1.1.21a3",
+     "big": false
+    },
+    {
+     "package": "ovos-ddg-plugin",
+     "from": ">=1.1.7a2",
+     "to": ">=1.1.8a1",
+     "big": false
+    },
+    {
+     "package": "ovos-dialog-normalizer-plugin",
+     "from": ">=0.1.0a1",
+     "to": ">=0.1.0a2",
+     "big": false
+    },
+    {
+     "package": "ovos-dinkum-listener",
+     "from": ">=0.11.3a1",
+     "to": ">=0.11.4a2",
+     "big": false
+    },
+    {
+     "package": "ovos-flashrank-reranker-plugin",
+     "from": ">=0.0.3a1",
+     "to": ">=0.0.3a3",
+     "big": false
+    },
+    {
+     "package": "ovos-google-translate-plugin",
+     "from": ">=0.0.4a3",
+     "to": ">=0.0.5a2",
+     "big": false
+    },
+    {
+     "package": "ovos-gui",
+     "from": ">=1.6.0a1",
+     "to": ">=1.6.0a3",
+     "big": false
+    },
+    {
+     "package": "ovos-lang-detector-classics-plugin",
+     "from": ">=0.0.2a4",
+     "to": ">=0.0.4a2",
+     "big": false
+    },
+    {
+     "package": "ovos-lang-detector-fasttext-plugin",
+     "from": ">=0.1.3a8",
+     "to": ">=0.1.5a2",
+     "big": false
+    },
+    {
+     "package": "ovos-m2v-pipeline",
+     "from": ">=0.38.2a1",
+     "to": ">=0.38.2a3",
+     "big": false
+    },
+    {
+     "package": "ovos-media-classifier",
+     "from": ">=0.2.5a1",
+     "to": ">=0.2.13a1",
+     "big": false
+    },
+    {
+     "package": "ovos-microphone-plugin-alsa",
+     "from": ">=0.1.4a6",
+     "to": ">=0.1.4a7",
+     "big": false
+    },
+    {
+     "package": "ovos-microphone-plugin-files",
+     "from": ">=0.0.3a1",
+     "to": ">=0.0.3a3",
+     "big": false
+    },
+    {
+     "package": "ovos-microphone-plugin-sounddevice",
+     "from": ">=0.0.3a9",
+     "to": ">=0.0.6a2",
+     "big": false
+    },
+    {
+     "package": "ovos-ocp-files-plugin",
+     "from": ">=0.13.3a1",
+     "to": ">=0.13.3a2",
+     "big": false
+    },
+    {
+     "package": "ovos-ocp-m3u-plugin",
+     "from": ">=0.0.5a1",
+     "to": ">=0.0.5a2",
+     "big": false
+    },
+    {
+     "package": "ovos-ocp-news-plugin",
+     "from": ">=0.1.5a1",
+     "to": ">=0.1.5a2",
+     "big": false
+    },
+    {
+     "package": "ovos-ocp-pipeline-plugin",
+     "from": ">=1.5.8a1",
+     "to": ">=1.6.14a1",
+     "big": true
+    },
+    {
+     "package": "ovos-ocp-rss-plugin",
+     "from": ">=0.1.4a1",
+     "to": ">=0.1.4a2",
+     "big": false
+    },
+    {
+     "package": "ovos-ocp-youtube-plugin",
+     "from": ">=0.0.10a1",
+     "to": ">=0.0.12a2",
+     "big": false
+    },
+    {
+     "package": "ovos-openai-plugin",
+     "from": ">=2.0.14a1",
+     "to": ">=2.0.15a1",
+     "big": false
+    },
+    {
+     "package": "ovos-option-matcher-fuzzy-plugin",
+     "from": ">=0.0.4a1",
+     "to": ">=0.0.5a1",
+     "big": false
+    },
+    {
+     "package": "ovos-padatious",
+     "from": ">=2.3.3a2",
+     "to": ">=2.3.9a1",
+     "big": false
+    },
+    {
+     "package": "ovos-phal-plugin-alsa",
+     "from": ">=0.1.9a1",
+     "to": ">=0.1.11a2",
+     "big": false
+    },
+    {
+     "package": "ovos-phal-plugin-connectivity-events",
+     "from": ">=0.1.6a2",
+     "to": ">=0.1.8a1",
+     "big": false
+    },
+    {
+     "package": "ovos-phal-plugin-mk1",
+     "from": ">=0.4.0a1",
+     "to": ">=0.4.1a1",
+     "big": false
+    },
+    {
+     "package": "ovos-phal-plugin-mk2-fan-control",
+     "from": ">=0.0.3a2",
+     "to": ">=0.0.3a3",
+     "big": false
+    },
+    {
+     "package": "ovos-phal-plugin-network-manager",
+     "from": ">=1.4.0a1",
+     "to": ">=1.4.1a1",
+     "big": false
+    },
+    {
+     "package": "ovos-phal-plugin-oauth",
+     "from": ">=0.1.7a3",
+     "to": ">=0.1.8a1",
+     "big": false
+    },
+    {
+     "package": "ovos-phal-plugin-wallpaper-manager",
+     "from": ">=0.2.8a2",
+     "to": ">=0.2.9a2",
+     "big": false
+    },
+    {
+     "package": "ovos-simple-listener",
+     "from": ">=0.3.3a2",
+     "to": ">=0.4.0a1",
+     "big": true
+    },
+    {
+     "package": "ovos-skill-application-launcher",
+     "from": ">=0.14.0a2",
+     "to": ">=0.14.1a2",
+     "big": false
+    },
+    {
+     "package": "ovos-skill-camera",
+     "from": ">=1.4.0a6",
+     "to": ">=1.4.1a3",
+     "big": false
+    },
+    {
+     "package": "ovos-skill-cmd",
+     "from": ">=0.9.0a4",
+     "to": ">=0.9.1a2",
+     "big": false
+    },
+    {
+     "package": "ovos-skill-confucius-quotes",
+     "from": ">=0.9.0a1",
+     "to": ">=0.9.0a3",
+     "big": false
+    },
+    {
+     "package": "ovos-skill-ddg",
+     "from": ">=0.7.0a1",
+     "to": ">=0.7.2a2",
+     "big": false
+    },
+    {
+     "package": "ovos-skill-diagnostics",
+     "from": ">=0.5.1a2",
+     "to": ">=0.5.1a4",
+     "big": false
+    },
+    {
+     "package": "ovos-skill-hello-world",
+     "from": ">=0.6.1a1",
+     "to": ">=0.6.1a4",
+     "big": false
+    },
+    {
+     "package": "ovos-skill-icanhazdadjokes",
+     "from": ">=0.27.0a1",
+     "to": ">=0.27.0a2",
+     "big": false
+    },
+    {
+     "package": "ovos-skill-ip",
+     "from": ">=0.9.1a1",
+     "to": ">=0.9.1a2",
+     "big": false
+    },
+    {
+     "package": "ovos-skill-iss-location",
+     "from": ">=0.8.1a1",
+     "to": ">=0.9.0a2",
+     "big": true
+    },
+    {
+     "package": "ovos-skill-moviemaster",
+     "from": ">=0.7.4a1",
+     "to": ">=0.7.5a2",
+     "big": false
+    },
+    {
+     "package": "ovos-skill-news",
+     "from": ">=0.4.10a4",
+     "to": ">=0.4.12a1",
+     "big": false
+    },
+    {
+     "package": "ovos-skill-number-facts",
+     "from": ">=0.6.3a1",
+     "to": ">=0.6.4a2",
+     "big": false
+    },
+    {
+     "package": "ovos-skill-parrot",
+     "from": ">=0.11.1a3",
+     "to": ">=0.11.3a2",
+     "big": false
+    },
+    {
+     "package": "ovos-skill-pyradios",
+     "from": ">=0.1.6a8",
+     "to": ">=0.1.7a1",
+     "big": false
+    },
+    {
+     "package": "ovos-skill-somafm",
+     "from": ">=0.1.6a9",
+     "to": ">=0.1.7a1",
+     "big": false
+    },
+    {
+     "package": "ovos-skill-speedtest",
+     "from": ">=0.10.0a8",
+     "to": ">=0.10.1a2",
+     "big": false
+    },
+    {
+     "package": "ovos-skill-spelling",
+     "from": ">=0.13.2a2",
+     "to": ">=0.13.2a4",
+     "big": false
+    },
+    {
+     "package": "ovos-skill-volume",
+     "from": ">=0.13.0a1",
+     "to": ">=0.13.3a1",
+     "big": false
+    },
+    {
+     "package": "ovos-skill-weather",
+     "from": ">=1.5.9a5",
+     "to": ">=1.5.17a2",
+     "big": false
+    },
+    {
+     "package": "ovos-skill-wikihow",
+     "from": ">=0.7.3a3",
+     "to": ">=0.7.7a2",
+     "big": false
+    },
+    {
+     "package": "ovos-skill-wordnet",
+     "from": ">=0.15.0a2",
+     "to": ">=0.15.1a1",
+     "big": false
+    },
+    {
+     "package": "ovos-skill-youtube-music",
+     "from": ">=0.1.10a3",
+     "to": ">=0.1.11a1",
+     "big": false
+    },
+    {
+     "package": "ovos-solver-aiml-plugin",
+     "from": ">=0.0.2a12",
+     "to": ">=0.0.4a1",
+     "big": false
+    },
+    {
+     "package": "ovos-solver-rivescript-plugin",
+     "from": ">=0.1.1a3",
+     "to": ">=0.1.2a1",
+     "big": false
+    },
+    {
+     "package": "ovos-spec-tools",
+     "from": ">=1.20.0a1",
+     "to": ">=1.20.1a1",
+     "big": false
+    },
+    {
+     "package": "ovos-stt-plugin-azure",
+     "from": ">=0.0.0a4",
+     "to": ">=0.0.1a1",
+     "big": false
+    },
+    {
+     "package": "ovos-stt-plugin-citrinet",
+     "from": ">=0.1.1a12",
+     "to": ">=0.1.2a1",
+     "big": false
+    },
+    {
+     "package": "ovos-stt-plugin-onnx-asr",
+     "from": ">=1.0.1a4",
+     "to": ">=1.0.4a1",
+     "big": false
+    },
+    {
+     "package": "ovos-stt-plugin-rover",
+     "from": ">=0.1.0a3",
+     "to": ">=0.1.1a2",
+     "big": false
+    },
+    {
+     "package": "ovos-stt-plugin-server",
+     "from": ">=0.1.5a6",
+     "to": ">=0.1.6a1",
+     "big": false
+    },
+    {
+     "package": "ovos-stt-plugin-sherpa-onnx",
+     "from": ">=0.0.3a2",
+     "to": ">=0.0.4a1",
+     "big": false
+    },
+    {
+     "package": "ovos-stt-plugin-wav2vec",
+     "from": ">=0.3.3a8",
+     "to": ">=0.3.4a1",
+     "big": false
+    },
+    {
+     "package": "ovos-transcription-validator-plugin",
+     "from": ">=0.1.4a1",
+     "to": ">=0.1.6a2",
+     "big": false
+    },
+    {
+     "package": "ovos-translate-plugin-nllb",
+     "from": ">=0.0.4a1",
+     "to": ">=0.0.5a1",
+     "big": false
+    },
+    {
+     "package": "ovos-tts-plugin-ahotts",
+     "from": ">=0.2.0a4",
+     "to": ">=0.2.1a1",
+     "big": false
+    },
+    {
+     "package": "ovos-tts-plugin-cotovia",
+     "from": ">=0.5.0a3",
+     "to": ">=0.5.2a1",
+     "big": false
+    },
+    {
+     "package": "ovos-tts-plugin-edge-tts",
+     "from": ">=0.3.5a2",
+     "to": ">=0.3.6a1",
+     "big": false
+    },
+    {
+     "package": "ovos-tts-plugin-espeakng",
+     "from": ">=0.1.2a2",
+     "to": ">=0.1.3a2",
+     "big": false
+    },
+    {
+     "package": "ovos-tts-plugin-google-tx",
+     "from": ">=1.0.5a6",
+     "to": ">=1.0.6a1",
+     "big": false
+    },
+    {
+     "package": "ovos-tts-plugin-marytts",
+     "from": ">=0.2.1a2",
+     "to": ">=0.2.2a1",
+     "big": false
+    },
+    {
+     "package": "ovos-tts-plugin-mimic",
+     "from": ">=0.4.1a3",
+     "to": ">=0.4.2a1",
+     "big": false
+    },
+    {
+     "package": "ovos-tts-plugin-pico",
+     "from": ">=0.1.1a2",
+     "to": ">=0.1.2a1",
+     "big": false
+    },
+    {
+     "package": "ovos-tts-plugin-polly",
+     "from": ">=0.6.1a15",
+     "to": ">=0.6.2a1",
+     "big": false
+    },
+    {
+     "package": "ovos-utils",
+     "from": ">=0.15.17a1",
+     "to": ">=0.15.20a1",
+     "big": false
+    },
+    {
+     "package": "ovos-vad-plugin-silero",
+     "from": ">=0.1.5a1",
+     "to": ">=0.1.6a1",
+     "big": false
+    },
+    {
+     "package": "ovos-wolfram-alpha-plugin",
+     "from": ">=1.1.5a1",
+     "to": ">=1.1.7a1",
+     "big": false
+    },
+    {
+     "package": "ovos-ww-plugin-precise-onnx",
+     "from": ">=0.1.2a1",
+     "to": ">=0.1.3a1",
+     "big": false
+    },
+    {
+     "package": "ovos-ww-plugin-vosk",
+     "from": ">=0.1.13a1",
+     "to": ">=0.1.16a1",
+     "big": false
+    },
+    {
+     "package": "ovos-yes-no-plugin",
+     "from": ">=0.4.5a1",
+     "to": ">=0.4.6a1",
+     "big": false
+    }
+   ],
+   "added": [],
+   "removed": []
+  }
+ }
+}
