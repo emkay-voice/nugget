@@ -4,7 +4,6 @@ excerpt: "Most OVOS repositories say clearly what you may do with them. One in f
 date: 2026-12-23
 kind: issue
 number: Issue 3
-week: In the making
 with: []
 bars:
   title: What GitHub says about 718 repositories
@@ -17,6 +16,9 @@ bars:
     - [GPL-3.0, 2, 24]
     - [All others, 10, 5]
   note: Counted in Klondike on 23 December 2026, before we tidied our own.
+week: News from 23 December 2026 to 25 December 2026
+news_from: 2026-12-23
+news_until: 2026-12-25
 ---
 
 When you find gold in OpenVoiceOS' hills, may you take it home? A licence is the answer to that. So we went through the 718 repositories on Klondike's shelves and looked at the signs.
@@ -28,6 +30,48 @@ Then there are 139 where GitHub cannot tell. In 62 there is a licence, but not i
 We looked closer at those from others than us, 74 in all. **50 of them do name a licence**, tucked away in the package's setup file. Two have it in a file that GitHub overlooked. That leaves 22 that say nothing. So most people did choose. They only put the sign on the inside of the door.
 
 And us? 36 of the unrecognized ones were ours. In 34 of them, the licence file held a short note *about* the Apache licence and not the licence itself. They were mended the same night we counted. We are printing the numbers from before, since that seemed the fair thing to do.
+
+## Pay dirt
+
+Changes you may notice, from the code of the last weeks. Most of them reach OpenVoiceOS' alpha channel first.
+
+### Repeating alarms ring again and again
+
+A repeating alarm now rings when it is due, also after you missed or dismissed an earlier one. It rings at the time you name. When you cancel it, every copy goes away. [See the change](https://github.com/OpenVoiceOS/ovos-skill-alerts/commit/ffa59b8)
+
+### Fewer sentences start music by mistake
+
+Asking "what song is this" no longer starts a search. Asking to turn the TV off now means stop. Some everyday Spanish and Italian sentences are no longer taken as play requests. With only a radio provider, "tell me a joke" is left alone too. [See the change](https://github.com/OpenVoiceOS/ovos-media-classifier/commit/e2bade5) [and here](https://github.com/OpenVoiceOS/ovos-media-classifier/commit/283e588) [and here](https://github.com/OpenVoiceOS/ovos-media-classifier/commit/07653bf) [and here](https://github.com/OpenVoiceOS/ovos-media-classifier/commit/6c2fe17) [and here](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/commit/e5cba88) [and here](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/commit/4baf9e6)
+
+### Stop now works during a search
+
+Say stop while OVOS is still searching, and the search is cancelled. The music no longer starts after you said stop. This works for the search in the same session as your stop. [See the change](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/commit/64addf3)
+
+### Pairing by sound keeps secrets at home
+
+HiveMind-core (in its `presence` extra) and HiveMind-voice-sat now ask for `hivemind-ggwave` `0.0.6a1` or newer. Older versions could send the pairing password or access key to a public web service when `ggwave-cli` was missing. To pair by sound, server and satellite both need `ggwave-rx` and `ggwave-cli`. [See the change](https://github.com/JarbasHiveMind/HiveMind-core/commit/fa4422d) [and here](https://github.com/JarbasHiveMind/HiveMind-voice-sat/commit/e1b3c42)
+
+### Name the music service in your request
+
+You can say "play Queen on Spotify" or "groove salad on soma fm". The SomaFM, pyradios, Spotify, YouTube, SoundCloud, Bandcamp and Music Assistant providers now search without the service name. When you do not name YouTube, other providers that have it go first. [See the change](https://github.com/OpenVoiceOS/ovos-media-provider-somafm/commit/118346d) [and here](https://github.com/OpenVoiceOS/ovos-media-provider-pyradios/commit/890bd20) [and here](https://github.com/OpenVoiceOS/ovos-media-provider-spotify/commit/c56a94d) [and here](https://github.com/OpenVoiceOS/ovos-media-provider-youtube/commit/5cf03ac) [and here](https://github.com/OpenVoiceOS/ovos-media-provider-soundcloud/commit/4a6d8f0) [and here](https://github.com/OpenVoiceOS/ovos-media-provider-bandcamp/commit/96f9a6a) [and here](https://github.com/OpenVoiceOS/ovos-media-provider-mass/commit/c7ecfc1)
+
+### Satellites hold on when the link drops
+
+HiveMind voice satellite, voice relay and mic satellite keep running when the link to the server drops. What you say then does not reach the server. The voice satellite plays an error sound. If the server refuses a satellite for good, it stops. [See the change](https://github.com/JarbasHiveMind/HiveMind-voice-sat/commit/765acd3) [and here](https://github.com/JarbasHiveMind/HiveMind-voice-relay/commit/2319ca1) [and here](https://github.com/JarbasHiveMind/hivemind-mic-satellite/commit/37c58f2)
+
+### You get the news you ask for
+
+"News in spanish" and "world news" now get what you asked for. A request like "TSF Jazz radio" no longer gets a news feed. Your language variant chooses the first feed: `en-GB` gets the BBC. You can set your own with `default_feed`. [See the change](https://github.com/OpenVoiceOS/ovos-media-provider-news/commit/f62f4e6) [and here](https://github.com/OpenVoiceOS/ovos-media-provider-news/commit/3c3c2b3)
+
+### Say "fahrenheit" and the weather follows
+
+Say "fahrenheit" in your weather question and the answer uses it, also for forecasts of several days. Persian now has the right word for it. Saying "celsius" does not change the unit. [See the change](https://github.com/OpenVoiceOS/ovos-skill-weather/commit/22ae1bb)
+
+## The assay office
+
+What the three OpenVoiceOS channels weigh right now.
+
+{{channels}}
 
 ## The law of the camp: no licence is not a free licence
 
@@ -81,3 +125,17 @@ So [the Danish package](https://github.com/emkay-voice/ovos-teacher-data-food-dk
 The day after, the answer turned up. The university behind Frida had put the newest edition in [its data archive](https://doi.org/10.11583/DTU.32312844) half a year before, with **CC BY 4.0** written beside the file: use it, and say where it is from. The gold was free all along. The sign stood one website away.
 
 Several other countries' tables are still waiting for a clear answer. If you make something you want people to use, do them a kindness: put the licence where they find the gold.
+
+## New claims
+
+Klondike lists 7 repositories started since 23 December 2026. 6 come from Emkay and andlo, the people behind this paper, so weigh our enthusiasm accordingly. Started something yourself? [Here is how to get it on the shelf.](https://emkay.ai/klondike/for-maintainers.html)
+
+### Roomtone
+
+Roomtone turns old tablets, phones or a Raspberry Pi into room speakers that you host yourself. It offers announcements, routines and timers. The built-in skills listen for English phrases. [See it](https://github.com/imranbru99/openvoiceos-alternative-source-code)
+
+## New in camp
+
+### Welcome, imranbru99
+
+A warm welcome to imranbru99, who made `openvoiceos-alternative-source-code`. It is a voice system written in Go that you can host yourself. It has announcements and quiet hours. It comes as one binary with `SQLite`, under the `MIT` license. [imranbru99 on GitHub](https://github.com/imranbru99)
