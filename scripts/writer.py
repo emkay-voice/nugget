@@ -349,6 +349,8 @@ def main(argv=None):
         (out / "data/owners.json").write_text(json.dumps(material["owners"], indent=1) + "\n")
         (out / "name").write_text(name)
     cost = (spent[0] * PRICE[0] + spent[1] * PRICE[1]) / 1e6
+    report += [f"- Held back, may not be about OpenVoiceOS: [{repo}](https://github.com/{repo}) – {why}. Put it in Klondike's ignore.txt, or approve a tip about it to have it told."
+               for repo, why in material.get("held", {}).items()]
     said = [f"The news is in the draft: {name}." if name else "No draft this time.", "", *report, "",
             f"Read {len(material['commits'])} commits from {material['read']} repositories since {material['since']}. "
             f"Tokens: {spent[0]} in, {spent[1]} out, about ${cost:.2f}."]

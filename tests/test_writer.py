@@ -81,3 +81,18 @@ def test_a_joke_photo_says_so():
     jokes = {k: p for k, p in known.items() if p.get("joke")}
     assert jokes and all(p["credit"].startswith("a joke of ours") for p in jokes.values())
     assert all((writer.ROOT / f"images/photos/{k}.jpg").exists() for k in known)
+
+def test_a_name_is_not_enough():
+    from base64 import b64encode
+    def repo(files, readme=""):
+        def ask(url):
+            if "/git/trees/" in url: return {"tree": [{"type": "blob", "path": p} for p in files]}
+            return {"content": b64encode((readme if url.endswith("/readme") else files[url.split("/contents/")[1]]).encode()).decode()}
+        return ask
+    says = "It is not affiliated with OpenVoiceOS."
+    why = collect.doubt("o/openvoiceos-alternative", repo({"go.mod": "module github.com/o/openvoiceos-alternative", "a.go": "// the same as OpenVoiceOS? No."}, says))
+    assert "nothing from OpenVoiceOS in the 2 of its 2" in why and says[:-1] in why
+    assert collect.doubt("o/ovos-thing", repo({"main.py": "name = 'ovos-thing'"}))
+    # a skill by somebody outside may well say the same in its README, so the code decides
+    assert not collect.doubt("o/skill", repo({"pyproject.toml": 'dependencies = ["ovos-workshop>=8"]'}, says))
+    assert not collect.doubt("o/box", repo({"docker-compose.yml": "image: smartgic/ovos-core"}))
