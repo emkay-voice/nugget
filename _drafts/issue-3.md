@@ -128,14 +128,4 @@ Several other countries' tables are still waiting for a clear answer. If you mak
 
 ## New claims
 
-Klondike lists 7 repositories started since 23 December 2026. 6 come from Emkay and andlo, the people behind this paper, so weigh our enthusiasm accordingly. Started something yourself? [Here is how to get it on the shelf.](https://emkay.ai/klondike/for-maintainers.html)
-
-### Roomtone
-
-Roomtone turns old tablets, phones or a Raspberry Pi into room speakers that you host yourself. It offers announcements, routines and timers. The built-in skills listen for English phrases. [See it](https://github.com/imranbru99/openvoiceos-alternative-source-code)
-
-## New in camp
-
-### Welcome, imranbru99
-
-A warm welcome to imranbru99, who made `openvoiceos-alternative-source-code`. It is a voice system written in Go that you can host yourself. It has announcements and quiet hours. It comes as one binary with `SQLite`, under the `MIT` license. [imranbru99 on GitHub](https://github.com/imranbru99)
+Klondike lists 6 repositories started since 23 December 2026. All of them come from Emkay and andlo, the people behind this paper, so weigh our enthusiasm accordingly. Started something yourself? [Here is how to get it on the shelf.](https://emkay.ai/klondike/for-maintainers.html)
