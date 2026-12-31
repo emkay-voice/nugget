@@ -1,35 +1,45 @@
 ---
 title: "Whose gold is it?"
-excerpt: "Most OVOS repositories say clearly what you may do with them. One in five does not, or says it where nobody looks. We counted, and had to start by cleaning our own house. Also: how to add a licence in two minutes, and the food table we nearly left in the ground."
+excerpt: "Most OVOS repositories say clearly what you may do with them. More than one in four do not, or say it where nobody looks. We counted, and had to start by cleaning our own house. Also: how to add a licence in two minutes, and the food table we nearly left in the ground."
 date: 2026-12-23
 kind: issue
 number: Issue 3
 with: []
 bars:
-  title: What GitHub says about 718 repositories
+  title: What GitHub says about 970 repositories
   names: [everyone else, Emkay and andlo]
   rows:
-    - [Apache-2.0, 329, 179]
-    - [No licence found, 74, 3]
-    - [Not recognized, 26, 36]
-    - [MIT, 30, 0]
-    - [GPL-3.0, 2, 24]
-    - [All others, 10, 5]
-  note: Counted in Klondike on 23 December 2026, before we tidied our own.
+    - [Apache-2.0, 425, 182]
+    - [No licence found, 142, 3]
+    - [Not recognized, 100, 36]
+    - [MIT, 37, 0]
+    - [GPL-3.0, 2, 25]
+    - [All others, 13, 5]
+  note: Klondike as it should have been on 23 December 2026, before we tidied our own. Counted again on 31 December.
 week: News from 23 December 2026 to 25 December 2026
 news_from: 2026-12-23
 news_until: 2026-12-25
 ---
 
-When you find gold in OpenVoiceOS' hills, may you take it home? A licence is the answer to that. So we went through the 718 repositories on Klondike's shelves and looked at the signs.
+When you find gold in OpenVoiceOS' hills, may you take it home? A licence is the answer to that. So we went through the 970 repositories on Klondike's shelves and looked at the signs.
 
-The good news first: **508 of them are Apache-2.0**, the licence OpenVoiceOS itself uses. Use it, change it, build on it, and keep the notices. That is a strong common ground, and it makes most parts easy to put together.
+The good news first: **607 of them are Apache-2.0**, the licence OpenVoiceOS itself uses. Use it, change it, build on it, and keep the notices. That is a strong common ground, and it makes most parts easy to put together.
 
-Then there are 139 where GitHub cannot tell. In 62 there is a licence, but not in words GitHub recognizes. In 77 it finds none at all.
+Then there are 281 where GitHub cannot tell. In 136 there is a licence, but not in words GitHub recognizes. In 145 it finds none at all.
 
-We looked closer at those from others than us, 74 in all. **50 of them do name a licence**, tucked away in the package's setup file. Two have it in a file that GitHub overlooked. That leaves 22 that say nothing. So most people did choose. They only put the sign on the inside of the door.
+We looked closer at the 142 of them that are not ours. **109 of them do name a licence**, tucked away in the package's setup file. One keeps its licences in a folder of their own, and one says it in its README. That leaves 31 that say nothing. So most people did choose. They only put the sign on the inside of the door.
 
 And us? 36 of the unrecognized ones were ours. In 34 of them, the licence file held a short note *about* the Apache licence and not the licence itself. They were mended the same night we counted. We are printing the numbers from before, since that seemed the fair thing to do.
+
+## We missed a quarter of the mine
+
+In our last issue we said that Klondike had 720 repositories on its shelves. It should have been 970.
+
+Klondike finds repositories by searching GitHub, and GitHub shows at most 1000 results of one search. Ours had grown far past that without us noticing. Klondike also walked past many that have neither "ovos" in the name nor a label that says so. About half of HiveMind was missing, for one.
+
+The best part of the mistake: we wrote that everyone else had dug less this year than in 2024. They dug more, 141 new repositories against 119. In what Klondike can see, it is their best year yet. And not every new hole in December was ours. Two of them belong to OpenVoiceOS.
+
+Klondike now gets all the results, and looks through the whole claim of six organisations. Sorry to all of you we walked past.
 
 ## Pay dirt
 
