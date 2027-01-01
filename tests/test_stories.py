@@ -61,11 +61,32 @@ def test_a_draft_prints_its_stories(root):
     assert "WikiHow" not in stories.compose(DRAFT, root)
 
 
-def test_a_new_story_goes_after_the_lead(root):
-    (root / "stories/30.md").write_text(WIKI)
-    assert stories.waiting(root) == ["30"]
-    text = stories.put(DRAFT, ["30", "3"])
-    assert text.index("{{story 3}}") < text.index("{{story 30}}") < text.index("## Pay dirt") and text.count("{{story 3}}") == 1
+def test_the_draft_follows_the_board(root):
+    (root / "queue/2027-01-02-30-why.md").write_text('---\ntitle: "Mine"\nkind: guest\nissue: 30\n---\n\nMy words.\n')
+    text = stories.plan(DRAFT, ["21", "30", "3", "20", "99"], root)       # 99 has no story yet
+    assert stories.spots(text) == ["3", "20", "21"] and stories.front(text)["with"] == [30]
+    body = text.split("---\n", 2)[2]
+    assert body.startswith("\n{{story 3}}\n\n{{story 20}}\n\n## Pay dirt") and body.index("{{channels}}") < body.index("{{story 21}}")
+    assert stories.compose(text, root).count("## Stake of the week") == 1 and stories.front(stories.compose(text, root))["title"].startswith("WikiHow")
+    assert stories.plan(text, ["21", "30", "3", "20", "99"], root) == text      # once is enough
+    same = stories.plan(DRAFT, [], root)       # nothing chosen: the stories stay, and no signed piece
+    assert stories.spots(same) == stories.spots(DRAFT) and stories.front(same)["with"] == []
+
+
+def test_the_board_s_story_takes_the_writer_s_lead(root):
+    own = '---\ntitle: "News from the gold fields"\nexcerpt: "2 changes"\nkind: issue\n---\n\n2 changes you may notice.\n\n## Pay dirt\n\nNews.\n'
+    text = stories.plan(own, ["3"], root)
+    assert "title" not in stories.front(text) and "2 changes you may notice" not in text and text.split("---\n", 2)[2].startswith("\n{{story 3}}\n\n## Pay dirt")
+    unadopted = own.replace("2 changes you may notice.", "{{story issue-4-lead}}")
+    assert stories.spots(stories.plan(unadopted, ["3"], root)) == ["issue-4-lead", "3"]      # the writer's own, before it has an issue
+
+
+def test_the_board_is_read_from_the_milestones(root):
+    (root / "_posts/2027-01-01-issue-3.md").write_text("---\ntitle: x\ndate: 2027-01-01\n---\n")
+    stones = [{"title": "Issue 4", "description": "This issue. Order: 3 21"}, {"title": "Issue 5", "description": "Next issue. Order: nothing chosen yet"}]
+    assert stories.board(lambda url: stones, root) == {"this": ["3", "21"], "next": []}
+    def down(url): raise OSError("no net")
+    assert stories.board(down, root) is None
 
 
 def test_printing_copies_the_texts_and_closes_the_stories(root):
@@ -86,7 +107,10 @@ def test_this_issue_is_the_draft_or_what_waits(root):
     (root / "_drafts/issue-4.md").unlink()
     build(root)
     page = (root / "_site/this-issue.html").read_text()
-    assert "not begun" in page and "issues/3" in page and "issues/21" in page
+    assert "not begun" in page and "issues/3" in page and "issues/21" in page and "wait for a place" in page
+    build(root, look=lambda url: [{"title": "Issue 1", "description": "This issue. Order: 21"}])
+    page = (root / "_site/this-issue.html").read_text()
+    assert "under This issue" in page and "issues/21" in page and "issues/3" not in page
 
 
 def says(login, body, n=0):
@@ -137,7 +161,7 @@ def test_write_a_draft_writes_the_story_of_a_tip(root, tmp_path):
     assert text.startswith("### WikiHow's texts under a new licence\n\nThe WikiHow skill") and "[See it](https://github.com/OpenVoiceOS/ovos-skill-wikihow)" in text
     assert "images/photos/" in text and edits["add"] == ["drafted"] and edits["remove"] == ["write a draft"]
     correct.place(out, root)
-    assert (root / "stories/3.md").read_text() == text and "{{story 3}}" in (root / "_drafts/issue-4.md").read_text()      # into the issue being made
+    assert (root / "stories/3.md").read_text() == text and (root / "_drafts/issue-4.md").read_text() == DRAFT      # the board decides when it goes in
 
 
 def test_a_stranger_s_tip_is_only_a_lead(root, tmp_path):
@@ -186,17 +210,10 @@ PROOF = dict(labels=("proof",), body="", author=stories.WRITER, title="Proof: is
 def test_the_proof_issue_corrects_the_stories_in_it(root, tmp_path):
     ask = claude([{"old": "The WikiHow skill reads", "new": "The skill reads"}, {"old": "{{story 21}}\n", "new": ""}, {"old": "Changes you may notice.", "new": "{{story 9}}"}])
     edits = correct.think(9, tmp_path / "out", ask, github(9, [says("andlo", "say the skill, leave out the stake")], **PROOF), root)
-    assert '<source id="stories/3.md">' in ask.asked[0] and "a story comes in by its own issue" in edits["not"][0]
+    assert '<source id="stories/3.md">' in ask.asked[0] and all("decided on the board" in n for n in edits["not"]) and len(edits["not"]) == 2
     done = correct.place(tmp_path / "out", root)
     assert (root / "stories/3.md").read_text() == WIKI.replace("The WikiHow skill reads", "The skill reads") and done["told"] == ["3"]
-    assert "{{story 21}}" not in (root / "_drafts/issue-4.md").read_text() and (root / "stories/21.md").exists()
-
-
-def test_the_lead_story_stays(root, tmp_path):
-    edits = correct.think(9, tmp_path / "out", claude([{"old": "{{story 20}}\n\n{{story 3}}\n\n", "new": ""}]), github(9, [says("andlo", "no lead")], **PROOF), root)
-    assert "must keep a lead story" in edits["not"][0]
-    edits = correct.think(9, tmp_path / "out", claude([{"old": "{{story 20}}\n\n", "new": ""}]), github(9, [says("andlo", "no alarms")], **PROOF), root)
-    assert not edits["not"]         # the next story leads then
+    assert (root / "_drafts/issue-4.md").read_text() == DRAFT
 
 
 def test_tell_shows_the_story_and_answers(root, tmp_path):
@@ -222,8 +239,11 @@ def test_the_writer_s_own_stories_get_an_issue(tmp_path):
     (tmp_path / "_drafts/issue-4.md").write_text("---\nkind: issue\n---\n\n{{story issue-4-lead}}\n\n## Pay dirt\n\n{{story issue-4-stake}}\n")
     (tmp_path / "stories/issue-4-lead.md").write_text(LEAD)
     (tmp_path / "stories/issue-4-stake.md").write_text(STAKE)
-    made = iter([{"number": 40}, {"number": 41}])
-    assert stories.adopt(tmp_path, "issue-4", lambda *a, body=None: next(made)) == ["40", "41"]
+    made, bodies = iter([{"number": 40}, {"number": 41}]), []
+    def gh(*a, body=None):
+        bodies.append(body)
+        return [{"title": "Issue 4", "number": 7}] if "milestones" in a[0] else next(made)
+    assert stories.adopt(tmp_path, "issue-4", gh) == ["40", "41"] and bodies[1]["milestone"] == 7 and "lead story" in bodies[1]["body"]
     assert stories.spots((tmp_path / "_drafts/issue-4.md").read_text()) == ["40", "41"] and (tmp_path / "stories/41.md").read_text() == STAKE
 
 

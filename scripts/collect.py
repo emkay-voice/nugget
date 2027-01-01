@@ -17,6 +17,7 @@ from urllib.parse import quote
 
 import yaml
 
+import stories
 from slips import KLONDIKE, get
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -166,7 +167,7 @@ def collect(channels, since=None, root=ROOT, ask=get, today=None):
     before = [p.read_text() for p in [*sorted((root / "_posts").glob("*-issue-*.md"))[-2:], *sorted((root / "_drafts").glob("*.md")), *sorted((root / "stories").glob("*.md"))]]
     before = re.sub(r"\[[^\]]*\]\([^)]*\)", "", "\n".join(before))
     return {"since": since, "begins": begins, "until": today, "printed": printed, "told": before, "commits": [{"id": f"c{i}", **c} for i, c in enumerate(found, 1)],
-            "read": len(active), "ours_new": sum(e["author"] in OURS for e in fresh), "claims": new, "camp": camp, "held": held,
+            "read": len(active), "ours_new": sum(e["author"] in OURS for e in fresh), "claims": new, "camp": camp, "held": held, "board": stories.board(ask, root),
             "stakes": [small(e) for e in active if e.get("description") and f"github.com/{name(e)}" not in told],
             # somebody whose every repository is held back is still new the day they make something for OpenVoiceOS
             "owners": sorted(seen | {e["author"] for e in shelf if name(e) not in held})}

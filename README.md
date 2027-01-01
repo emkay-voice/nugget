@@ -36,8 +36,8 @@ Something wrong, or would you rather not be mentioned?
 The news is written by an AI from the code, the commits and the data in Klondike and Atlas, and every item links to the change itself.
 The assay office is counted by a script. Signed pieces are written by the people who sign them.
 
-Every Friday morning `scripts/collect.py` gathers what is new, without any AI. If there is enough to tell (five
-changes a user would notice, one big story, or four weeks since the last issue), `scripts/writer.py` lets Claude
+Every Friday morning `scripts/collect.py` gathers what is new, without any AI. If there is enough to tell (something the editor has put
+under This issue on the board, five changes a user would notice, one big story, or four weeks since the last issue), `scripts/writer.py` lets Claude
 write a draft, and a second time lets it check each text against the code. A text with a number or a name that its source
 does not have is dropped. Claude has no tools and no access to anything here, and no key is stored: GitHub signs in for this repo alone.
 
@@ -55,8 +55,17 @@ the rest alone, so corrections are safe.
 
 ## For the editor
 
-- A submission waits until it gets a label: `approved` queues it for the next issue, which prints it by
-  naming its number in `with:`. `publish now` prints it at once. A text changed after that needs the label again.
+- **[The board](https://github.com/orgs/emkay-voice/projects/3)** decides what goes in. Its columns are Proof, This issue, Next issue,
+  Drafted, Ideas and Printed, as Emkay Out Loud's. What stands under This issue, in that order, is what
+  [This issue](https://emkay.ai/nugget/this-issue.html) shows and what is printed; the top story is the lead, and a stake of the week stands
+  after the assay office. A reader's suggestion lands in Ideas, and moving it is the yes. There is no fixed day: the Friday run makes an issue
+  when there is enough to tell, and something under This issue is enough. It takes what is there first, adds the news, and only picks a lead
+  story and a stake itself when you haven't. After printing, the cards go to Printed and Next issue moves up.
+  `tools/out_loud.py nugget` in [emkay-voice/design](https://github.com/emkay-voice/design) carries the board over to the milestones here
+  (`.github/workflows/board.yml`). GitHub tells nobody when a card is moved by hand; the board follows within a quarter of an hour, or at once
+  with Run workflow.
+- A submission (a signed piece) has a card too, but is only printed as it was sent: it needs `approved` and a place under This issue, and is then
+  named in `with:`. `publish now` prints it at once. A text changed after that needs the label again.
 - **A story lives in its own issue**, from the idea until it is printed: the lead story, the stake of the week and a story from an idea.
   News (pay dirt, new claims, new in camp) has none; it is corrected on the proof issue. An idea is an issue with the label `idea`,
   and a reader's suggestion (`tip`) is one too. What you write under it before it is written is notes for the writer.
@@ -64,10 +73,9 @@ the rest alone, so corrections are safe.
   the issue's title, with the first title in brackets, and the issue gets `drafted`. After that a comment in the issue puts it right,
   in the same way as on the proof issue. Put the label on again to have it written anew, built on what you have put right.
   A story about a person is only written when the suggestion says it is that person, or you write in the issue that they have said yes.
-- A written story goes into the issue being made, after the lead story. The Friday run writes the lead story and the stake as stories too,
-  and gives each an issue. [This issue](https://emkay.ai/nugget/this-issue.html) shows the issue being made; it is not on the front
-  page, in the feed or in search engines. A draft prints a story where it has the line `{{story 12}}`; a comment on the proof issue,
-  such as "leave out the one about WikiHow", takes it out, and the story keeps its issue for a later one.
+- A written story goes to Drafted, and into the issue when you move it under This issue. The lead story and the stake the Friday run writes
+  itself get an issue and a card each. This issue is not on the front page, in the feed or in search engines. A draft prints a story where it
+  has the line `{{story 12}}`, and follows the board.
 - The next issue is a draft in `_drafts/`, such as `issue-2.md`. An issue in this repo, "Proof: issue-2", then links to its proof
   on the site; the proof follows within a few minutes of each correction. `publish now` on that issue prints it, dated today.
 - To correct it, write what is wrong in a comment on that issue, in any language: "leave out the one about Spotify", or "the
