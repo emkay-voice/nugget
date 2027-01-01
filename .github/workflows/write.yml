@@ -1,8 +1,9 @@
 name: Write the next issue
 
 # Every Friday morning, and by hand. The first job reads what is new and lets Claude write; it can
-# change nothing here. The second one puts the draft in _drafts/, where it waits as a proof. The lead story
-# and the stake of the week get an issue each, and the stories that are written and wait go in too.
+# change nothing here. The second one puts the draft in _drafts/, where it waits as a proof. What is under
+# This issue on the board comes first; a lead story and a stake the writer picks itself get an issue each.
+# "Only try" runs the first job alone: the draft and the report can be downloaded from the run, and nothing is put in.
 # What is written, and when there is enough, is decided in scripts/collect.py and scripts/writer.py.
 on:
   schedule:
@@ -14,6 +15,10 @@ on:
         default: ""
       anyway:
         description: "Also when there is little to tell"
+        type: boolean
+        default: false
+      trial:
+        description: "Only try: put nothing in"
         type: boolean
         default: false
 
@@ -69,7 +74,7 @@ jobs:
 
   place:
     needs: write
-    if: needs.write.outputs.name != ''
+    if: needs.write.outputs.name != '' && !inputs.trial
     runs-on: ubuntu-latest
     permissions:
       contents: write
