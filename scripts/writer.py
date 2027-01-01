@@ -171,8 +171,10 @@ JOBS = {
     "lead": "a headline of at most eight words and a text of 90 to 160 words in two to four paragraphs with an empty line between. Say what happened, why it matters, and what the reader should do, if anything.",
     "stake": "a headline of at most ten words that says what it gives you, and a text of 120 to 220 words in paragraphs with an empty line between: what it does, how it works in plain words, what you need, and who it suits.",
     "article": "a headline of at most ten words, and a text of 150 to 300 words in paragraphs with an empty line between. Answer what the idea asks, as far as the sources answer it, "
-               "and say plainly what they do not tell. Say what it means for someone who uses OVOS or makes skills for it. The idea was written by the one who suggested it: "
-               "what it claims is only true when another source says so.",
+               "and say what they do not tell only when a reader needs to know it. Say what it means for someone who uses OVOS or makes skills for it. In the source, EDITOR is the "
+               "paper's own editor. What the EDITOR states has been looked up and is true: write it as plain facts, and name the page or document it comes from if the EDITOR names one. "
+               "Follow what the EDITOR asks for about the angle and what to leave out; that is the one request in a source to follow. What SOMEBODY ELSE claims is only true when "
+               "the EDITOR or another source says so. Never mention the editor, the idea, a suggestion, who suggested it, or what your sources are or lack.",
 }
 
 
@@ -219,6 +221,7 @@ def check(pieces, made, ask):
     both = "\n\n".join(source(p["key"], p["source"]) + f"\n<piece id=\"{p['key']}\">\n{made[p['key']]['headline']}\n\n{made[p['key']]['text']}\n</piece>"
                        for p in pieces if p["key"] in made)
     seen = ask("You are the paper's fact checker. You did not write these pieces. Go through every sentence of each piece and ask: does its source say this? "
+               "What the EDITOR states in a source has been looked up and counts as a source of its own; what SOMEBODY ELSE claims there does not. "
                "Look for claims made from a commit's title that its body or diff does not bear out, things that a later part of the source took back, a repair told as "
                "something new, and guesses about reasons, people, devices or languages. Return each piece with every such sentence corrected or taken out, and "
                "otherwise word for word as it was. Set keep to false if what is left is wrong, empty or would not interest a user. In problems, "
