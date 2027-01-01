@@ -32,7 +32,10 @@ jobs:
       - run: python scripts/slips.py
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # This issue follows the board's milestones
       - run: python scripts/build.py channels.json
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

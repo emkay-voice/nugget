@@ -38,7 +38,7 @@ jobs:
               echo
               echo "- **Read it:** https://emkay.ai/nugget/proof-$name.html (it takes a few minutes to appear)"
               echo "- **Correct it:** write what is wrong in a comment here, in any language, such as \"leave out the one about Spotify\". The writer changes only those words, answers with what it did, and the proof follows. Only comments from people who can write in this repository change anything. Signed pieces are never changed, and the assay office is counted by a script"
-              echo "- **A story** can also be corrected in its own issue, and taken out of this one with a comment here; it keeps its issue for a later one"
+              echo "- **A story** can also be corrected in its own issue. What goes in, and in which order, is decided on the board: https://github.com/orgs/emkay-voice/projects/3"
               echo "- **Or by hand:** https://github.com/$GITHUB_REPOSITORY/edit/main/_drafts/$name.md"
               echo "- **Print it:** put the label \`publish now\` on this issue"
               echo
@@ -75,3 +75,6 @@ jobs:
           gh issue close "$NUMBER" --comment "Printed. It is on the front page in a few minutes."
           # the stories in it are printed as they stand now
           for n in $(sed -n 2p /tmp/printed); do gh issue close "$n" --comment "Printed in ${TITLE#Proof: }."; done
+          # its milestone is closed, and the board moves Next issue up
+          stone=$(gh api "repos/$GITHUB_REPOSITORY/milestones?state=open&per_page=100" --jq ".[] | select(.title == \"Issue ${TITLE#Proof: issue-}\") | .number")
+          if [ -n "$stone" ]; then gh api -X PATCH "repos/$GITHUB_REPOSITORY/milestones/$stone" -f state=closed > /dev/null; fi

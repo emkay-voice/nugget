@@ -1,0 +1,61 @@
+name: Follow the board
+
+# Carries the board "OVOS Klondike Nugget" over to the milestones here, with tools/out_loud.py from emkay-voice/design, and makes
+# the draft follow it (scripts/stories.py plan). The pages follow. It runs when something happens to an issue, when the writer or the
+# printer is done, and every quarter of an hour. GitHub tells nobody when a card is moved by hand: press Run workflow then.
+on:
+  issues:
+    types: [opened, labeled, unlabeled, closed, reopened]
+  workflow_run:
+    workflows: ["Write and correct", "Write the next issue", "Proof", "Take in an approved submission"]
+    types: [completed]
+  schedule:
+    - cron: "7-59/15 * * * *"
+  workflow_dispatch: {}
+
+permissions: {}
+
+concurrency:
+  group: board
+
+jobs:
+  board:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: write
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      # the script lives with the other tools for our boards
+      - uses: actions/checkout@v4
+        with:
+          repository: emkay-voice/design
+          ref: main
+          path: design
+          persist-credentials: false
+      - id: board
+        run: |
+          python3 design/tools/out_loud.py nugget | tee said.txt | tee -a "$GITHUB_STEP_SUMMARY"
+          if ! grep -q "nothing to do" said.txt; then echo "moved=yes" >> "$GITHUB_OUTPUT"; fi
+        env:
+          GH_TOKEN: ${{ secrets.BOARD_TOKEN }}
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: nugget
+      - run: |
+          cd nugget
+          name=$(python3 scripts/stories.py plan)
+          if [ -n "$name" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add _drafts
+            git commit -qm "$name follows the board"
+            git pull -q --rebase origin main
+            git push -q
+          fi
+          if [ -n "$name" ] || [ "$MOVED" = yes ]; then gh workflow run deploy.yml --ref main; fi
+        env:
+          MOVED: ${{ steps.board.outputs.moved }}
