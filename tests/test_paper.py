@@ -92,6 +92,15 @@ def test_a_draft_is_a_proof_until_printed(tmp_path):
     assert "Two" in (site / "index.html").read_text() and not (site / "proof-issue-2.html").exists() and (site / "2099-01-01-7-hi.html").exists()
     with pytest.raises(SystemExit): print_draft("../x", root=tmp_path)
 
+def test_a_printed_issue_says_when_it_came_out_and_how_far_the_news_goes(tmp_path):
+    from print_draft import print_draft
+    for d in ("_posts", "_drafts"): (tmp_path / d).mkdir()
+    for until, line in (("2026-12-25", "1 January 2027, with news up to 25 December"), ('"2027-01-01"', "1 January 2027")):
+        (tmp_path / "_drafts/issue-3.md").write_text(f"---\nkind: issue\nweek: News from then to now\nnews_until: {until}\n---\n\nlead\n")
+        text = print_draft("issue-3", root=tmp_path, today="2027-01-01").read_text()
+        assert f"\nweek: {line}\n" in text and "News from" not in text and "news_until: " in text
+
+
 def test_every_issue_builds_whole():
     for p in build():
         assert "{{" not in (ROOT / "_site" / f"{p['slug']}.html").read_text()

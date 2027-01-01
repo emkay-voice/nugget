@@ -297,8 +297,8 @@ def counted(material):
     ours, theirs = material["ours_new"], len(material["claims"])
     if not ours + theirs:
         return ""
-    return (f"Klondike lists {ours + theirs} {'repository' if ours + theirs == 1 else 'repositories'} started since {day(material['begins'])}. "
-            + (f"{ours if theirs else 'All of them'} come from Emkay and andlo, the people behind this paper, so weigh our enthusiasm accordingly. " if ours else "")
+    return (f"When we counted on {day(material['until'])}, Klondike listed {ours + theirs} {'repository' if ours + theirs == 1 else 'repositories'} started since {day(material['begins'])}. "
+            + (f"{ours if theirs else 'All of them'} came from Emkay and andlo, the people behind this paper, so weigh our enthusiasm accordingly. " if ours else "")
             + "Started something yourself? [Here is how to get it on the shelf.](https://emkay.ai/klondike/for-maintainers.html)")
 
 
@@ -324,7 +324,7 @@ def add(path, material, ask, look=get):
         if p.startswith("## Pay dirt") and news:
             parts[i] = p.rstrip() + "\n\n" + "\n\n".join(news) + "\n\n"
         elif p.startswith("## New claims"):
-            p = re.sub(r"(?m)^Klondike lists .*$", lambda _: counted(material), p)
+            p = re.sub(r"(?m)^(When we counted on .*, )?Klondike list(s|ed) .*$", lambda _: counted(material), p)
             parts[i] = p.rstrip() + "\n\n" + "".join(c + "\n\n" for c in claims)
     return path.stem, f"---\n{head}---\n" + "".join(parts).rstrip() + "\n", [f"Added {plural(len(news) + len(claims), 'piece')} to the draft; the rest is as it was.", *report]
 
