@@ -8,7 +8,7 @@ language, what is wrong: "leave out the one about Spotify". Only what people who
 what somebody else has written is only something to read, and gets no answer. Each change is a passage of the draft and what
 stands there instead, so everything else stays letter for letter. New words are checked as a new text is: a number, a name
 in code style or a link that neither the story it is in, its own sources nor the editor has is not put in. Signed pieces are not in the draft, so they can't be changed
-here, and the assay office is counted by a script. The two halves are apart, so that the one that talks to Claude can't
+here, and the assay office is counted by a script. Claude is given what OVOS is (scripts/ovos.py), as the writer is. The two halves are apart, so that the one that talks to Claude can't
 change the repository, and so that two at once don't write over each other.
 """
 import json
@@ -20,7 +20,9 @@ from pathlib import Path
 import yaml
 
 import collect
+import writer
 from collect import API, ROOT
+from ovos import Ovos, OvosUnread
 from slips import get
 from writer import LIST, TEXT, claude, shape, source, unproven
 
@@ -211,7 +213,12 @@ def place(out, root=ROOT):
 if __name__ == "__main__":
     if sys.argv[1] == "think":
         try:
+            writer.BASICS[0] = Ovos().basics()
             think(int(sys.argv[2]), Path(sys.argv[3]))
+        except OvosUnread as why:       # rather nothing changed than a badly informed change
+            print(why, file=sys.stderr)
+            Path(sys.argv[3]).mkdir(parents=True, exist_ok=True)
+            (Path(sys.argv[3]) / "edits.json").write_text(json.dumps({**new(), "not": [f"Nothing is changed: {str(why)[:300]}. Write again in a little while."]}))
         except SystemExit as why:       # Claude didn't answer: the issue is told why, and nothing is changed
             print(why, file=sys.stderr)
             Path(sys.argv[3]).mkdir(parents=True, exist_ok=True)

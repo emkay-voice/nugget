@@ -33,6 +33,7 @@ CODE = re.compile(r"\.(py|toml|cfg|ya?ml|js|mjs|ts|go|rs|c|cc|cpp|h|java|kt|cs|s
 FIRST = re.compile(r"(^|/)(pyproject\.toml|setup\.(py|cfg)|requirements[^/]*\.txt|package\.json|skill\.json|go\.mod|Cargo\.toml|__init__\.py|[^/]*(compose[^/]*\.ya?ml|file))$", re.I)
 NOT_IT = re.compile(r"[^.\n]*\b(?:not affiliated|independent project|no connection|not derived|alternative to|unaffiliated)\b[^.\n]*", re.I)
 NAMED = re.compile(r"ovos|openvoiceos|mycroft|hivemind", re.I)
+SPECS = "OpenVoiceOS/architecture"
 FILES = 40     # files looked into: first those named after OpenVoiceOS, then those that say what a project needs
 
 
@@ -109,6 +110,21 @@ def commits(entry, since, told, alpha, ask=get):
             for c in found if c["sha"][:7] not in told and news(c["commit"]["message"])][:MOST]
 
 
+def specs(since, told, ask=get):
+    """What moved in OpenVoiceOS' specifications: merged changes, and open proposals that are new or changed. They can be news too."""
+    merged = commits({"source": f"https://github.com/{SPECS}", "description": "the specifications of OpenVoiceOS; every one is a draft"}, since, told, set(), ask)
+    try:
+        found = ask(f"{API}{SPECS}/pulls?state=open&sort=updated&direction=desc&per_page=50")
+    except (OSError, ValueError) as why:
+        print("not read:", SPECS, why, file=sys.stderr)
+        found = []
+    proposed = [{"repo": SPECS, "sha": "", "kind": "proposal", "number": p["number"], "url": p["html_url"], "date": p["updated_at"][:10], "alpha": False,
+                 "about": "a proposal to the specifications of OpenVoiceOS: an open pull request, not decided",
+                 "message": f"PROPOSAL, not decided: {p['title']}\n\n{(p.get('body') or '')[:1500]}"}
+                for p in found if p["updated_at"][:10] >= since and p["html_url"] not in told]
+    return merged + proposed
+
+
 def tips(ask=get):
     """Repositories from suggestions that Andreas has put the label approved on."""
     try:
@@ -132,6 +148,7 @@ def collect(channels, since=None, root=ROOT, ask=get, today=None):
     active = [e for e in others if (e.get("pushed_at") or "")[:10] >= since]
     with ThreadPoolExecutor(8) as pool:
         found = [c for some in pool.map(lambda e: commits(e, since, told, alpha, ask), active) for c in some]
+    found = [c for c in found if c["repo"] != SPECS] + specs(since, told, ask)
     fresh = [e for e in shelf if (e.get("repo_created_at") or "")[:10] >= begins]
     seen = set(json.loads((root / "data/owners.json").read_text()))
     small = lambda e: {"repo": name(e), "owner": e["author"], "name": e["name"], "type": e.get("component_type") or "", "about": e.get("description") or "",

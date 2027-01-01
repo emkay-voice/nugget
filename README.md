@@ -40,6 +40,16 @@ Every Friday morning `scripts/collect.py` gathers what is new, without any AI. I
 changes a user would notice, one big story, or four weeks since the last issue), `scripts/writer.py` lets Claude
 write a draft, and a second time lets it check each text against the code. A text with a number or a name that its source
 does not have is dropped. Claude has no tools and no access to anything here, and no key is stored: GitHub signs in for this repo alone.
+
+The writer knows OpenVoiceOS itself, not only the commit. `scripts/ovos.py` reads it fresh each time, and writes nothing about OVOS
+down here: what OVOS is, from [the beta technical manual](https://github.com/OpenVoiceOS/beta-technical-manual), the glossary and list of
+[the specifications](https://github.com/OpenVoiceOS/architecture) with how far OVOS follows each, their open proposals, the channels in
+[ovos-releases](https://github.com/OpenVoiceOS/ovos-releases) and [the blog](https://blog.openvoiceos.org/). For each story it adds what
+[the technical manual](https://github.com/OpenVoiceOS/ovos-technical-manual), the beta, the specifications and
+[the messages on the bus](https://github.com/OpenVoiceOS/message_spec) say about that part, and works out where each change stands: in stable,
+in testing or in alpha only, merged but not released, in a specification (all of them are drafts) or only proposed. A new proposal or a change
+to a specification can be news too. If a source can't be read there is no draft, and when a source seems wrong or old, the report says so.
+`python scripts/ovos.py OpenVoiceOS/ovos-skill-alerts <commit>` shows what the writer is told.
 Nothing is printed before the editor says yes. While a draft waits, the Friday run adds the latest news to it and leaves
 the rest alone, so corrections are safe.
 
