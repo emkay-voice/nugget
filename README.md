@@ -48,9 +48,14 @@ the rest alone, so corrections are safe.
 - A submission waits until it gets a label: `approved` queues it for the next issue, which prints it by
   naming its number in `with:`. `publish now` prints it at once. A text changed after that needs the label again.
 - A suggested story (`tip`) is written when it gets `approved`.
-- The next issue is a draft in `_drafts/`, such as `issue-2.md`. An issue in this repo then links to its proof on
-  the site and to where it can be corrected; the proof follows within a few minutes of each correction.
-  `publish now` on that issue prints it, dated today.
+- The next issue is a draft in `_drafts/`, such as `issue-2.md`. An issue in this repo, "Proof: issue-2", then links to its proof
+  on the site; the proof follows within a few minutes of each correction. `publish now` on that issue prints it, dated today.
+- To correct it, write what is wrong in a comment on that issue, in any language: "leave out the one about Spotify", or "the
+  alarm story is hard to follow, say first what I'll notice". `scripts/correct.py` has Claude change only those words in the draft,
+  and answers with what it changed and what it could not. New words are checked as a new text is: a number, a name or a link
+  that neither the story, its sources nor the editor has is left out. Only comments from people who can write in this repo change
+  anything; others get no answer, and stay there to be read. Signed pieces are never changed, and the assay office is counted
+  by a script. Editing the draft by hand works too.
 - Pictures: `python scripts/art.py owner/repo` copies a repo's icon, `owner/repo:docs/screen.png` a picture
   from it, with the credit. Only from repos with an open license. The site prints them in one ink.
 - Clip art: [the type case](https://emkay.ai/nugget/art.html) shows the paper's own drawings with the line that puts each in an
