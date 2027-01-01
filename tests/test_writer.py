@@ -38,21 +38,29 @@ def test_news():
     assert not any(map(collect.news, ("chore: a", "Update Changelog", "Increment Version to 1.2.3", "docs(x): y", "Merge pull request #1", "1.2.3", "", "x is down [skip ci] [upptime]")))
 
 def test_a_new_issue(root):
-    name, draft, _ = writer.issue(material(), ALPHA, root, fake(), look)
+    files = {}
+    name, draft, _ = writer.issue(material(), ALPHA, root, fake(), look, files=files)
     assert name == "issue-2" and draft.count("### ") == 7 and "https://github.com/o/r2/commit/0000002" in draft and "c99" not in draft
-    assert draft.count("(art/lamp.svg)") == 1 and draft.count("](art/") == 1 and draft.count("images/photos/") == 1
+    assert draft.startswith('---\ndate:') and "{{story issue-2-lead}}\n\n## Pay dirt" in draft and "{{story issue-2-stake}}" in draft      # the lead and the stake are stories
+    assert "0000001" in files["stories/issue-2-lead.md"] and files["stories/issue-2-stake.md"].startswith("### Head\nkind: stake\n")
+    assert draft.count("(art/lamp.svg)") + files["stories/issue-2-lead.md"].count("(art/lamp.svg)") == 1 and draft.count("images/photos/") == 1
+    (root / "stories").mkdir()
+    for path, text in files.items(): (root / path).write_text(text)
     (root / "_drafts/issue-2.md").write_text(draft)
     assert "washing-gold" in draft and "washing-gold" not in writer.album(root)      # the next one gets another photo
     post = load(root / "_drafts/issue-2.md")
-    assert post["number"] == "Issue 2" and post["pan"]["bright"] == 1 and "## New in camp" in draft and "2 repositories started" in draft
+    assert post["number"] == "Issue 2" and post["title"] == "Head" and post["pan"]["bright"] == 1 and "## New in camp" in draft and "2 repositories started" in draft
+    assert "## Stake of the week: Head" in post["body"] and "{{story" not in post["body"]
     again, more, _ = writer.issue(material(3), ALPHA, root, fake(), look)          # the latest is added to a draft that waits
     assert again == "issue-2" and more.count("### ") == draft.count("### ") + 2 and more.count("## Pay dirt") == 1
-    assert more.split("### ")[1] == draft.split("### ")[1] and more.index("0000001") < more.index("## The assay office")
+    assert more.split("### ")[1] == draft.split("### ")[1] and more.index("0000003") < more.index("## The assay office")
     assert writer.issue(material(3), ALPHA, root, fake(notice=2), look)[0] is None
     for d in ("static",): shutil.copytree(ROOT / d, root / d)
     for f in ("site.yaml", "icon.png"): shutil.copy(ROOT / f, root)
     build(root, {**ALPHA, "channels": {**ALPHA["channels"]}})
     assert "Pay dirt" in (page := (root / "_site/proof-issue-2.html").read_text()) and '<figure class="photo">' in page and "La Roche, Seattle" in page
+    assert (root / "_site/this-issue.html").read_text().count("Stake of the week") == 1 and "noindex" in (root / "_site/this-issue.html").read_text()
+
 
 def test_fills_a_draft_without_touching_the_rest(root):
     (root / "_drafts/issue-2.md").write_text("---\ntitle: T\ndate: 2026-12-23\nkind: issue\nweek: In the making\n---\n\nMy lead.\n\n## Stake of the week: s\n\nMine.\n\n## Old diggers, write home\n\nYours.\n")

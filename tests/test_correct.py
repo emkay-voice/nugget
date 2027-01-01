@@ -55,7 +55,7 @@ def root(tmp_path):
 
 def github(comments, can=("andlo",)):
     """GitHub, played by a dict: the proof issue, its comments, who can write, and the sources."""
-    answers = {f"{R}issues/9": {"title": "Proof: issue-4", "comments": len(comments)}, f"{R}issues/9/comments?per_page=100": comments,
+    answers = {f"{R}issues/9": {"title": "Proof: issue-4", "comments": len(comments), "user": {"login": "github-actions[bot]"}, "labels": [{"name": "proof"}]}, f"{R}issues/9/comments?per_page=100": comments,
                f"{API}OpenVoiceOS/ovos-skill-alerts/commits/ffa59b8": {"commit": {"message": "fix: repeating alarms ring again"}},
                f"{API}o/spotify/commits/abc1234": {"commit": {"message": "fix: log in after restart"}},
                f"{API}o/timer/commits/def5678": {"commit": {"message": "feat: danish timers, 5 minutes"}}}

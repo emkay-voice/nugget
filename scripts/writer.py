@@ -18,12 +18,13 @@ import os
 import re
 import sys
 import urllib.request
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 from collect import API, ROOT, front, readme, waiting
 from ovos import Ovos, OvosUnread
 from slips import get
+import stories
 
 MODEL = "claude-sonnet-5-6"
 PRICE = (2.0, 10.0, 2.5, 0.1)        # dollars for a million tokens in, out, written to the cache and read from it: Sonnet 5.5's list price, used as an estimate
@@ -168,6 +169,9 @@ JOBS = {
     "camp": "a headline that welcomes the owner by the account name given, and a text of 40 to 80 words: what they made and what it is good for, with a warm welcome. Say nothing about the person.",
     "lead": "a headline of at most eight words and a text of 90 to 160 words in two to four paragraphs with an empty line between. Say what happened, why it matters, and what the reader should do, if anything.",
     "stake": "a headline of at most ten words that says what it gives you, and a text of 120 to 220 words in paragraphs with an empty line between: what it does, how it works in plain words, what you need, and who it suits.",
+    "article": "a headline of at most ten words, and a text of 150 to 300 words in paragraphs with an empty line between. Answer what the idea asks, as far as the sources answer it, "
+               "and say plainly what they do not tell. Say what it means for someone who uses OVOS or makes skills for it. The idea was written by the one who suggested it: "
+               "what it claims is only true when another source says so.",
 }
 
 
@@ -176,14 +180,20 @@ def drawings(root=ROOT):
     return {p.stem: re.search(r"<title>(.*?)</title>", p.read_text())[1] for p in sorted((root / "static/art").glob("*.svg")) if p.stem not in NO_ART}
 
 
+def rested(root):
+    """The old photo that has rested longest: not in any issue or story for the longest time, or never."""
+    known = json.loads((ROOT / "data/photos.json").read_text())
+    told = [p.read_text() for d in ("_posts", "_drafts") for p in sorted((root / d).glob("*issue-*.md"), key=lambda p: int(re.search(r"issue-(\d+)", p.stem)[1]))]
+    told += [p.read_text() for p in sorted((root / "stories").glob("*.md"), key=lambda p: p.stat().st_mtime)] if (root / "stories").exists() else []
+    last = lambda name: max((i for i, t in enumerate(told) if f"images/photos/{name}.jpg" in t), default=-1)
+    return min(known, key=last), known
+
+
 def album(root, now=""):
     """The old photo that has rested longest, unless this issue has one."""
-    known = json.loads((ROOT / "data/photos.json").read_text())
     if "images/photos/" in now:
         return ""
-    told = [p.read_text() for d in ("_posts", "_drafts") for p in sorted((root / d).glob("*issue-*.md"), key=lambda p: int(re.search(r"issue-(\d+)", p.stem)[1]))]
-    last = lambda name: max((i for i, t in enumerate(told) if f"images/photos/{name}.jpg" in t), default=-1)
-    name = min(known, key=last)
+    name, known = rested(root)
     head = "From the album that never was" if known[name].get("joke") else "From the old album"
     return f"### {head}\n\n![{known[name]['about']}](images/photos/{name}.jpg)"
 
@@ -248,11 +258,13 @@ def plural(n, word):
     return f"{n} {word}{'' if n == 1 else 's'}"
 
 
-def issue(material, channels, root, ask, look=get, anyway=False, know=None):
-    """(name, the draft, report) or (None, "", report)."""
+def issue(material, channels, root, ask, look=get, anyway=False, know=None, files=None):
+    """(name, the draft, report) or (None, "", report). The lead story and the stake of a new issue are files of their own, put in files
+    as {"stories/issue-4-lead.md": text}; scripts/stories.py gives them an issue each. The stories that wait go in after the lead."""
+    files = {} if files is None else files
     drafts = sorted((root / "_drafts").glob("issue-*.md"), key=lambda p: int(re.sub(r"\D", "", p.stem) or 0))
     if waiting(root):
-        return add(waiting(root), material, ask, look, know)
+        return add(waiting(root), material, ask, look, know, root)
     old = next((p for p in drafts if "\n## Pay dirt" not in p.read_text()), None)
     report, found = [], pick(material, ask, full=old is None)
     if not anyway and not enough(found, material):
@@ -264,7 +276,7 @@ def issue(material, channels, root, ask, look=get, anyway=False, know=None):
     others = [{"key": f"k{i}", "job": "claim", "repo": c["repo"], "source": json.dumps(c, ensure_ascii=False)} for i, c in enumerate(material["claims"][:6], 1)]
     others += [{"key": f"w{i}", "job": "camp", "owner": who, "source": json.dumps({"account name": who, "made": made}, ensure_ascii=False)}
                for i, (who, made) in enumerate(list(material["camp"].items())[:4], 1)]
-    stake = next((s for s in material["stakes"] if s["repo"] in ([*material["tips"], found.get("stake")])), None) if old is None else None
+    stake = next((s for s in material["stakes"] if s["repo"] == found.get("stake")), None) if old is None else None
     if stake:
         others.append({"key": "stake", "job": "stake", "repo": stake["repo"], "source": json.dumps(stake, ensure_ascii=False) + "\n\n" + readme(stake["repo"], look)[:7000]
                        + ("\n\nWHAT THE OVOS SOURCES SAY\n" + know.about(stake["repo"]) if know else "")})
@@ -297,19 +309,68 @@ def issue(material, channels, root, ask, look=get, anyway=False, know=None):
         parts = [lead.strip(), first] + (["## " + p.strip() for p in re.split(r"^## ", rest, flags=re.M)] if rest else [])
         spot = next((i for i, p in enumerate(parts) if p.startswith("## Old diggers")), len(parts))
         parts[spot:spot] = later
-        return old.stem, f"---\n{head}---\n\n" + "\n\n".join(parts) + "\n", report
+        return old.stem, stories.put(f"---\n{head}---\n\n" + "\n\n".join(parts) + "\n", stories.waiting(root)), report
     number = 1 + max((int(m[1]) for p in (root / "_posts").glob("*-issue-*.md") if (m := re.search(r"issue-(\d+)$", p.stem))), default=0)
+    name = f"issue-{number}"
     top = good.get("lead") or {"headline": "News from the gold fields", "text": f"{plural(len(news), 'change')} you may notice, dug out of the code since {day(material['since'])}."}
     link = " " + see(found["lead_ids"]) if "lead" in good else ""
     alpha = channels["channels"]["alpha"]
     taken = {n for p in (root / "_posts").glob("*.md") for n in front(p).get("with") or []}
     queued = [f["issue"] for f in map(front, (root / "queue").glob("*.md")) if f.get("issue") not in taken]
-    head = {"title": top["headline"], "excerpt": " ".join(top["text"].split("\n\n")[0].split()), "date": material["until"], "kind": "issue",
-            "number": f"Issue {number}", "week": span, "news_from": material["begins"], "news_until": material["until"], "with": queued}
+    head = {"date": material["until"], "kind": "issue", "number": f"Issue {number}", "week": span, "news_from": material["begins"], "news_until": material["until"], "with": queued}
+    if "lead" in good:          # the lead story gives the issue its headline, when the draft is read
+        files[f"stories/{name}-lead.md"] = stories.made(top["headline"], top["text"] + link)
+        lead = f"{{{{story {name}-lead}}}}"
+    else:
+        head = {"title": top["headline"], "excerpt": stories.plain(top["text"]), **head}
+        lead = top["text"]
     if alpha["moved"]:
         head["pan"] = {"total": alpha["packages"], "moved": len(alpha["moved"]), "bright": sum(m["big"] for m in alpha["moved"]), "label": "bigger steps"}
-    parts = [top["text"] + link, first] + ([f"## Stake of the week: {good['stake']['headline']}\n\n{good['stake']['text']} [See it](https://github.com/{stake['repo']})"] if "stake" in good else []) + later
-    return f"issue-{number}", "---\n" + "".join(f"{k}: {json.dumps(v, ensure_ascii=False)}\n" for k, v in head.items()) + "---\n\n" + "\n\n".join(parts) + "\n", report
+    if "stake" in good:
+        files[f"stories/{name}-stake.md"] = stories.made(good["stake"]["headline"], f"{good['stake']['text']} [See it](https://github.com/{stake['repo']})", "stake")
+    parts = [lead, first] + ([f"{{{{story {name}-stake}}}}"] if "stake" in good else []) + later
+    draft = "---\n" + "".join(f"{k}: {json.dumps(v, ensure_ascii=False)}\n" for k, v in head.items()) + "---\n\n" + "\n\n".join(parts) + "\n"
+    return name, stories.put(draft, stories.waiting(root)), report
+
+
+def tale(idea, ask, look=get, know=None, root=ROOT, report=None):
+    """A story from an idea {title, text, repo, before}, as the text of its file, or "" with why in report.
+
+    text is what the editor and the one who suggested it wrote, each marked. A story gets a drawing if one fits, else the old photo
+    that has rested longest."""
+    report = [] if report is None else report
+    parts = [f"THE IDEA: {idea['title']}\n\n{idea['text']}"]
+    if repo := idea.get("repo"):
+        since = (date.fromisoformat(idea["today"]) - timedelta(days=60)).isoformat() if idea.get("today") else ""
+        try:
+            changes = look(f"{API}{repo}/commits?per_page=30" + (f"&since={since}T00:00:00Z" if since else ""))
+        except (OSError, ValueError):
+            changes = []
+        said = readme(repo, look)
+        if not said and not changes:
+            report.append(f"{repo} could not be read.")
+            return ""
+        parts.append(f"Repository: {repo}\n\nITS README\n{said[:7000]}")
+        if changes:
+            parts.append("ITS LATEST COMMITS\n" + "\n".join(f"{c['commit']['committer']['date'][:10]} {c['sha'][:7]}: {c['commit']['message'].splitlines()[0][:200]}" for c in changes[:30]))
+        if know:
+            parts.append("WHAT THE OVOS SOURCES SAY\n" + know.about(repo))
+    elif "EDITOR" not in idea["text"]:
+        report.append("The idea links to no repository, and the editor has written nothing about it. Write a little more, or link to what it is about.")
+        return ""
+    if idea.get("before"):
+        parts.append(f"THE DRAFT THERE WAS, corrected by the editor. Build on it, and keep what he has put right:\n{idea['before']}")
+    made = make([{"key": "story", "job": "article", "source": "\n\n==========\n\n".join(parts)}], ask, report).get("story")
+    if not made:
+        return ""
+    text, name = made["text"] + (f" [See it](https://github.com/{repo})" if repo else ""), made.get("drawing") or ""
+    if name in drawings():
+        text = f"![{drawings()[name]}](art/{name}.svg)\n\n{text}"
+    else:
+        photo, known = rested(root)
+        first, _, rest = text.partition("\n\n")
+        text = f"{first}\n\n![{known[photo]['about']}](images/photos/{photo}.jpg)" + (f"\n\n{rest}" if rest else "")       # so that it stands beside the text
+    return stories.made(made["headline"], text)
 
 
 def links(ids, material):
@@ -327,8 +388,8 @@ def counted(material):
             + "Started something yourself? [Here is how to get it on the shelf.](https://emkay.ai/klondike/for-maintainers.html)")
 
 
-def add(path, material, ask, look=get, know=None):
-    """The waiting draft with the news since it was written; what is in it already, corrections too, stays as it is."""
+def add(path, material, ask, look=get, know=None, root=ROOT):
+    """The waiting draft with the news since it was written, and the stories written since; what is in it already, corrections too, stays as it is."""
     report, text_, news = [], path.read_text(), []
     found = pick(material, ask, full=False)["items"] if material["commits"] else []
     pieces = [{"key": f"n{i}", "job": "news", "ids": f["ids"], "source": whole(f["ids"], material, look, know)}
@@ -339,7 +400,8 @@ def add(path, material, ask, look=get, know=None):
     part = lambda p, link: f"### {good[p['key']]['headline']}\n\n{good[p['key']]['text']} {link}"
     news = [part(p, links(p["ids"], material)) for p in pieces if p["job"] == "news" and p["key"] in good]
     claims = [part(p, f"[See it](https://github.com/{p['repo']})") for p in pieces if p["job"] == "claim" and p["key"] in good]
-    if not news and not claims:
+    new = stories.waiting(root)
+    if not news and not claims and not new:
         return None, "", [f"{path.stem} waits to be printed, and there is nothing to add to it.", *report]
     _, head, body = text_.split("---\n", 2)
     span = f"News from {day(material['begins'])} to {day(material['until'])}"
@@ -351,7 +413,7 @@ def add(path, material, ask, look=get, know=None):
         elif p.startswith("## New claims"):
             p = re.sub(r"(?m)^(When we counted on .*, )?Klondike list(s|ed) .*$", lambda _: counted(material), p)
             parts[i] = p.rstrip() + "\n\n" + "".join(c + "\n\n" for c in claims)
-    return path.stem, f"---\n{head}---\n" + "".join(parts).rstrip() + "\n", [f"Added {plural(len(news) + len(claims), 'piece')} to the draft; the rest is as it was.", *report]
+    return path.stem, stories.put(f"---\n{head}---\n" + "".join(parts).rstrip() + "\n", new), [f"Added {plural(len(news) + len(claims) + len(new), 'piece')} to the draft; the rest is as it was.", *report]
 
 
 def day(iso):
@@ -369,13 +431,17 @@ def main(argv=None):
     try:
         know = Ovos()
         BASICS[0] = know.basics()
-        name, draft, report = issue(material, channels, ROOT, claude, anyway=given.anyway, know=know)
+        files = {}
+        name, draft, report = issue(material, channels, ROOT, claude, anyway=given.anyway, know=know, files=files)
     except OvosUnread as why:       # rather no draft than a badly informed one
-        name, draft, report = None, "", [str(why)]
+        name, draft, report, files = None, "", [str(why)], {}
     (out / "_drafts").mkdir(parents=True, exist_ok=True)
     (out / "data").mkdir(exist_ok=True)
     if name:
         (out / "_drafts" / f"{name}.md").write_text(draft)
+        for path, text in files.items():
+            (out / path).parent.mkdir(exist_ok=True)
+            (out / path).write_text(text)
         (out / "data/owners.json").write_text(json.dumps(material["owners"], indent=1) + "\n")
         (out / "name").write_text(name)
     cost = sum(n * p for n, p in zip(spent, PRICE)) / 1e6

@@ -46,7 +46,7 @@ def news(message):
 
 
 def text(root=ROOT):
-    return "".join(p.read_text() for d in ("_posts", "_drafts") for p in sorted((root / d).glob("*.md")))
+    return "".join(p.read_text() for d in ("_posts", "_drafts", "stories") for p in sorted((root / d).glob("*.md")))
 
 
 def front(path):
@@ -126,9 +126,9 @@ def specs(since, told, ask=get):
 
 
 def tips(ask=get):
-    """Repositories from suggestions that Andreas has put the label approved on."""
+    """Repositories from the ideas that have a story: they are not held back as maybe not about OpenVoiceOS."""
     try:
-        found = ask(f"{API}emkay-voice/nugget/issues?state=open&labels=tip,approved")
+        found = ask(f"{API}emkay-voice/nugget/issues?state=open&labels=drafted")
     except (OSError, ValueError):
         return []
     return [m[1] for i in found for m in [re.search(r"https://github\.com/([\w.-]+/[\w.-]+)", i.get("body") or "")] if m]
@@ -153,7 +153,7 @@ def collect(channels, since=None, root=ROOT, ask=get, today=None):
     seen = set(json.loads((root / "data/owners.json").read_text()))
     small = lambda e: {"repo": name(e), "owner": e["author"], "name": e["name"], "type": e.get("component_type") or "", "about": e.get("description") or "",
                        "examples": (e.get("examples") or [])[:4], "languages": len(e.get("languages") or []), "license": e.get("license") or "none"}
-    asked = tips(ask)          # a tip Andreas has approved is taken without the question
+    asked = tips(ask)          # a story Andreas has had written is taken without the question
     strange = {name(e) for e in fresh if e["author"] not in OURS} | {name(e) for e in others if e["author"] not in seen}
     held = {repo: why for repo in sorted(strange - set(asked)) if not repo.startswith(SURE) and (why := doubt(repo, ask))}
     active, found = [e for e in active if name(e) not in held], [c for c in found if c["repo"] not in held]
@@ -163,10 +163,10 @@ def collect(channels, since=None, root=ROOT, ask=get, today=None):
         if e["author"] not in seen and name(e) not in held:
             camp.setdefault(e["author"], []).append(small(e))
     # the text of the last two issues, and of what waits, so that nothing is told twice
-    before = [p.read_text() for p in [*sorted((root / "_posts").glob("*-issue-*.md"))[-2:], *sorted((root / "_drafts").glob("*.md"))]]
+    before = [p.read_text() for p in [*sorted((root / "_posts").glob("*-issue-*.md"))[-2:], *sorted((root / "_drafts").glob("*.md")), *sorted((root / "stories").glob("*.md"))]]
     before = re.sub(r"\[[^\]]*\]\([^)]*\)", "", "\n".join(before))
     return {"since": since, "begins": begins, "until": today, "printed": printed, "told": before, "commits": [{"id": f"c{i}", **c} for i, c in enumerate(found, 1)],
-            "read": len(active), "ours_new": sum(e["author"] in OURS for e in fresh), "claims": new, "camp": camp, "tips": asked, "held": held,
+            "read": len(active), "ours_new": sum(e["author"] in OURS for e in fresh), "claims": new, "camp": camp, "held": held,
             "stakes": [small(e) for e in active if e.get("description") and f"github.com/{name(e)}" not in told],
             # somebody whose every repository is held back is still new the day they make something for OpenVoiceOS
             "owners": sorted(seen | {e["author"] for e in shelf if name(e) not in held})}
