@@ -1,7 +1,8 @@
 name: Write the next issue
 
 # Every Friday morning, and by hand. The first job reads what is new and lets Claude write; it can
-# change nothing here. The second one puts the draft in _drafts/, where it waits as a proof.
+# change nothing here. The second one puts the draft in _drafts/, where it waits as a proof. The lead story
+# and the stake of the week get an issue each, and the stories that are written and wait go in too.
 # What is written, and when there is enough, is decided in scripts/collect.py and scripts/writer.py.
 on:
   schedule:
@@ -91,14 +92,18 @@ jobs:
           [[ "$NAME" =~ ^issue-[0-9]+$ ]]
           # someone corrected the draft in the meantime: leave theirs alone
           git diff --quiet "$START" HEAD -- "_drafts/$NAME.md"
-          mkdir -p _drafts
+          mkdir -p _drafts stories
+          # the stories the writer chose itself get an issue each, and the draft their number
+          new=$(python scripts/stories.py adopt /tmp/out "$NAME")
           cp "/tmp/out/_drafts/$NAME.md" "_drafts/$NAME.md"
+          for n in $new; do cp "/tmp/out/stories/$n.md" stories/; done
           cp /tmp/out/data/owners.json data/owners.json
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add "_drafts/$NAME.md" data/owners.json
+          git add "_drafts/$NAME.md" stories data/owners.json
           git commit -qm "Draft of $NAME"
           git push -q
+          for n in $new; do python scripts/stories.py tell "$n"; done
           gh workflow run proof.yml --ref main
           gh workflow run deploy.yml --ref main
           number=$(gh issue list --state open --label proof --json number,title --jq ".[] | select(.title == \"Proof: $NAME\") | .number")

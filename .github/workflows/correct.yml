@@ -1,9 +1,12 @@
-name: Correct the next issue
+name: Write and correct
 
-# A comment on "Proof: issue-4" says what is wrong, and scripts/correct.py puts it right in _drafts/issue-4.md.
+# The label "write a draft" on an idea has its story written into stories/12.md, shown in the issue. A comment on an idea with a story
+# puts right what is wrong in it, and a comment on "Proof: issue-4" what is wrong in the next issue (scripts/correct.py).
 # Only when the one who writes can write in this repository: others can say what is wrong, but change nothing.
 # The first job asks Claude and can change nothing here; the second one changes and knows nothing of Claude.
 on:
+  issues:
+    types: [labeled]
   issue_comment:
     types: [created]
 
@@ -12,12 +15,13 @@ permissions: {}
 jobs:
   think:
     if: >
-      github.event.sender.type == 'User' && !github.event.issue.pull_request &&
-      contains(github.event.issue.labels.*.name, 'proof') &&
-      github.event.issue.user.login == 'github-actions[bot]' &&
-      startsWith(github.event.issue.title, 'Proof: issue-')
+      github.event.sender.type == 'User' && !github.event.issue.pull_request && (
+        (github.event.action == 'labeled' && github.event.label.name == 'write a draft') ||
+        (github.event.action == 'created' && (contains(github.event.issue.labels.*.name, 'idea') || contains(github.event.issue.labels.*.name, 'tip'))) ||
+        (github.event.action == 'created' && contains(github.event.issue.labels.*.name, 'proof') &&
+         github.event.issue.user.login == 'github-actions[bot]' && startsWith(github.event.issue.title, 'Proof: issue-')))
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     permissions:
       contents: read
       issues: read
@@ -28,6 +32,7 @@ jobs:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       NUMBER: ${{ github.event.issue.number }}
       WHO: ${{ github.event.sender.login }}
+      DRAFT: ${{ github.event.action == 'labeled' && 'draft' || '' }}
     steps:
       - id: who
         run: |
@@ -45,7 +50,7 @@ jobs:
       - if: steps.who.outputs.go == 'yes'
         run: pip install -r requirements.txt
       - if: steps.who.outputs.go == 'yes'
-        run: python scripts/correct.py think "$NUMBER" out
+        run: python scripts/correct.py think "$NUMBER" out $DRAFT
         env:
           # names, not secrets: the rule only lets this repo's main branch in
           CLAUDE_RULE: fdrl_01UZajAGsYHRdi7zhNd6RSUG
@@ -91,13 +96,15 @@ jobs:
             git reset -q --hard origin/main
             cp /tmp/edits.json /tmp/out/edits.json
             python scripts/correct.py place /tmp/out
-            git add _drafts
+            mkdir -p stories
+            git add _drafts stories
             if git diff --cached --quiet; then break; fi
-            git commit -qm "Correct the next issue (#$NUMBER)"
+            git commit -qm "Write and correct (#$NUMBER)"
             if git push -q origin HEAD:main; then pushed=yes; break; fi
             sleep $((try * 3))
           done
-          if [ -e /tmp/out/answer.md ]; then gh issue comment "$NUMBER" --body-file /tmp/out/answer.md; fi
+          # the stories as they are now in their issues, the answer, and the labels
+          python scripts/correct.py tell "$NUMBER" /tmp/out
           if [ "${pushed:-}" = yes ]; then gh workflow run deploy.yml --ref main; fi
 
   sorry:
@@ -107,7 +114,7 @@ jobs:
     permissions:
       issues: write
     steps:
-      - run: gh issue comment "$NUMBER" -R "$GITHUB_REPOSITORY" --body "Something went wrong, and nothing is changed. [See what happened]($RUN). Write again to try once more."
+      - run: gh issue comment "$NUMBER" -R "$GITHUB_REPOSITORY" --body "Something went wrong, and nothing is changed. [See what happened]($RUN). Write again, or put the label on again, to try once more."
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NUMBER: ${{ github.event.issue.number }}

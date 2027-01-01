@@ -38,6 +38,7 @@ jobs:
               echo
               echo "- **Read it:** https://emkay.ai/nugget/proof-$name.html (it takes a few minutes to appear)"
               echo "- **Correct it:** write what is wrong in a comment here, in any language, such as \"leave out the one about Spotify\". The writer changes only those words, answers with what it did, and the proof follows. Only comments from people who can write in this repository change anything. Signed pieces are never changed, and the assay office is counted by a script"
+              echo "- **A story** can also be corrected in its own issue, and taken out of this one with a comment here; it keeps its issue for a later one"
               echo "- **Or by hand:** https://github.com/$GITHUB_REPOSITORY/edit/main/_drafts/$name.md"
               echo "- **Print it:** put the label \`publish now\` on this issue"
               echo
@@ -62,12 +63,15 @@ jobs:
       - run: git clone --quiet --filter=blob:none https://github.com/OpenVoiceOS/ovos-releases
       - run: python3 scripts/channels.py ovos-releases > channels.json
       - run: |
-          python3 scripts/print_draft.py "${TITLE#Proof: }" channels.json
+          python3 scripts/print_draft.py "${TITLE#Proof: }" channels.json > /tmp/printed
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -A _drafts _posts data
+          mkdir -p stories
+          git add -A _drafts _posts data stories
           git commit -qm "Print ${TITLE#Proof: }"
           git pull -q --rebase origin main
           git push -q
           gh workflow run deploy.yml --ref main
           gh issue close "$NUMBER" --comment "Printed. It is on the front page in a few minutes."
+          # the stories in it are printed as they stand now
+          for n in $(sed -n 2p /tmp/printed); do gh issue close "$n" --comment "Printed in ${TITLE#Proof: }."; done
