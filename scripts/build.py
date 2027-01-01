@@ -294,17 +294,20 @@ def told(post, root, site):
     own = " · ".join(f'<a href="{site["repo"]}/issues/{n}">{escape(stories.parts((root / f"stories/{n}.md").read_text())[0])}</a>'
                      for n in stories.spots((root / "_drafts" / post["file"]).read_text()) if n.isdigit() and stories.find(n, root))
     return (f'<a href="{site["repo"]}/issues?q=is%3Aopen+label%3Aproof">Correct the news on its proof issue</a> · <a href="{site["repo"]}/edit/main/_drafts/{post["file"]}">or in the file</a>'
-            + (f"<br>Each story is corrected in its own issue: {own}" if own else ""))
+            + (f"<br>Each story is corrected in its own issue: {own}" if own else "") + f' · <a href="{stories.BOARD}">The board</a> decides what goes in')
 
 
-def waiting_page(root, site):
-    """This issue before it is begun: the stories that wait for it."""
-    rows = "".join(f'<li><a href="{site["repo"]}/issues/{n}">{escape(stories.parts((root / f"stories/{n}.md").read_text())[0])}</a></li>' for n in stories.waiting(root))
-    return (f'<section class="w"><h2>This issue is not begun</h2><p>The next issue is put together when there is news enough to tell.'
-            + (f' These stories are written and wait for it:</p><ul>{rows}</ul>' if rows else ' No story waits for it yet.</p>') + "</section>")
+def waiting_page(root, site, chosen=None):
+    """This issue before it is begun: what is under This issue on the board, or, when the board can't be read, the stories that are written."""
+    board = f'<a href="{stories.BOARD}">the board</a>'
+    names = [n for n in chosen if stories.find(n, root)] if chosen is not None else stories.waiting(root)
+    rows = "".join(f'<li><a href="{site["repo"]}/issues/{n}">{escape(stories.parts((root / f"stories/{n}.md").read_text())[0])}</a></li>' for n in names)
+    says = "These stories are under This issue on " + board if chosen is not None else "These stories are written, and wait for a place on " + board
+    return (f'<section class="w"><h2>This issue is not begun</h2><p>The next issue is put together when there is enough to tell.'
+            + (f' {says}:</p><ul>{rows}</ul>' if rows else f' Nothing is chosen for it yet on {board}.</p>') + "</section>")
 
 
-def build(root=ROOT, channels=None, out=None):
+def build(root=ROOT, channels=None, out=None, look=None):
     site, every = yaml.safe_load((root / "site.yaml").read_text()), posts(root)
     known = root / "data/slips.json"
     site["slips"] = json.loads(known.read_text()) if known.exists() else {}
@@ -327,7 +330,8 @@ def build(root=ROOT, channels=None, out=None):
             write("this-issue.html", page(site, "This issue", content(post, site, all_of_them, root, channels), post.get("excerpt", ""), "this-issue.html",
                                           f'<p class="proof"><b>This issue</b> Not printed yet. {told(post, root, site)}</p>'))
     if this is None:
-        write("this-issue.html", page(site, "This issue", waiting_page(root, site), path="this-issue.html", proof='<p class="proof"><b>This issue</b> Not begun yet</p>'))
+        chosen = stories.board(look, root) if look else None
+        write("this-issue.html", page(site, "This issue", waiting_page(root, site, chosen and chosen["this"]), path="this-issue.html", proof='<p class="proof"><b>This issue</b> Not begun yet</p>'))
     now = next((p for p in every if p["kind"] == "issue"), None)
     fresh = [p for p in every if p is not now and now and p["day"] >= now["day"]]
     rest = [p for p in every if p is not now and p not in fresh]
@@ -346,4 +350,5 @@ def build(root=ROOT, channels=None, out=None):
 
 
 if __name__ == "__main__":
-    print(len(build(channels=json.loads(Path(sys.argv[1]).read_text()) if len(sys.argv) > 1 else None)), "posts")
+    from slips import get
+    print(len(build(channels=json.loads(Path(sys.argv[1]).read_text()) if len(sys.argv) > 1 else None, look=get)), "posts")

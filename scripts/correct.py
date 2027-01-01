@@ -48,8 +48,8 @@ Every change is a passage of one of the files and what stands there instead:
 - Change only the words that must change. Keep the style, the Markdown and every link as they are, and never write a new link.
 - What the editor says is true. Otherwise use only what the files and the sources say. If a change makes something else wrong, change that too.
 - A story's file begins with its headline, "### " and the words. Keep that line a headline, and keep a line "kind: stake" under it.
-- A line {{story 12}} in the draft is where the story in stories/12.md is printed. Take it out only when the editor asks to leave that story out of this issue; the
-  story keeps its issue and can come in a later one. Never write such a line.
+- A line {{story 12}} in the draft is where the story in stories/12.md is printed. Never change, move or write such a line: the board decides what goes in and
+  in which order. When the editor asks to leave a story out or move it, say in answer that its card is moved on the board.
 - When the draft has a title and an excerpt at the top, they are the headline of the lead story and the line under it. Change them there too, between the quotes.
 - The assay office is counted by a script, and the lines ## Pay dirt and ## The assay office stay. When the editor asks to change them, say so in answer.
 - The signed pieces below are written by the people who signed them, and are not in the draft. Never change one. When the editor asks for that, say in
@@ -134,10 +134,8 @@ def wrong(before, after):
         return "the assay office is counted by a script"
     if any(body.count(f"\n{k}\n") != parts(before)[1].count(f"\n{k}\n") for k in KEEP):
         return "the paper's own parts stay"
-    if not set(stories.spots(after)) <= set(stories.spots(before)):
-        return "a story comes in by its own issue"
-    if "title" not in new and not stories.first(body):
-        return "the issue must keep a lead story"
+    if stories.spots(after) != stories.spots(before):
+        return "what goes in is decided on the board: move its card"
     return ""
 
 
@@ -272,13 +270,9 @@ def place(out, root=ROOT):
     edits = json.loads((out / "edits.json").read_text())
     if edits["quiet"]:
         return edits
-    for path, text in edits["written"].items():
-        fresh = not (root / path).exists()
+    for path, text in edits["written"].items():         # the board decides when it goes in
         (root / path).parent.mkdir(exist_ok=True)
         (root / path).write_text(text)
-        drafts = sorted((root / "_drafts").glob("issue-*.md"), key=lambda p: int(re.sub(r"\D", "", p.stem)))
-        if fresh and drafts and Path(path).stem not in stories.placed(root):        # a new story goes in the issue being made
-            drafts[0].write_text(stories.put(drafts[0].read_text(), [Path(path).stem]))
     files = {p: (root / p).read_text() for p in edits["files"] if (root / p).exists()}
     if edits["files"] and not files:
         edits["not"].append("It has been printed or taken away in the meantime")

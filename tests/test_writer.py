@@ -104,3 +104,16 @@ def test_a_name_is_not_enough():
     # a skill by somebody outside may well say the same in its README, so the code decides
     assert not collect.doubt("o/skill", repo({"pyproject.toml": 'dependencies = ["ovos-workshop>=8"]'}, says))
     assert not collect.doubt("o/box", repo({"docker-compose.yml": "image: smartgic/ovos-core"}))
+
+
+def test_what_is_under_this_issue_comes_first(root):
+    (root / "stories").mkdir()
+    (root / "stories/3.md").write_text("### WikiHow and its licence\n\nThe skill reads guides. [See it](https://github.com/OpenVoiceOS/ovos-skill-wikihow)\n")
+    asked, files = [], {}
+    def ask(task, schema):
+        asked.append(task)
+        return fake()(task, schema)
+    name, draft, _ = writer.issue({**material(3), "board": {"this": ["3"], "next": []}}, ALPHA, root, ask, look, files=files)      # few changes: still enough
+    assert name == "issue-2" and draft.split("---\n", 2)[2].startswith("\n{{story 3}}\n\n## Pay dirt") and "title" not in draft.split("---\n", 2)[1]
+    assert '<source id="lead">' not in "".join(asked) and list(files) == ["stories/issue-2-stake.md"]      # the writer only picks the stake
+    assert writer.issue({**material(3), "board": {"this": [], "next": []}}, ALPHA, root, fake(), look)[0] is None

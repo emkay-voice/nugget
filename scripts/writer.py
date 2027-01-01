@@ -138,9 +138,10 @@ def pick(material, ask, full):
 
 
 def enough(found, material, today=None):
-    """Whether there is an issue in it: five changes to notice, one big story, or four weeks since the last one."""
+    """Whether there is an issue in it: something the editor has put under This issue, five changes to notice, one big story, or four weeks since the last one."""
     waited = (date.fromisoformat(today or material["until"]) - date.fromisoformat(material["printed"])).days
-    return len(found["items"]) >= ENOUGH or bool(found.get("lead_big")) or (waited >= LONGEST and bool(found["items"]))
+    return (bool((material.get("board") or {}).get("this")) or len(found["items"]) >= ENOUGH or bool(found.get("lead_big"))
+            or (waited >= LONGEST and bool(found["items"])))
 
 
 def whole(ids, material, look=get, know=None):
@@ -259,9 +260,13 @@ def plural(n, word):
 
 
 def issue(material, channels, root, ask, look=get, anyway=False, know=None, files=None):
-    """(name, the draft, report) or (None, "", report). The lead story and the stake of a new issue are files of their own, put in files
-    as {"stories/issue-4-lead.md": text}; scripts/stories.py gives them an issue each. The stories that wait go in after the lead."""
+    """(name, the draft, report) or (None, "", report). What is under This issue on the board comes first (material["board"]). The writer
+    only picks a lead story and a stake itself when the editor hasn't; they are files of their own, put in files as {"stories/issue-4-lead.md": text},
+    and scripts/stories.py gives them an issue each."""
     files = {} if files is None else files
+    chosen = (material.get("board") or {}).get("this")
+    mine = [n for n in chosen or [] if stories.find(n, root)]
+    fit = lambda text: stories.plan(text, chosen, root) if chosen is not None else text
     drafts = sorted((root / "_drafts").glob("issue-*.md"), key=lambda p: int(re.sub(r"\D", "", p.stem) or 0))
     if waiting(root):
         return add(waiting(root), material, ask, look, know, root)
@@ -270,13 +275,14 @@ def issue(material, channels, root, ask, look=get, anyway=False, know=None, file
     if not anyway and not enough(found, material):
         return None, "", [f"Only {plural(len(found['items']), 'change')} worth telling since {material['since']}. The paper waits."]
     pieces = [{"key": f"n{i}", "job": "news", "ids": item["ids"], "source": whole(item["ids"], material, look, know)} for i, item in enumerate(found["items"], 1)]
-    if old is None and found["lead_ids"]:
+    if old is None and found["lead_ids"] and not mine:
         pieces.append({"key": "lead", "job": "lead", "ids": found["lead_ids"], "source": whole(found["lead_ids"], material, look, know)})
     good = make(pieces, ask, report)
     others = [{"key": f"k{i}", "job": "claim", "repo": c["repo"], "source": json.dumps(c, ensure_ascii=False)} for i, c in enumerate(material["claims"][:6], 1)]
     others += [{"key": f"w{i}", "job": "camp", "owner": who, "source": json.dumps({"account name": who, "made": made}, ensure_ascii=False)}
                for i, (who, made) in enumerate(list(material["camp"].items())[:4], 1)]
-    stake = next((s for s in material["stakes"] if s["repo"] == found.get("stake")), None) if old is None else None
+    theirs = any(stories.parts(stories.find(n, root).read_text())[1] == "stake" for n in mine)
+    stake = next((s for s in material["stakes"] if s["repo"] == found.get("stake")), None) if old is None and not theirs else None
     if stake:
         others.append({"key": "stake", "job": "stake", "repo": stake["repo"], "source": json.dumps(stake, ensure_ascii=False) + "\n\n" + readme(stake["repo"], look)[:7000]
                        + ("\n\nWHAT THE OVOS SOURCES SAY\n" + know.about(stake["repo"]) if know else "")})
@@ -291,8 +297,10 @@ def issue(material, channels, root, ask, look=get, anyway=False, know=None, file
     see = lambda ids: links(ids, material)
     article = lambda key, link: f"### {good[key]['headline']}\n\n{good[key]['text']} {link}"
     news = [article(p["key"], see(p["ids"])) for p in pieces if p["key"] != "lead" and p["key"] in good]
-    if not news:
+    if not news and not mine:
         return None, "", ["Nothing was left after the check.", *report]
+    if not news:
+        news = ["Nothing in the code this time that you would notice."]
     if picture := album(root, old.read_text() if old else ""):
         news.insert(len(news) // 2 + 1, picture)    # so that it tops the second column
     first = ("## Pay dirt\n\nChanges you may notice, from the code of the last weeks. Most of them reach OpenVoiceOS' alpha channel first.\n\n" + "\n\n".join(news)
@@ -309,16 +317,18 @@ def issue(material, channels, root, ask, look=get, anyway=False, know=None, file
         parts = [lead.strip(), first] + (["## " + p.strip() for p in re.split(r"^## ", rest, flags=re.M)] if rest else [])
         spot = next((i for i, p in enumerate(parts) if p.startswith("## Old diggers")), len(parts))
         parts[spot:spot] = later
-        return old.stem, stories.put(f"---\n{head}---\n\n" + "\n\n".join(parts) + "\n", stories.waiting(root)), report
+        return old.stem, fit(f"---\n{head}---\n\n" + "\n\n".join(parts) + "\n"), report
     number = 1 + max((int(m[1]) for p in (root / "_posts").glob("*-issue-*.md") if (m := re.search(r"issue-(\d+)$", p.stem))), default=0)
     name = f"issue-{number}"
     top = good.get("lead") or {"headline": "News from the gold fields", "text": f"{plural(len(news), 'change')} you may notice, dug out of the code since {day(material['since'])}."}
     link = " " + see(found["lead_ids"]) if "lead" in good else ""
     alpha = channels["channels"]["alpha"]
     taken = {n for p in (root / "_posts").glob("*.md") for n in front(p).get("with") or []}
-    queued = [f["issue"] for f in map(front, (root / "queue").glob("*.md")) if f.get("issue") not in taken]
+    queued = [f["issue"] for f in map(front, (root / "queue").glob("*.md")) if f.get("issue") not in taken]       # stories.plan() keeps those on the board
     head = {"date": material["until"], "kind": "issue", "number": f"Issue {number}", "week": span, "news_from": material["begins"], "news_until": material["until"], "with": queued}
-    if "lead" in good:          # the lead story gives the issue its headline, when the draft is read
+    if mine:                    # the editor's story leads, and gives the issue its headline (stories.plan() says which)
+        lead = f"{{{{story {mine[0]}}}}}"
+    elif "lead" in good:        # so does the writer's own
         files[f"stories/{name}-lead.md"] = stories.made(top["headline"], top["text"] + link)
         lead = f"{{{{story {name}-lead}}}}"
     else:
@@ -330,7 +340,7 @@ def issue(material, channels, root, ask, look=get, anyway=False, know=None, file
         files[f"stories/{name}-stake.md"] = stories.made(good["stake"]["headline"], f"{good['stake']['text']} [See it](https://github.com/{stake['repo']})", "stake")
     parts = [lead, first] + ([f"{{{{story {name}-stake}}}}"] if "stake" in good else []) + later
     draft = "---\n" + "".join(f"{k}: {json.dumps(v, ensure_ascii=False)}\n" for k, v in head.items()) + "---\n\n" + "\n\n".join(parts) + "\n"
-    return name, stories.put(draft, stories.waiting(root)), report
+    return name, fit(draft), report
 
 
 def tale(idea, ask, look=get, know=None, root=ROOT, report=None):
@@ -389,7 +399,7 @@ def counted(material):
 
 
 def add(path, material, ask, look=get, know=None, root=ROOT):
-    """The waiting draft with the news since it was written, and the stories written since; what is in it already, corrections too, stays as it is."""
+    """The waiting draft with the news since it was written, and the stories as the board has them; what is in it already, corrections too, stays as it is."""
     report, text_, news = [], path.read_text(), []
     found = pick(material, ask, full=False)["items"] if material["commits"] else []
     pieces = [{"key": f"n{i}", "job": "news", "ids": f["ids"], "source": whole(f["ids"], material, look, know)}
@@ -400,9 +410,11 @@ def add(path, material, ask, look=get, know=None, root=ROOT):
     part = lambda p, link: f"### {good[p['key']]['headline']}\n\n{good[p['key']]['text']} {link}"
     news = [part(p, links(p["ids"], material)) for p in pieces if p["job"] == "news" and p["key"] in good]
     claims = [part(p, f"[See it](https://github.com/{p['repo']})") for p in pieces if p["job"] == "claim" and p["key"] in good]
-    new = stories.waiting(root)
-    if not news and not claims and not new:
+    chosen = (material.get("board") or {}).get("this")
+    planned = stories.plan(text_, chosen, root) if chosen is not None else text_
+    if not news and not claims and planned == text_:
         return None, "", [f"{path.stem} waits to be printed, and there is nothing to add to it.", *report]
+    text_ = planned
     _, head, body = text_.split("---\n", 2)
     span = f"News from {day(material['begins'])} to {day(material['until'])}"
     head = re.sub(r"^(week|news_until):.*\n", "", head, flags=re.M) + f"week: {span}\nnews_until: {material['until']}\n"
@@ -413,7 +425,7 @@ def add(path, material, ask, look=get, know=None, root=ROOT):
         elif p.startswith("## New claims"):
             p = re.sub(r"(?m)^(When we counted on .*, )?Klondike list(s|ed) .*$", lambda _: counted(material), p)
             parts[i] = p.rstrip() + "\n\n" + "".join(c + "\n\n" for c in claims)
-    return path.stem, stories.put(f"---\n{head}---\n" + "".join(parts).rstrip() + "\n", new), [f"Added {plural(len(news) + len(claims) + len(new), 'piece')} to the draft; the rest is as it was.", *report]
+    return path.stem, f"---\n{head}---\n" + "".join(parts).rstrip() + "\n", [f"Added {plural(len(news) + len(claims), 'piece')} to the draft, and followed the board; the rest is as it was.", *report]
 
 
 def day(iso):
