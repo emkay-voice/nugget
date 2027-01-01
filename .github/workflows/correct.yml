@@ -1,0 +1,114 @@
+name: Correct the next issue
+
+# A comment on "Proof: issue-4" says what is wrong, and scripts/correct.py puts it right in _drafts/issue-4.md.
+# Only when the one who writes can write in this repository: others can say what is wrong, but change nothing.
+# The first job asks Claude and can change nothing here; the second one changes and knows nothing of Claude.
+on:
+  issue_comment:
+    types: [created]
+
+permissions: {}
+
+jobs:
+  think:
+    if: >
+      github.event.sender.type == 'User' && !github.event.issue.pull_request &&
+      contains(github.event.issue.labels.*.name, 'proof') &&
+      github.event.issue.user.login == 'github-actions[bot]' &&
+      startsWith(github.event.issue.title, 'Proof: issue-')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      issues: read
+      id-token: write   # signs in to Claude without a stored key: only this repo, only main
+    outputs:
+      go: ${{ steps.who.outputs.go }}
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      NUMBER: ${{ github.event.issue.number }}
+      WHO: ${{ github.event.sender.login }}
+    steps:
+      - id: who
+        run: |
+          can=$(gh api "repos/$GITHUB_REPOSITORY/collaborators/$WHO/permission" --jq .permission || true)
+          case "$can" in admin|maintain|write) echo "go=yes" >> "$GITHUB_OUTPUT";; *) echo "Not one of us, so nothing is changed";; esac
+      - if: steps.who.outputs.go == 'yes'
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - if: steps.who.outputs.go == 'yes'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - if: steps.who.outputs.go == 'yes'
+        run: pip install -r requirements.txt
+      - if: steps.who.outputs.go == 'yes'
+        run: python scripts/correct.py think "$NUMBER" out
+        env:
+          # names, not secrets: the rule only lets this repo's main branch in
+          CLAUDE_RULE: fdrl_01UZajAGsYHRdi7zhNd6RSUG
+          CLAUDE_ORGANIZATION: fb108dfe-b893-4d2f-ad16-ee482e5ea7b9
+          CLAUDE_ACCOUNT: svac_01LJXS72Xaj4EFG9MVqw51gx
+          CLAUDE_WORKSPACE: wrkspc_01KAZQvEA2MzCwzFLA3QnTbF
+      - if: steps.who.outputs.go == 'yes'
+        uses: actions/upload-artifact@v4
+        with:
+          name: out
+          path: out
+
+  place:
+    needs: think
+    if: needs.think.outputs.go == 'yes'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+      actions: write
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      NUMBER: ${{ github.event.issue.number }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: out
+          path: /tmp/out
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          cp /tmp/out/edits.json /tmp/edits.json
+          # two at once: the slower one starts again from the draft as it is by then
+          for try in 1 2 3 4 5; do
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            cp /tmp/edits.json /tmp/out/edits.json
+            python scripts/correct.py place /tmp/out
+            git add _drafts
+            if git diff --cached --quiet; then break; fi
+            git commit -qm "Correct the next issue (#$NUMBER)"
+            if git push -q origin HEAD:main; then pushed=yes; break; fi
+            sleep $((try * 3))
+          done
+          if [ -e /tmp/out/answer.md ]; then gh issue comment "$NUMBER" --body-file /tmp/out/answer.md; fi
+          if [ "${pushed:-}" = yes ]; then gh workflow run deploy.yml --ref main; fi
+
+  sorry:
+    needs: [think, place]
+    if: failure() && needs.think.outputs.go == 'yes'
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - run: gh issue comment "$NUMBER" -R "$GITHUB_REPOSITORY" --body "Something went wrong, and nothing is changed. [See what happened]($RUN). Write again to try once more."
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NUMBER: ${{ github.event.issue.number }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}

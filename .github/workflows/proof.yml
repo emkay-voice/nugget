@@ -37,7 +37,8 @@ jobs:
               echo "The next issue is ready to be read:"
               echo
               echo "- **Read it:** https://emkay.ai/nugget/proof-$name.html (it takes a few minutes to appear)"
-              echo "- **Correct it:** https://github.com/$GITHUB_REPOSITORY/edit/main/_drafts/$name.md – save, and the proof follows"
+              echo "- **Correct it:** write what is wrong in a comment here, in any language, such as \"leave out the one about Spotify\". The writer changes only those words, answers with what it did, and the proof follows. Only comments from people who can write in this repository change anything. Signed pieces are never changed, and the assay office is counted by a script"
+              echo "- **Or by hand:** https://github.com/$GITHUB_REPOSITORY/edit/main/_drafts/$name.md"
               echo "- **Print it:** put the label \`publish now\` on this issue"
               echo
               echo "It is not on the front page or in the feed until it is printed."
