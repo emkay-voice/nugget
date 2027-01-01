@@ -8,7 +8,8 @@ A post is Markdown with front matter, like OpenVoiceOS' blog: title, excerpt, da
   pan: {total, moved, bright, label}  the picture beside the lead story, or
   bars: {title, names: [a, b], rows: [[label, a, b], ...], note}  bars in two parts
 A file in _drafts/ (issue-2.md) is a proof: built as proof-issue-2.html, which nothing links to and search
-engines are asked to leave out, until scripts/print_draft.py makes it a post.
+engines are asked to leave out, until scripts/print_draft.py makes it a post. The first draft is also this-issue.html, the issue
+being made. A line {{story 12}} in a draft prints stories/12.md there (scripts/stories.py).
 In a weekly issue the text before the first ## is the lead story, and {{channels}} is the assay office.
 """
 import json
@@ -25,12 +26,14 @@ import markdown
 import nh3
 import yaml
 
+import stories
+
 ROOT = Path(__file__).resolve().parent.parent
 TAGS = nh3.ALLOWED_TAGS - {"map", "area"}
 
 
 def load(path):
-    text = path.read_text()
+    text = stories.compose(path.read_text(), path.parent.parent)
     _, front, body = text.split("---\n", 2) if text.startswith("---\n") else (0, "", text)
     post = yaml.safe_load(front) or {}
     day = post["date"] if isinstance(post["date"], date) else date.fromisoformat(str(post["date"])[:10])
@@ -286,6 +289,21 @@ def type_case(root):
             + '<section class="w"><h2>The album that never was</h2><p>Jokes of our own, and they say so under the picture.</p>' + album(True) + "</section>")
 
 
+def told(post, root, site):
+    """Where to correct a proof: the news on its proof issue, or in the file; each story in its own issue."""
+    own = " · ".join(f'<a href="{site["repo"]}/issues/{n}">{escape(stories.parts((root / f"stories/{n}.md").read_text())[0])}</a>'
+                     for n in stories.spots((root / "_drafts" / post["file"]).read_text()) if n.isdigit() and stories.find(n, root))
+    return (f'<a href="{site["repo"]}/issues?q=is%3Aopen+label%3Aproof">Correct the news on its proof issue</a> · <a href="{site["repo"]}/edit/main/_drafts/{post["file"]}">or in the file</a>'
+            + (f"<br>Each story is corrected in its own issue: {own}" if own else ""))
+
+
+def waiting_page(root, site):
+    """This issue before it is begun: the stories that wait for it."""
+    rows = "".join(f'<li><a href="{site["repo"]}/issues/{n}">{escape(stories.parts((root / f"stories/{n}.md").read_text())[0])}</a></li>' for n in stories.waiting(root))
+    return (f'<section class="w"><h2>This issue is not begun</h2><p>The next issue is put together when there is news enough to tell.'
+            + (f' These stories are written and wait for it:</p><ul>{rows}</ul>' if rows else ' No story waits for it yet.</p>') + "</section>")
+
+
 def build(root=ROOT, channels=None, out=None):
     site, every = yaml.safe_load((root / "site.yaml").read_text()), posts(root)
     known = root / "data/slips.json"
@@ -299,11 +317,17 @@ def build(root=ROOT, channels=None, out=None):
     write = lambda name, text: (out / name).write_text(text)
     for p in every:
         write(f"{p['slug']}.html", page(site, p["title"], content(p, site, every, root), p.get("excerpt", ""), f"{p['slug']}.html"))
+    this = None
     for post, guests, all_of_them in proofs(root, every):
-        edit = f"{site['repo']}/edit/main/_drafts/{post['file']}"
-        note = f'<p class="proof"><b>Proof</b> Not printed yet. <a href="{edit}">Correct it on GitHub</a></p>'
+        note = f'<p class="proof"><b>Proof</b> Not printed yet. {told(post, root, site)}</p>'
         for p in (post, *guests):
             write(f"{p['slug']}.html", page(site, p["title"], content(p, site, all_of_them, root, channels), p.get("excerpt", ""), f"{p['slug']}.html", note))
+        if this is None:
+            this = post
+            write("this-issue.html", page(site, "This issue", content(post, site, all_of_them, root, channels), post.get("excerpt", ""), "this-issue.html",
+                                          f'<p class="proof"><b>This issue</b> Not printed yet. {told(post, root, site)}</p>'))
+    if this is None:
+        write("this-issue.html", page(site, "This issue", waiting_page(root, site), path="this-issue.html", proof='<p class="proof"><b>This issue</b> Not begun yet</p>'))
     now = next((p for p in every if p["kind"] == "issue"), None)
     fresh = [p for p in every if p is not now and now and p["day"] >= now["day"]]
     rest = [p for p in every if p is not now and p not in fresh]

@@ -57,7 +57,17 @@ the rest alone, so corrections are safe.
 
 - A submission waits until it gets a label: `approved` queues it for the next issue, which prints it by
   naming its number in `with:`. `publish now` prints it at once. A text changed after that needs the label again.
-- A suggested story (`tip`) is written when it gets `approved`.
+- **A story lives in its own issue**, from the idea until it is printed: the lead story, the stake of the week and a story from an idea.
+  News (pay dirt, new claims, new in camp) has none; it is corrected on the proof issue. An idea is an issue with the label `idea`,
+  and a reader's suggestion (`tip`) is one too. What you write under it before it is written is notes for the writer.
+- `write a draft` on an idea has the story written into `stories/12.md` (for issue 12). It stands in the issue, its headline becomes
+  the issue's title, with the first title in brackets, and the issue gets `drafted`. After that a comment in the issue puts it right,
+  in the same way as on the proof issue. Put the label on again to have it written anew, built on what you have put right.
+  A story about a person is only written when the suggestion says it is that person, or you write in the issue that they have said yes.
+- A written story goes into the issue being made, after the lead story. The Friday run writes the lead story and the stake as stories too,
+  and gives each an issue. [This issue](https://emkay.ai/nugget/this-issue.html) shows the issue being made; it is not on the front
+  page, in the feed or in search engines. A draft prints a story where it has the line `{{story 12}}`; a comment on the proof issue,
+  such as "leave out the one about WikiHow", takes it out, and the story keeps its issue for a later one.
 - The next issue is a draft in `_drafts/`, such as `issue-2.md`. An issue in this repo, "Proof: issue-2", then links to its proof
   on the site; the proof follows within a few minutes of each correction. `publish now` on that issue prints it, dated today.
 - To correct it, write what is wrong in a comment on that issue, in any language: "leave out the one about Spotify", or "the
@@ -65,7 +75,7 @@ the rest alone, so corrections are safe.
   and answers with what it changed and what it could not. New words are checked as a new text is: a number, a name or a link
   that neither the story, its sources nor the editor has is left out. Only comments from people who can write in this repo change
   anything; others get no answer, and stay there to be read. Signed pieces are never changed, and the assay office is counted
-  by a script. Editing the draft by hand works too.
+  by a script. Editing the draft by hand works too. The stories in the issue can be corrected there as well.
 - Pictures: `python scripts/art.py owner/repo` copies a repo's icon, `owner/repo:docs/screen.png` a picture
   from it, with the credit. Only from repos with an open license. The site prints them in one ink.
 - Clip art: [the type case](https://emkay.ai/nugget/art.html) shows the paper's own drawings with the line that puts each in an
@@ -75,7 +85,8 @@ the rest alone, so corrections are safe.
 - Pointing at a link to a commit, a repo or a person on GitHub shows a slip about it. `python scripts/slips.py`
   looks them up into `data/slips.json`; the site does it by itself when it is built.
 - A change of stable or testing comes as an issue with a drafted *Stop press*. `publish now` prints it, closing the issue drops it.
-- An issue is a file in `_posts/`. `scripts/build.py` tells what its front matter can hold.
+- An issue is a file in `_posts/`. `scripts/build.py` tells what its front matter can hold. Printing copies the stories' texts into it,
+  so what is printed stays as it was, and closes their issues.
 
 ## How it is built
 
