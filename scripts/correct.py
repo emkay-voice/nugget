@@ -194,8 +194,9 @@ def fields(body):
 def messages(thread, trust, first=None):
     """What everybody wrote, marked with who may be believed."""
     who = lambda m: "EDITOR" if trust.get(m["user"]["login"]) else "THE WRITER" if m["user"]["login"] == WRITER else "SOMEBODY ELSE, only to read"
-    said = "\n\n".join(f"{who(m)}: {m.get('body') or ''}" for m in thread)
-    return (f"THE IDEA, {who(first)}: {first.get('body') or ''}\n\n" if first else "") + said
+    words = lambda m: (m.get("body") or "") if trust.get(m["user"]["login"]) else (m.get("body") or "").replace("EDITOR", "editor")       # nobody else can sign as him
+    said = "\n\n".join(f"{who(m)}: {words(m)}" for m in thread)
+    return (f"THE IDEA, {who(first)}: {words(first)}\n\n" if first else "") + said
 
 
 def write(issue, thread, trust, idea, ask, look, know, root):
@@ -209,7 +210,7 @@ def write(issue, thread, trust, idea, ask, look, know, root):
             not editor.strip() or not ask(f"{CONSENT}\n\n{source('the messages', said)}", shape(yes={"type": "boolean"}))["yes"]):
         return {**edits, "not": ["We only write about a person who has said yes. When they have, write it here, and put the label on again."], "remove": ["write a draft"]}
     before = stories.find(number, root)
-    text = writer.tale({"title": idea, "text": said, "repo": found[1] if found else "", "before": before.read_text() if before else "",
+    text = writer.tale({"title": idea.replace("EDITOR", "editor"), "text": said, "repo": found[1] if found else "", "before": before.read_text() if before else "",
                         "today": datetime.now(timezone.utc).date().isoformat()}, ask, look, know, root, report)
     if not text:
         return {**edits, "not": [f"There is no draft. {' '.join(r.strip('- ') for r in report) or 'The sources say too little.'}"], "remove": ["write a draft"]}
